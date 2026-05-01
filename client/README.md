@@ -13,7 +13,7 @@ This directory contains the frontend application for Tally Debt Advisory, built 
 
 ## 📂 Folder Structure
 
-\`\`\`text
+
 client/
 ├── public/                # Static assets (images, fonts)
 ├── src/
@@ -23,7 +23,7 @@ client/
 │   │   └── (public)/      # Public marketing, tools, and blog routes
 │   ├── components/        # Reusable React components (UI, Charts, Forms)
 │   ├── lib/               # Utilities, static content data, and debt calculation logic
-\`\`\`
+
 
 ## 🎨 Theming
 
