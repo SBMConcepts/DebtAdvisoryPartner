@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme inline {
+	/* Radius Variables */
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2xl: calc(var(--radius) + 8px);
+	--radius-3xl: calc(var(--radius) + 12px);
+	--radius-4xl: calc(var(--radius) + 16px);
+
+	/* --- BRAND COLOURS --- */
+	/* Primary */
+	--color-primary-500: #4a8fc2;
+	--color-primary-600: #356c94;
+	--color-primary-700: #274b6a;
+	--color-primary-800: #1d3752; /* Base */
+	--color-primary-900: #0f2a44;
+
+	/* Accent */
+	--color-accent-300: #ffd280;
+	--color-accent-400: #ffb733;
+	--color-accent-500: #ffa200; /* Base */
+	--color-accent-600: #e59400;
+
+	/* Secondary */
+	--color-secondary-300: #e9ebea;
+	--color-secondary-400: #cfd2d1;
+	--color-secondary-500: #b5b9b8; /* Base */
+	--color-secondary-600: #9ba09f;
+	--color-secondary-700: #828786;
+
+	/* Custom Surface Mapping */
+	--color-surface: var(--card);
+
+	/* --- SEMANTIC THEME MAPPING --- */
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	/* Gradients mapped as background images */
+	--background-image-gradient-hero: linear-gradient(
+		135deg,
+		#1d3752 0%,
+		#0f2a44 100%
+	);
+	--background-image-gradient-subtle: linear-gradient(
+		180deg,
+		#ffffff 0%,
+		#f5f5ef 100%
+	);
+
+	/* Shadows adjusted to pair well with light theme */
+	--shadow-soft:
+		0 1px 2px rgb(26 26 26 / 0.04), 0 4px 16px rgb(26 26 26 / 0.06);
+	--shadow-elevated:
+		0 4px 12px rgb(26 26 26 / 0.08), 0 16px 40px rgb(26 26 26 / 0.1);
+	--color-gradient-hero: var(--background-image-gradient-hero);
+	--color-gradient-subtle: var(--background-image-gradient-subtle);
+	--font-sans: "Space Grotesk", sans-serif;
+}
+
+:root {
+	--radius: 0.625rem;
+
+	/* --- LIGHT THEME VARIABLES --- */
+	--background: #f5f5ef;
+	--foreground: #1a1a1a; /* Text Primary */
+
+	--card: #ffffff; /* Surface */
+	--card-foreground: #1a1a1a;
+
+	--popover: #ffffff;
+	--popover-foreground: #1a1a1a;
+
+	/* Defaults to your Primary 800 */
+	--primary: #1d3752;
+	--primary-foreground: #ffffff;
+
+	--secondary: #e9ebea;
+	--secondary-foreground: #1d3752;
+
+	--accent: #ffa200;
+	--accent-foreground: #ffffff;
+
+	--muted: #e9ebea; /* Muted */
+	--muted-foreground: #6b6b6b; /* Text Secondary */
+
+	--border: #dadada; /* Border */
+	--input: #dadada; /* Input Background */
+
+	/* Focus Rings default to your Accent colour */
+	--ring: #ffa200;
+
+	/* Safe fallback for destructive actions */
+	--destructive: #dc2626;
+	--destructive-foreground: #ffffff;
+
+	/* Gradients updated to match your brand */
+	/* Gradients mapped as background images */
+	--background-image-gradient-hero: linear-gradient(
+		135deg,
+		#1d3752 0%,
+		#0f2a44 100%
+	);
+	--background-image-gradient-subtle: linear-gradient(
+		180deg,
+		#ffffff 0%,
+		#f5f5ef 100%
+	);
+
+	/* Shadows adjusted to pair well with light theme */
+	--shadow-soft:
+		0 1px 2px rgb(26 26 26 / 0.04), 0 4px 16px rgb(26 26 26 / 0.06);
+	--shadow-elevated:
+		0 4px 12px rgb(26 26 26 / 0.08), 0 16px 40px rgb(26 26 26 / 0.1);
+}
+
+body {
+	background: inherit;
+	color: inherit;
+	font-family: var(--font-sans);
+	line-height: 1.5;
+}
