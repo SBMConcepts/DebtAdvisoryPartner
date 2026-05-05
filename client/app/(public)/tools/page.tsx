@@ -1,62 +1,64 @@
 "use client"
-
 import { useMemo, useState } from "react"
+import { Plus, Trash2, LineChart, Layers, BarChart3 } from "lucide-react"
 import {
-	Plus,
-	Trash2,
-	TrendingDown,
-	Snowflake,
-	Layers,
-	Info,
-} from "lucide-react"
-import { consolidationEstimate, simulate, type Debt } from "@/lib/debt"
-import { PayoffChart } from "@/components/payoff-chart"
+	simulateStrategy,
+	getCoverageRatio,
+	getAffordabilityStatus,
+	//	getOverdueInterestAccrued,
+	getTotalBalance,
+	getTotalMinimumPayments,
+	formatZAR,
+	type Debt,
+} from "@/lib/debt"
+import {
+	ComparisonChart,
+	StackedBreakdownChart,
+	CostSummaryChart,
+} from "@/components/payoff-chart"
 
-const sample: Debt[] = [
-	{
-		id: "1",
-		name: "Credit Card",
-		balance: 35000,
-		rate: 22.5,
-		minPayment: 1200,
-	},
-	{
-		id: "2",
-		name: "Personal Loan",
-		balance: 80000,
-		rate: 18,
-		minPayment: 2400,
-	},
-	{ id: "3", name: "Store Account", balance: 8500, rate: 27, minPayment: 450 },
-]
+type ChartView = "comparison" | "avalanche-stack" | "snowball-stack" | "cost"
 
-function uid() {
-	return Math.random().toString(36).slice(2, 9)
+function affordabilityStyles(ratio: number) {
+	if (ratio < 1.0)
+		return {
+			card: "bg-red-50 border-red-200",
+			heading: "text-red-700",
+			badge: "bg-red-100 text-red-800",
+		}
+	if (ratio < 1.2)
+		return {
+			card: "bg-amber-50 border-amber-200",
+			heading: "text-amber-700",
+			badge: "bg-amber-100 text-amber-800",
+		}
+	return {
+		card: "bg-green-50 border-green-200",
+		heading: "text-green-700",
+		badge: "bg-green-100 text-green-800",
+	}
 }
 
 export default function ToolPage() {
-	const [debts, setDebts] = useState<Debt[]>(sample)
-	const [income, setIncome] = useState<number>(28000)
-	const [expenses, setExpenses] = useState<number>(20000)
-	const [extra, setExtra] = useState<number>(2000)
-	const [consolidationRate, setConsolidationRate] = useState<number>(15)
-	const [consolidationTerm, setConsolidationTerm] = useState<number>(60)
+	const [debts, setDebts] = useState<Debt[]>([])
+	const [income, setIncome] = useState<number>(25000)
+	const [expenses, setExpenses] = useState<number>(18000)
+	const [view, setView] = useState<ChartView>("comparison")
 
-	const surplus = income - expenses
-	const totalMin = debts.reduce((s, d) => s + d.minPayment, 0)
-	const affordableExtra = Math.max(0, surplus - totalMin)
+	const disposableIncome = income - expenses
+	const totalMinimums = getTotalMinimumPayments(debts)
+	const totalBalance = getTotalBalance(debts)
+	const coverageRatio = getCoverageRatio(disposableIncome, totalMinimums)
+	const statusMsg = getAffordabilityStatus(coverageRatio)
+	const styles = affordabilityStyles(coverageRatio)
 
 	const avalanche = useMemo(
-		() => simulate(debts, extra, "avalanche"),
-		[debts, extra],
+		() => simulateStrategy(debts, disposableIncome, "avalanche"),
+		[debts, disposableIncome],
 	)
 	const snowball = useMemo(
-		() => simulate(debts, extra, "snowball"),
-		[debts, extra],
-	)
-	const consolidation = useMemo(
-		() => consolidationEstimate(debts, consolidationRate, consolidationTerm),
-		[debts, consolidationRate, consolidationTerm],
+		() => simulateStrategy(debts, disposableIncome, "snowball"),
+		[debts, disposableIncome],
 	)
 
 	function update(id: string, patch: Partial<Debt>) {
@@ -71,11 +73,12 @@ export default function ToolPage() {
 		setDebts((prev) => [
 			...prev,
 			{
-				id: uid(),
+				id: crypto.randomUUID(),
 				name: `Debt ${prev.length + 1}`,
 				balance: 10000,
 				rate: 18,
 				minPayment: 500,
+				monthsOverdue: 0,
 			},
 		])
 	}
@@ -87,14 +90,79 @@ export default function ToolPage() {
 					Debt Payoff Planner
 				</h1>
 				<p className="mt-2 text-muted-foreground">
-					Enter your debts below to compare avalanche, snowball, and
-					consolidation strategies.
+					Enter your income, expenses, and debts to compare avalanche and
+					snowball payoff strategies.
 				</p>
 			</div>
 
 			<div className="grid gap-8 lg:grid-cols-3">
 				<div className="lg:col-span-1 space-y-6">
-					{/* DEBT INPUT SECTION */}
+					{/* ... (Keep your existing INCOME & EXPENSES, SUMMARY, and DEBT INPUT sections exactly as they were here) ... */}
+
+					{/* INCOME & BUDGET (Collapsed for brevity, keep your original code) */}
+					<div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+						<h2 className="font-semibold text-foreground mb-4">
+							Income & Budget
+						</h2>
+						<div className="space-y-3 text-sm">
+							<div>
+								<label className="text-xs text-muted-foreground">
+									Monthly Income (R)
+								</label>
+								<input
+									type="number"
+									className="mt-1 w-full rounded bg-secondary p-2"
+									value={income}
+									onChange={(e) => setIncome(Number(e.target.value))}
+								/>
+							</div>
+							<div>
+								<label className="text-xs text-muted-foreground">
+									Monthly Expenses (R)
+								</label>
+								<input
+									type="number"
+									className="mt-1 w-full rounded bg-secondary p-2"
+									value={expenses}
+									onChange={(e) => setExpenses(Number(e.target.value))}
+								/>
+							</div>
+							<div className="flex items-center justify-between border-t border-border pt-3">
+								<span className="text-muted-foreground">Disposable Income</span>
+								<span
+									className={`font-semibold ${disposableIncome < 0 ? "text-red-600" : "text-foreground"}`}>
+									{formatZAR(disposableIncome)}
+								</span>
+							</div>
+						</div>
+					</div>
+
+					{debts.length > 0 && (
+						<div className={`rounded-xl border p-6 shadow-sm ${styles.card}`}>
+							<h2 className={`font-semibold mb-4 ${styles.heading}`}>
+								Financial Summary
+							</h2>
+							<div className="space-y-2 text-sm">
+								<div className="flex justify-between">
+									<span className="text-muted-foreground">Total Debt</span>
+									<span className="font-medium">{formatZAR(totalBalance)}</span>
+								</div>
+								<div className="flex justify-between">
+									<span className="text-muted-foreground">Min. Payments</span>
+									<span className="font-medium">
+										{formatZAR(totalMinimums)}
+									</span>
+								</div>
+								<div className="pt-3 border-t border-black/10">
+									<span
+										className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${styles.badge}`}>
+										{statusMsg}
+									</span>
+								</div>
+							</div>
+						</div>
+					)}
+
 					<div className="rounded-xl border border-border bg-card p-6 shadow-sm">
 						<div className="flex items-center justify-between mb-4">
 							<h2 className="font-semibold text-foreground">Your Debts</h2>
@@ -115,7 +183,7 @@ export default function ToolPage() {
 										<Trash2 className="h-4 w-4" />
 									</button>
 									<input
-										className="mb-2 w-full bg-transparent font-medium outline-none"
+										className="mb-2 w-full bg-transparent font-medium outline-none pr-6"
 										value={d.name}
 										onChange={(e) => update(d.id, { name: e.target.value })}
 									/>
@@ -146,9 +214,9 @@ export default function ToolPage() {
 												}
 											/>
 										</div>
-										<div className="col-span-2">
+										<div>
 											<label className="text-xs text-muted-foreground">
-												Min Payment (R)
+												Min Payment
 											</label>
 											<input
 												type="number"
@@ -159,36 +227,103 @@ export default function ToolPage() {
 												}
 											/>
 										</div>
+										<div>
+											<label className="text-xs text-muted-foreground">
+												Months Overdue
+											</label>
+											<input
+												type="number"
+												min={0}
+												className="w-full rounded bg-secondary p-1"
+												value={d.monthsOverdue ?? 0}
+												onChange={(e) =>
+													update(d.id, {
+														monthsOverdue: Number(e.target.value),
+													})
+												}
+											/>
+										</div>
 									</div>
 								</div>
 							))}
 						</div>
 					</div>
-
-					{/* EXTRA PAYMENT SECTION */}
-					<div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-						<h2 className="font-semibold text-foreground mb-4">
-							Extra Payment
-						</h2>
-						<label className="text-xs text-muted-foreground">
-							Extra Monthly Contribution (R)
-						</label>
-						<input
-							type="number"
-							className="mt-1 w-full rounded bg-secondary p-2"
-							value={extra}
-							onChange={(e) => setExtra(Number(e.target.value))}
-						/>
-					</div>
 				</div>
 
-				{/* RESULTS SECTION */}
-				<div className="lg:col-span-2 space-y-8">
+				{/* NEW RESULTS SECTION WITH VIEWS */}
+				<div className="lg:col-span-2 space-y-6">
+					{/* Tab Navigation */}
+					<div className="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-2 shadow-sm">
+						<button
+							onClick={() => setView("comparison")}
+							className={`flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${view === "comparison" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary"}`}>
+							<LineChart className="h-4 w-4" /> Comparison
+						</button>
+						<button
+							onClick={() => setView("avalanche-stack")}
+							className={`flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${view === "avalanche-stack" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary"}`}>
+							<Layers className="h-4 w-4" /> Avalanche Stack
+						</button>
+						<button
+							onClick={() => setView("snowball-stack")}
+							className={`flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${view === "snowball-stack" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary"}`}>
+							<Layers className="h-4 w-4" /> Snowball Stack
+						</button>
+						<button
+							onClick={() => setView("cost")}
+							className={`flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${view === "cost" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary"}`}>
+							<BarChart3 className="h-4 w-4" /> Total Cost
+						</button>
+					</div>
+
+					{/* Chart Rendering Container */}
 					<div className="rounded-xl border border-border bg-card p-6 shadow-sm">
 						<h2 className="font-semibold text-foreground mb-6">
-							Payoff Projection
+							{view === "comparison" && "Total Balance Burn-down"}
+							{view === "avalanche-stack" &&
+								"Debt Elimination (Avalanche Method)"}
+							{view === "snowball-stack" &&
+								"Debt Elimination (Snowball Method)"}
+							{view === "cost" && "Total Interest Paid"}
 						</h2>
-						<PayoffChart avalanche={avalanche} snowball={snowball} />
+
+						<div className="h-80">
+							{/* Handle missing or unachievable simulations */}
+							{!avalanche.success && !snowball.success && debts.length > 0 ?
+								<div className="flex h-full items-center justify-center text-center text-muted-foreground">
+									<p>
+										Your current budget does not cover the minimum payments
+										required to pay off your debts.
+										<br />
+										Increase your disposable income to see the projection.
+									</p>
+								</div>
+							: debts.length === 0 ?
+								<div className="flex h-full items-center justify-center text-muted-foreground">
+									<p>Add your debts to see the payoff projections.</p>
+								</div>
+							:	<>
+									{view === "comparison" && (
+										<ComparisonChart
+											avalanche={avalanche}
+											snowball={snowball}
+										/>
+									)}
+									{view === "avalanche-stack" && (
+										<StackedBreakdownChart result={avalanche} debts={debts} />
+									)}
+									{view === "snowball-stack" && (
+										<StackedBreakdownChart result={snowball} debts={debts} />
+									)}
+									{view === "cost" && (
+										<CostSummaryChart
+											avalanche={avalanche}
+											snowball={snowball}
+										/>
+									)}
+								</>
+							}
+						</div>
 					</div>
 				</div>
 			</div>
