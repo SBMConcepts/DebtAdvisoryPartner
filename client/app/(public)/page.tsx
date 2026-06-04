@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link"
 import { Metadata } from "next"
 import { ArrowRight, Sparkles } from "lucide-react"

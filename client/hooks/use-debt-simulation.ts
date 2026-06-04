@@ -9,7 +9,7 @@ import {
 	estimateConsolidation,
 	getCoverageRatio,
 	getAffordabilityStatus,
-} from "../../packages/shared-debt-engine/src/index"
+} from "@/shared/index"
 
 // Standardized initial mock setup corresponding to the Quant's Python script defaults
 const DEFAULT_DEBTS: Debt[] = [
