@@ -6,6 +6,8 @@ import { useDebtSimulation, DEBT_CATEGORIES } from "@/hooks/use-debt-simulation"
 import {
 	ComparisonChart,
 	StackedBreakdownChart,
+	CostSummaryChart,
+	StrategySummaryTable, // Implemented unused import
 } from "@/components/payoff-chart"
 
 export default function QuantToolsPage() {
@@ -90,7 +92,7 @@ export default function QuantToolsPage() {
 								</div>
 								<p className="text-[10px] text-muted-foreground italic leading-tight mt-0.5">
 									*Includes your living expenses + your current minimum debt
-									payments.
+									payments[cite: 7].
 								</p>
 							</div>
 
@@ -102,8 +104,8 @@ export default function QuantToolsPage() {
 									</span>
 								</div>
 								<p className="text-[10px] text-primary/70 italic leading-tight mt-0.5">
-									*Calculated as Income minus Living Expenses. This is your
-									maximum available cash to throw at debt.
+									*Calculated as Income minus Living Expenses[cite: 7]. This is
+									your maximum available cash to throw at debt.
 								</p>
 							</div>
 						</div>
@@ -299,15 +301,15 @@ export default function QuantToolsPage() {
 						</div>
 					)}
 
-					{/* Charts Container */}
-					<div className="bg-card border border-border p-6 rounded-xl shadow-sm min-h-100 flex flex-col">
+					{/* Primary Charts Container */}
+					<div className="bg-card border border-border p-6 rounded-xl shadow-sm flex flex-col">
 						<h3 className="font-semibold text-sm mb-6">
 							{activeTab === "avalanche" && "Avalanche Timeline Projection"}
 							{activeTab === "snowball" && "Snowball Timeline Projection"}
-							{activeTab === "comparison" && "Strategy Comparison Projection"}
+							{activeTab === "comparison" && "Strategy Trajectory Overview"}
 						</h3>
 
-						<div className="flex-1 h-80">
+						<div className="flex-1 min-h-[320px]">
 							{activeTab === "avalanche" && (
 								<StackedBreakdownChart
 									result={state.avalancheBaseResult}
@@ -336,6 +338,119 @@ export default function QuantToolsPage() {
 						</div>
 					</div>
 
+					{/* Secondary Charts & Table for Comparison Tab */}
+					{activeTab === "comparison" && (
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div className="bg-card border border-border p-6 rounded-xl shadow-sm">
+								<h3 className="font-semibold text-sm mb-6">
+									Total Cost Comparison
+								</h3>
+								<CostSummaryChart
+									avalanche={state.avalancheBaseResult}
+									snowball={state.snowballBaseResult}
+									consolidation={
+										showConsolidation ?
+											state.consolidationBaseResult
+										:	undefined
+									}
+								/>
+							</div>
+
+							<div className="bg-card border border-border p-6 rounded-xl shadow-sm flex flex-col justify-center">
+								<h3 className="font-semibold text-sm mb-4">
+									Strategy Breakdown Summary
+								</h3>
+								<div className="overflow-hidden border border-border rounded-lg">
+									<table className="w-full text-sm text-left">
+										<thead className="bg-secondary/50 border-b border-border">
+											<tr>
+												<th className="p-3 font-semibold text-foreground">
+													Strategy
+												</th>
+												<th className="p-3 font-semibold text-foreground">
+													Months
+												</th>
+												<th className="p-3 font-semibold text-foreground">
+													Total Interest
+												</th>
+											</tr>
+										</thead>
+										<tbody className="divide-y divide-border">
+											<tr>
+												<td className="p-3 font-medium text-foreground">
+													Avalanche
+												</td>
+												<td className="p-3">
+													{state.avalancheBaseResult?.months ?? 0}
+												</td>
+												<td className="p-3">
+													R{" "}
+													{state.avalancheBaseResult?.totalInterest?.toLocaleString(
+														"en-ZA",
+														{ maximumFractionDigits: 0 },
+													) ?? 0}
+												</td>
+											</tr>
+											<tr>
+												<td className="p-3 font-medium text-foreground">
+													Snowball
+												</td>
+												<td className="p-3">
+													{state.snowballBaseResult?.months ?? 0}
+												</td>
+												<td className="p-3">
+													R{" "}
+													{state.snowballBaseResult?.totalInterest?.toLocaleString(
+														"en-ZA",
+														{ maximumFractionDigits: 0 },
+													) ?? 0}
+												</td>
+											</tr>
+											{showConsolidation && state.consolidationBaseResult && (
+												<tr className="bg-primary/5">
+													<td className="p-3 font-medium text-primary">
+														Consolidation
+													</td>
+													<td className="p-3">
+														{state.consolidationBaseResult.months ?? 0}
+													</td>
+													<td className="p-3">
+														R{" "}
+														{state.consolidationBaseResult.totalInterest?.toLocaleString(
+															"en-ZA",
+															{ maximumFractionDigits: 0 },
+														) ?? 0}
+													</td>
+												</tr>
+											)}
+										</tbody>
+									</table>
+								</div>
+								<p className="text-xs text-muted-foreground mt-4 italic leading-tight">
+									*The table above summarizes the cost and duration differences
+									between strategies based on your provided inputs.
+								</p>
+							</div>
+							<div className="bg-card border border-border p-6 rounded-xl shadow-sm flex flex-col justify-center">
+								<h3 className="font-semibold text-sm mb-4">
+									Strategy Breakdown Summary
+								</h3>
+
+								<StrategySummaryTable
+									avalanche={state.avalancheBaseResult}
+									snowball={state.snowballBaseResult}
+									consolidation={state.consolidationBaseResult}
+									showConsolidation={showConsolidation}
+								/>
+
+								<p className="text-xs text-muted-foreground mt-4 italic leading-tight">
+									*The table above summarizes the cost and duration differences
+									between strategies based on your provided inputs.
+								</p>
+							</div>
+						</div>
+					)}
+
 					{/* Consolidation Analysis Explanation Section */}
 					<div
 						className={`p-5 rounded-xl border ${state.isConsolidationRecommended ? "bg-primary/5 border-primary/20" : "bg-secondary/50 border-border"}`}>
@@ -351,8 +466,8 @@ export default function QuantToolsPage() {
 						<div className="mt-3 text-sm text-muted-foreground space-y-3">
 							<p>
 								Debt consolidation involves taking out a single new loan to pay
-								off all your existing debts. Instead of managing multiple
-								payments, you make one monthly payment.
+								off all your existing debts[cite: 7]. Instead of managing
+								multiple payments, you make one monthly payment[cite: 7].
 							</p>
 
 							<div className="grid grid-cols-2 gap-4 py-3 border-y border-border my-3">
@@ -379,16 +494,16 @@ export default function QuantToolsPage() {
 								<p className="text-foreground font-medium">
 									Based on your Coverage Ratio (falling below the 1.25x safety
 									margin), a repayment strategy alone might be difficult to
-									maintain in real life. We highly recommend utilizing the
-									&quot;Simulate Consolidation&quot; toggle in the Comparison
-									tab to see if combining your debts can lower your monthly
-									burden and protect your cash flow.
+									maintain in real life[cite: 7]. We highly recommend utilizing
+									the &quot;Simulate Consolidation&quot; toggle in the
+									Comparison tab to see if combining your debts can lower your
+									monthly burden and protect your cash flow[cite: 7].
 								</p>
 							:	<p>
 									Your current Coverage Ratio indicates you have enough
 									disposable income to aggressively pay down these debts using a
 									Snowball or Avalanche method without strictly needing to
-									consolidate them.
+									consolidate them[cite: 7].
 								</p>
 							}
 						</div>
@@ -410,8 +525,8 @@ export default function QuantToolsPage() {
 									})}
 								</strong>{" "}
 								strategically based on the{" "}
-								<strong className="capitalize">{activeTab}</strong> method. Pay
-								the exact amounts below:
+								<strong className="capitalize">{activeTab}</strong> method[cite:
+								7]. Pay the exact amounts below:
 							</p>
 
 							<div className="space-y-2">

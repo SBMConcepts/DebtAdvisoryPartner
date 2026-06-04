@@ -132,30 +132,33 @@ export function useDebtSimulation() {
 	const isConsolidationRecommended =
 		coverageRatio < 1.25 && totalBalance > 10000
 
+	// --- 4. ENGINE WATERFALL SIMULATIONS ---
+	// Accelerated Baseline Simulation: Assumes paying the full disposable income budget amount
+	// --- SIMULATIONS ---
+	const avalancheBaseResult = useMemo(() => {
+		// Pass a deep clone to prevent the engine from mutating the shared state
+		const clonedDebts = debts.map((d) => ({ ...d }))
+		return simulateStrategy(clonedDebts, activeChartBudget, "avalanche")
+	}, [debts, activeChartBudget])
+
+	const snowballBaseResult = useMemo(() => {
+		// Pass a deep clone so Snowball calculates completely independently
+		const clonedDebts = debts.map((d) => ({ ...d }))
+		return simulateStrategy(clonedDebts, activeChartBudget, "snowball")
+	}, [debts, activeChartBudget])
+
 	const consolidationBaseResult = useMemo(() => {
 		const simDebt: Debt = {
 			id: "consolidation-1",
 			name: "Consolidation Loan",
 			balance: totalBalance,
-			rate: Math.max(10, blendedRate - 3), // Simulate a slightly better combined rate
+			rate: Math.max(10, blendedRate - 3),
 			currentPayment: totalCurrentPayments,
 			debtType: "General",
 			monthsOverdue: 0,
 		}
 		return simulateStrategy([simDebt], activeChartBudget, "avalanche")
 	}, [totalBalance, blendedRate, totalCurrentPayments, activeChartBudget])
-
-	// --- 4. ENGINE WATERFALL SIMULATIONS ---
-	// Accelerated Baseline Simulation: Assumes paying the full disposable income budget amount
-	// --- SIMULATIONS ---
-	const avalancheBaseResult = useMemo(
-		() => simulateStrategy(debts, activeChartBudget, "avalanche"),
-		[debts, activeChartBudget],
-	)
-	const snowballBaseResult = useMemo(
-		() => simulateStrategy(debts, activeChartBudget, "snowball"),
-		[debts, activeChartBudget],
-	)
 
 	const avalancheAtMinimumResult = useMemo(
 		() => simulateStrategy(debts, totalCurrentPayments, "avalanche"),
@@ -189,6 +192,35 @@ export function useDebtSimulation() {
 		[snowballAtMinimumResult, maxDebtRepaymentBudget, debts],
 	)
 
+	const consolidationDropdownOptions = useMemo(
+		() =>
+			affordableMonthOptions(
+				consolidationBaseResult.months ?? 120,
+				simulateStrategy(
+					[
+						{
+							id: "consolidation-1",
+							name: "Consolidation Loan",
+							balance: totalBalance,
+							rate: Math.max(10, blendedRate - 3),
+							currentPayment: totalCurrentPayments,
+							debtType: "General",
+							monthsOverdue: 0,
+						},
+					],
+					maxDebtRepaymentBudget,
+					"avalanche",
+				).months ?? 1,
+				3,
+			),
+		[
+			consolidationBaseResult,
+			maxDebtRepaymentBudget,
+			totalBalance,
+			blendedRate,
+			totalCurrentPayments,
+		],
+	)
 	// Execute optimization algorithm dynamically on target modification
 	const avalancheSensitivityResult = useMemo(() => {
 		const target = avalancheTargetMonths ?? avalancheDropdownOptions[0]
@@ -308,5 +340,6 @@ export function useDebtSimulation() {
 		avalancheSensitivityResult,
 		snowballSensitivityResult,
 		getSuggestedPayments,
+		consolidationDropdownOptions,
 	}
 }

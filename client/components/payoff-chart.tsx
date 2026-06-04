@@ -45,7 +45,6 @@ function getResponsiveTicks(maxLen: number) {
 	return ticks
 }
 
-// Inside payoff-charts.tsx
 const getBalanceSum = (snapshot: any) => {
 	if (!snapshot) return null
 	if (typeof snapshot.totalBalance === "number") return snapshot.totalBalance
@@ -62,7 +61,7 @@ export function ComparisonChart({
 	avalanche,
 	snowball,
 	consolidation,
-	consolidationLabel = "Consolidation Strategy",
+	consolidationLabel = "Consolidation",
 }: CompareProps) {
 	const avalancheHistory = avalanche.history ?? []
 	const snowballHistory = snowball.history ?? []
@@ -117,22 +116,29 @@ export function ComparisonChart({
 						contentStyle={{ borderRadius: 8, fontSize: 12 }}
 					/>
 					<Legend wrapperStyle={{ fontSize: 12 }} />
+
+					{/* Avalanche Line (Solid) */}
 					<Line
 						type="monotone"
 						dataKey="Avalanche"
 						stroke={CHART_COLORS[0]}
-						strokeWidth={2}
+						strokeWidth={3}
 						dot={false}
 						connectNulls={false}
 					/>
+
+					{/* Snowball Line (Dashed for visual distinction) */}
 					<Line
 						type="monotone"
 						dataKey="Snowball"
 						stroke={CHART_COLORS[1]}
 						strokeWidth={2}
+						strokeDasharray="4 4"
 						dot={false}
 						connectNulls={false}
 					/>
+
+					{/* Consolidation Line (Dotted) */}
 					{consolidationHistory.length > 0 && (
 						<Line
 							type="monotone"
@@ -140,7 +146,7 @@ export function ComparisonChart({
 							stroke={CHART_COLORS[2]}
 							strokeWidth={2}
 							dot={false}
-							strokeDasharray="5 3"
+							strokeDasharray="2 2"
 							connectNulls={false}
 						/>
 					)}
@@ -148,9 +154,10 @@ export function ComparisonChart({
 			</ResponsiveContainer>
 			<p className="text-sm text-muted-foreground p-3 bg-secondary rounded-md">
 				<strong>Strategy Comparison:</strong> This chart plots your total
-				remaining balance over time. The <strong>Avalanche</strong> method
-				focuses on mathematical efficiency, while the <strong>Snowball</strong>{" "}
-				method focuses on behavioral momentum.
+				remaining balance over time[cite: 8]. The <strong>Avalanche</strong>{" "}
+				method focuses on mathematical efficiency, while the{" "}
+				<strong>Snowball</strong> method focuses on behavioral momentum[cite:
+				8].
 			</p>
 		</div>
 	)
@@ -171,7 +178,6 @@ export function StackedBreakdownChart({
 	const maxMonths = result.history.length || 1
 	const ticks = getResponsiveTicks(maxMonths)
 
-	// Map the history dicts directly to recharts data format
 	const data = result.history.map((snapshot) => ({
 		month: snapshot.month,
 		...snapshot.balances,
@@ -228,20 +234,20 @@ export function StackedBreakdownChart({
 					<span>
 						<strong>Avalanche Method:</strong> This strategy minimizes total
 						interest paid by aggressively targeting debts with the highest
-						interest rates first.
+						interest rates first[cite: 8].
 					</span>
 				)}
 				{strategy === "snowball" && (
 					<span>
 						<strong>Snowball Method:</strong> This strategy builds psychological
 						momentum by aggressively targeting debts with the smallest overall
-						balances first.
+						balances first[cite: 8].
 					</span>
 				)}
 				{strategy === "comparison" && (
 					<span>
 						This breakdown shows how each specific debt balance decreases over
-						time until you are entirely debt-free.
+						time until you are entirely debt-free[cite: 8].
 					</span>
 				)}
 			</p>
@@ -309,49 +315,79 @@ export function CostSummaryChart({
 					</Bar>
 				</BarChart>
 			</ResponsiveContainer>
+		</div>
+	)
+}
+// Add to payoff-charts.tsx
 
-			{/* Detailed Summary Results */}
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-border pt-6">
-				<div className="bg-secondary/50 p-4 rounded-xl border border-border">
-					<h4 className="font-semibold text-foreground mb-2">
-						Avalanche Projection
-					</h4>
-					<ul className="text-sm text-muted-foreground space-y-1.5">
-						<li className="flex justify-between">
-							<span>Time to Debt-Free:</span>
-							<span className="font-medium text-foreground">
-								{avalanche.months} months
-							</span>
-						</li>
-						<li className="flex justify-between">
-							<span>Total Interest Paid:</span>
-							<span className="font-medium text-foreground">
-								{formatZAR(avalanche.totalInterest ?? 0)}
-							</span>
-						</li>
-					</ul>
-				</div>
+export function StrategySummaryTable({
+	avalanche,
+	snowball,
+	consolidation,
+	showConsolidation,
+}: {
+	avalanche: SimulationResult
+	snowball: SimulationResult
+	consolidation?: SimulationResult
+	showConsolidation: boolean
+}) {
+	return (
+		<div className="overflow-hidden border border-border rounded-lg bg-card">
+			<table className="w-full text-sm text-left">
+				<thead className="bg-secondary/50 border-b border-border">
+					<tr>
+						<th className="p-3 font-semibold text-foreground">Strategy</th>
+						<th className="p-3 font-semibold text-foreground">Months</th>
+						<th className="p-3 font-semibold text-foreground">
+							Total Interest
+						</th>
+					</tr>
+				</thead>
+				<tbody className="divide-y divide-border">
+					{/* Avalanche Row */}
+					<tr className="hover:bg-secondary/20 transition-colors">
+						<td className="p-3 font-medium text-foreground">Avalanche</td>
+						<td className="p-3">{avalanche?.months ?? 0}</td>
+						<td className="p-3 font-mono">
+							R{" "}
+							{avalanche?.totalInterest?.toLocaleString("en-ZA", {
+								maximumFractionDigits: 0,
+							}) ?? 0}
+						</td>
+					</tr>
 
-				<div className="bg-secondary/50 p-4 rounded-xl border border-border">
-					<h4 className="font-semibold text-foreground mb-2">
-						Snowball Projection
-					</h4>
-					<ul className="text-sm text-muted-foreground space-y-1.5">
-						<li className="flex justify-between">
-							<span>Time to Debt-Free:</span>
-							<span className="font-medium text-foreground">
-								{snowball.months} months
-							</span>
-						</li>
-						<li className="flex justify-between">
-							<span>Total Interest Paid:</span>
-							<span className="font-medium text-foreground">
-								{formatZAR(snowball.totalInterest ?? 0)}
-							</span>
-						</li>
-					</ul>
-				</div>
-			</div>
+					{/* Snowball Row */}
+					<tr className="hover:bg-secondary/20 transition-colors">
+						<td className="p-3 font-medium text-foreground">Snowball</td>
+						<td className="p-3">{snowball?.months ?? 0}</td>
+						<td className="p-3 font-mono">
+							R{" "}
+							{snowball?.totalInterest?.toLocaleString("en-ZA", {
+								maximumFractionDigits: 0,
+							}) ?? 0}
+						</td>
+					</tr>
+
+					{/* Consolidation Row (Conditional) */}
+					{showConsolidation && consolidation && (
+						<tr className="bg-primary/5 hover:bg-primary/10 transition-colors">
+							<td className="p-3 font-medium text-primary flex items-center gap-2">
+								Consolidation
+								<span className="text-[10px] uppercase tracking-wider bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm">
+									Active
+								</span>
+							</td>
+							<td className="p-3 text-primary">{consolidation.months ?? 0}</td>
+							<td className="p-3 font-mono text-primary">
+								R{" "}
+								{consolidation.totalInterest?.toLocaleString("en-ZA", {
+									maximumFractionDigits: 0,
+								}) ?? 0}
+							</td>
+						</tr>
+					)}
+				</tbody>
+			</table>
 		</div>
 	)
 }
