@@ -15,7 +15,10 @@ import {
 	CartesianGrid,
 	Legend,
 } from "recharts"
-import type { SimulationResult, Debt } from "@/lib/debt"
+import type {
+	SimulationResult,
+	Debt,
+} from "../../packages/shared-debt-engine/src"
 import { formatZAR } from "@/lib/debt"
 
 // A set of accessible brand-aligned colors for the stacked charts
