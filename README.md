@@ -14,6 +14,7 @@ The project is split into two primary environments:
 ## 🚀 Tech Stack
 
 ### Frontend (Client)
+
 - Next.js (App Router)
 - React 18+
 - Tailwind CSS v4 (Custom Light Theme)
@@ -22,6 +23,7 @@ The project is split into two primary environments:
 - TypeScript
 
 ### Backend (Server)
+
 - NestJS
 - PostgreSQL
 - Prisma ORM
@@ -32,6 +34,7 @@ The project is split into two primary environments:
 ## 🛠 Prerequisites
 
 Ensure you have the following installed on your local machine:
+
 - Node.js (v18 or higher)
 - npm or yarn
 - PostgreSQL (running locally or via Docker)
@@ -42,9 +45,11 @@ Ensure you have the following installed on your local machine:
 To get the entire stack running locally, you'll need to start both the client and server development environments.
 
 ### 1. Start the Server
+
 ```bash
 cd server
 npm install
 cp .env.example .env  # Update your database credentials
 npx prisma db push    # Sync your database schema
 npm run start:dev
+```
