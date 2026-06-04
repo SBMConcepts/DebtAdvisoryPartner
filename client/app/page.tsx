@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Metadata } from "next"
 import { ArrowRight, Sparkles } from "lucide-react"
+import ToolPage from "./(public)/tools/page"
 
 export const metadata: Metadata = {
 	title: "D.A.P — Take Control of Your Debt | South Africa",
@@ -52,6 +53,9 @@ export default function HomePage() {
 						Go to Tools
 					</Link>
 				</div>
+			</section>
+			<section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+				<ToolPage />
 			</section>
 		</>
 	)
