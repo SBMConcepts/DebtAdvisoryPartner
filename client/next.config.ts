@@ -2,19 +2,11 @@ import type { NextConfig } from "next"
 import path from "path"
 
 const nextConfig: NextConfig = {
-	// swcMinify: true,
-	/* config options here */
 	turbopack: {
+		root: path.resolve(__dirname),
 		resolveAlias: {
-			"@shared": "../packages/shared-debt-engine/src",
+			"@shared": path.resolve(__dirname, "shared"),
 		},
-	},
-	webpack(config) {
-		config.resolve.alias["@shared"] = path.resolve(
-			__dirname,
-			"../packages/shared-debt-engine/src",
-		)
-		return config
 	},
 }
 

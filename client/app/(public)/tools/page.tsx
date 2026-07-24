@@ -309,7 +309,7 @@ export default function QuantToolsPage() {
 							{activeTab === "comparison" && "Strategy Trajectory Overview"}
 						</h3>
 
-						<div className="flex-1 min-h-[320px]">
+						<div className="flex-1 min-h-80">
 							{activeTab === "avalanche" && (
 								<StackedBreakdownChart
 									result={state.avalancheBaseResult}
