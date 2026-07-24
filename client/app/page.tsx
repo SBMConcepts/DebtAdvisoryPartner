@@ -4,9 +4,9 @@ import { ArrowRight, Sparkles } from "lucide-react"
 import ToolPage from "./(public)/tools/page"
 
 export const metadata: Metadata = {
-	title: "D.A.P — Take Control of Your Debt | South Africa",
+	title: "D.A.P - Take Control of Your Debt",
 	description:
-		"Free, clear debt-payoff planning for South Africans. Compare avalanche, snowball and consolidation strategies in minutes.",
+		"Evidence-based debt-payoff planning built for South African households and small entrepreneurs. Compare avalanche, snowball and consolidation in ZAR — privately, on your device.",
 }
 
 export default function HomePage() {

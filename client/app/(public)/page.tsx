@@ -1,13 +1,6 @@
 "use client"
 import Link from "next/link"
-import { Metadata } from "next"
 import { ArrowRight, Sparkles } from "lucide-react"
-
-export const metadata: Metadata = {
-	title: "D.A.P — Take Control of Your Debt | South Africa",
-	description:
-		"Free, clear debt-payoff planning for South Africans. Compare avalanche, snowball and consolidation strategies in minutes.",
-}
 
 export default function HomePage() {
 	return (
