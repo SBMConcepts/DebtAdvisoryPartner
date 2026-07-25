@@ -61,13 +61,13 @@
 	/* Gradients mapped as background images */
 	--background-image-gradient-hero: linear-gradient(
 		135deg,
-		#1d3752 0%,
-		#0f2a44 100%
+		#fdfdfd 0%,
+		#fdfdfd 100%
 	);
 	--background-image-gradient-subtle: linear-gradient(
 		180deg,
 		#ffffff 0%,
-		#f5f5ef 100%
+		#ffffff 100%
 	);
 
 	/* Shadows adjusted to pair well with light theme */
@@ -148,15 +148,16 @@
 
 	/* Gradients updated to match your brand */
 	/* Gradients mapped as background images */
+	/* Glow Effect */
 	--background-image-gradient-hero: linear-gradient(
 		135deg,
 		#0c2340 0%,
-		#0c2340 100%
+		#1a4a6e 100%
 	);
 	--background-image-gradient-subtle: linear-gradient(
 		180deg,
-		#1a4a6e 0%,
-		#1a4a6e 100%
+		#fdfdfd 0%,
+		var(--accent) 100%
 	);
 
 	/* Shadows adjusted to pair well with light theme */

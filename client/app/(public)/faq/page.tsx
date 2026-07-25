@@ -1,0 +1,46 @@
+import "./faq.css"
+
+export default function FaqPage() {
+	return (
+		<section className="faq-section">
+			<div className="faq-container">
+				<p className="faq-intro">Common questions</p>
+				<h2 className="faq-heading">Things people ask us first.</h2>
+				<div className="faq-list">
+					{[
+						{
+							q: "Is my financial information private?",
+							a: "Yes. Every calculation runs in your browser. Nothing is sent to a server, and no account is required.",
+						},
+						{
+							q: "Does Debt Advisory Partner replace a registered debt counsellor?",
+							a: "No. Debt Advisory Partner is educational and helps you understand your options. If you're already over-indebted, speak to an NCR-registered debt counsellor — we recommend it.",
+						},
+						{
+							q: "Do the calculations account for South African credit rules?",
+							a: "We model monthly compounding, minimum-payment rules and consolidation trade-offs common to South African credit products. It's not a substitute for regulated advice.",
+						},
+						{
+							q: "Can I use Debt Advisory Partner offline?",
+							a: "Once the page has loaded, calculations continue to run locally. Your device is the only place your numbers live.",
+						},
+						{
+							q: "Will there be a paid plan?",
+							a: "Yes. We plan to offer a paid plan in the future, but the core debt tool will remain free.",
+						},
+					].map((item) => (
+						<details key={item.q} className="faq-item">
+							<summary className="faq-question">
+								{item.q}
+								<span className="faq-icon" aria-hidden="true">
+									+
+								</span>
+							</summary>
+							<p className="faq-answer">{item.a}</p>
+						</details>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}

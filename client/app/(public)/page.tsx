@@ -1,52 +1,152 @@
-"use client"
 import Link from "next/link"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight, ShieldCheck } from "lucide-react"
+import "./hero.css"
 
-export default function HomePage() {
+export default function HeroSection() {
 	return (
-		<>
-			<section className="relative overflow-hidden">
-				<div className="pointer-events-none absolute inset-0 -z-10 bg-background-image-gradient-subtle" />
-				<div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-					<div className="mx-auto max-w-3xl text-center">
-						<span className="inline-flex items-center gap-2 rounded-full border border-ring bg-ring px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-							<Sparkles className="h-3.5 w-3.5 text-brand" />
-							Built for South African households
+		<div className="home-page">
+			<section className="hero-section">
+				<div className="hero-section-background" />
+				<div className="hero-section-content">
+					{/* Left */}
+					<div className="hero-section-left">
+						<span className="hero-section-badge">
+							<span className="hero-section-badge-dot" />
+							<span className="hero-section-badge-text">
+								Built for South Africans
+							</span>
 						</span>
-						<h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
-							A clear path out of debt — backed by the maths.
+						<h1 className="hero-section-heading">
+							The evidence-based path to{" "}
+							<span className="hero-section-highlight">financial freedom.</span>
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground sm:text-xl">
-							Enter your debts once. Compare avalanche, snowball and
-							consolidation side-by-side, and see exactly when you will be
-							debt-free.
+						<p className="hero-section-paragraph">
+							Private, local, and built for working professionals and small
+							entrepreneurs. Structure your debt repayment in ZAR — without
+							sharing sensitive bank logins.
 						</p>
-						<div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-							<Link
-								href="/tools"
-								className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-accent">
-								Start your plan <ArrowRight className="ml-2 h-4 w-4" />
+						<div className="hero-section-actions">
+							<Link href="/tool" className="hero-section-action-btn">
+								Launch Debt Tool — Free
+								<ArrowRight className="hero-section-action-btn-icon" />
 							</Link>
+							<div className="hero-section-action-info">
+								<ShieldCheck className="hero-section-action-info-icon" />
+								Local device calculations
+							</div>
+						</div>
+					</div>
+
+					{/* Right — product mockup */}
+					<div className="hero-section-right">
+						<div className="hero-section-mockup-overlay" />
+						<div className="hero-section-mockup">
+							<div className="hero-section-mockup-header">
+								<div className="hero-section-mockup-dots">
+									<span className="hero-section-mockup__dot-red" />
+									<span className="hero-section-mockup__dot-yellow" />
+									<span className="hero-section-mockup__dot-green" />
+								</div>
+								<span className="hero-section-mockup-header-text">
+									SECURE · LOCAL · ENCRYPTED
+								</span>
+							</div>
+							<div className="hero-section-mockup-body">
+								<div className="hero-section-mockup-body-header">
+									<div className="hero-section-mockup-body-header-labels">
+										<p className="hero-section-mockup-body-header-label ">
+											Total Liability
+										</p>
+										<p className="hero-section-mockup-body-header-value ">
+											R 142,500.40
+										</p>
+									</div>
+									<span className="hero-section-mockup-body-header-change">
+										- 12% this month
+									</span>
+								</div>
+
+								<div className="hero-section-mockup-body-debts">
+									<DebtRow
+										name="Home Loan (Standard Bank)"
+										amount="R 84,000"
+										progress={65}
+										tone="tone-brand-strong"
+									/>
+									<DebtRow
+										name="Vehicle Finance"
+										amount="R 58,500"
+										progress={40}
+										tone="tone-brand-soft"
+									/>
+
+									<div className="hero-section-mockup-body-debts-next">
+										<div className="hero-section-mockup-body-debts-next-labels">
+											<p className="hero-section-mockup-body-debts-next-label">
+												Next Snowball Target
+											</p>
+											<p className="hero-section-mockup-body-debts-next-value">
+												Small Business Credit Line
+											</p>
+										</div>
+										<div className="hero-section-mockup-body-debts-next-progress">
+											84%
+										</div>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-				<div className="overflow-hidden rounded-2xl border border-border bg-background-image-gradient-hero p-10 text-center shadow-lg">
-					<h2 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-						Ready to see your debt-free date?
-					</h2>
-					<p className="mx-auto mt-3 max-w-xl text-sm text-primary/80">
-						Free, private, and built specifically for South African borrowers.
-					</p>
-					<Link
-						href="/tools"
-						className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-secondary px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/80">
-						Go to Tools
-					</Link>
+			{/* PROOF STRIP */}
+			<section className="home-page-proof-strip">
+				<div className="home-page-proof-strip-content">
+					{[
+						{ stat: "250+", label: "Individuals assisted" },
+						{ stat: "R18,240", label: "Avg. interest saved" },
+						{ stat: "100%", label: "On-device calculations" },
+						{ stat: "0", label: "Sign-ups required" },
+					].map((s) => (
+						<div key={s.label} className="home-page-proof-strip-item">
+							<p className="hero-section-proof-strip-stat">{s.stat}</p>
+							<p className="hero-section-proof-strip-label">{s.label}</p>
+						</div>
+					))}
 				</div>
 			</section>
-		</>
+		</div>
+	)
+}
+
+function DebtRow({
+	name,
+	amount,
+	progress,
+	tone,
+}: {
+	name: string
+	amount: string
+	progress: number
+	tone: "tone-brand" | "tone-brand-soft" | "tone-brand-strong"
+}) {
+	const bar =
+		tone === "tone-brand" ? "tone-brand"
+		: tone === "tone-brand-soft" ? "tone-brand-soft"
+		: "tone-brand-strong"
+	return (
+		<div className="debt-row">
+			<div className="debt-row-header">
+				<span className="debt-row-header-name">{name}</span>
+				<span className="debt-row-header-amount">{amount}</span>
+			</div>
+			<div className="debt-row-progress-container">
+				<div
+					className={`debt-row-progress ${bar}`}
+					style={{ width: `${progress}%` }}
+				/>
+			</div>
+		</div>
 	)
 }

@@ -1,0 +1,64 @@
+@import "../../globals.css";
+
+.faq-section {
+	background: var(--card);
+	color: var(--colour-text-primary);
+	max-width: 1440px;
+	width: 100%;
+}
+
+.faq-container {
+	margin: 0 auto;
+	max-width: 1200px;
+	width: 100%;
+	padding: 4rem 1rem;
+}
+
+.faq-intro {
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--colour-secondary-500);
+}
+
+.faq-heading {
+	font-family: var(--font-display);
+	margin-top: 0.75rem;
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--colour-primary-500);
+}
+
+.faq-list {
+	margin-top: 2.5rem;
+	border-top: 1px solid var(--colour-border);
+}
+
+.faq-item {
+	padding: 1.25rem 0;
+	border-bottom: 1px solid var(--colour-border);
+}
+
+.faq-question {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--colour-primary-500);
+	cursor: pointer;
+}
+
+.faq-icon {
+	margin-left: 1rem;
+	transition: transform 0.3s ease;
+	transform: rotate(0deg);
+}
+
+.faq-answer {
+	margin-top: 0.75rem;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--colour-muted-500);
+}
