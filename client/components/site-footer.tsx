@@ -1,69 +1,73 @@
 import Link from "next/link"
 import { ShieldCheck } from "lucide-react"
+import "./footer.css"
 
 export function SiteFooter() {
 	return (
-		<footer className="mt-24 border-t border-border bg-secondary/40">
-			<div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
-				<div className="md:col-span-2">
-					<div className="flex items-center gap-2">
-						<span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-							<ShieldCheck className="h-4 w-4" />
-						</span>
-						<span className="text-base font-semibold tracking-tight">
-							Tally Debt Advisory
-						</span>
-					</div>
-					<p className="mt-3 max-w-md text-sm text-muted-foreground">
+		<footer className="site-footer">
+			<div className="site-footer-content">
+				<div className="site-footer__brand">
+					<span className="site-footer__brand-icon">
+						<ShieldCheck />
+					</span>
+					<span className="site-footer__brand-name">D.A.P</span>
+					<p className="site-footer__brand-description">
 						Clear, evidence-based tools to help South Africans understand their
 						debt, choose a payoff strategy, and reach financial freedom.
 					</p>
 				</div>
-				<div>
-					<p className="text-sm font-semibold text-foreground">Product</p>
-					<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-						<li>
-							<Link href="/tools" className="hover:text-foreground">
-								Debt Tool
-							</Link>
-						</li>
-						<li>
-							<Link href="/library" className="hover:text-foreground">
-								Resource Library
-							</Link>
-						</li>
-						<li>
-							<Link href="/blog" className="hover:text-foreground">
-								Articles
-							</Link>
-						</li>
-					</ul>
-				</div>
-				<div>
-					<p className="text-sm font-semibold text-foreground">Company</p>
-					<ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-						<li>
-							<Link href="/about" className="hover:text-foreground">
-								About Us
-							</Link>
-						</li>
-						<li>
-							<a
-								href="mailto:hello@tallydebt.co.za"
-								className="hover:text-foreground">
-								Contact
-							</a>
-						</li>
-					</ul>
+				<div className="site-footer__section">
+					<div className="site-footer__navigation">
+						<ul className="site-footer__section-list">
+							<p className="site-footer__section-title">Product</p>
+							<li className="site-footer__section-item">
+								<Link href="/tools" className="site-footer__section-link">
+									Debt Tool
+								</Link>
+							</li>
+							<li className="site-footer__section-item">
+								<Link href="/library" className="site-footer__section-link">
+									Resource Library
+								</Link>
+							</li>
+							<li className="site-footer__section-item">
+								<Link href="/blog" className="site-footer__section-link">
+									Articles
+								</Link>
+							</li>
+						</ul>
+
+						<ul className="site-footer__section-list">
+							<p className="site-footer__section-title">Company</p>
+							<li className="site-footer__section-item">
+								<Link href="/about" className="site-footer__section-link">
+									About Us
+								</Link>
+							</li>
+							<li className="site-footer__section-item">
+								<Link href="/privacy" className="site-footer__section-link">
+									Privacy Policy
+								</Link>
+							</li>
+							<li className="site-footer__section-item">
+								<a
+									href="mailto:hello@tallydebt.co.za"
+									className="site-footer__section-link">
+									Contact
+								</a>
+							</li>
+						</ul>
+					</div>
 				</div>
 			</div>
-			<div className="border-t border-border">
-				<div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6">
-					<p>
-						© {new Date().getFullYear()} Tally Debt Advisory. Information only —
-						not financial advice.
+
+			<div className="site-footer__bottom">
+				<div className="site-footer__bottom-content">
+					<p className="site-footer__bottom-text">
+						© {new Date().getFullYear()} Debt Advisory Partner. Information only
+						— not financial advice.
 					</p>
-					<p>Made for South Africa 🇿🇦</p>
+					<p className="site-footer__bottom-text">Made for South Africa 🇿🇦</p>
 				</div>
 			</div>
 		</footer>
