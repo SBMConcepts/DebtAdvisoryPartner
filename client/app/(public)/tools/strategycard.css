@@ -1,0 +1,98 @@
+@import "../../globals.css";
+
+.strategy-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--colour-border);
+	border-radius: var(--radius-xl);
+	background: var(--colour-card);
+	padding: 1.25rem;
+	box-shadow: var(--shadow-soft);
+}
+.strategy-card__header {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.strategy-card__icon {
+	display: flex;
+	height: 2.25rem;
+	width: 2.25rem;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--colour-border);
+}
+.strategy-card__icon--primary {
+	background: var(--colour-primary-500);
+	color: var(--colour-background-primary-500);
+}
+.strategy-card__icon--secondary {
+	background: var(--colour-secondary-500);
+	color: var(--colour-background-primary-500);
+}
+.strategy-card__title {
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.025em;
+	line-height: 1.25rem;
+	color: var(--colour-foreground);
+}
+.strategy-card__tagline {
+	font-size: 0.75rem;
+	line-height: 1rem;
+	letter-spacing: 0.025em;
+	color: var(--colour-muted-foreground);
+}
+.strategy-card__stats {
+	margin-top: 1rem;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.75rem;
+}
+.strategy-card__payoff-order-container {
+	margin-top: 1rem;
+	border-top: 1px solid var(--colour-border);
+	padding-top: 0.75rem;
+}
+.strategy-card__payoff-order-label {
+	font-size: 0.75rem;
+	line-height: 1rem;
+	letter-spacing: 0.025em;
+	font-weight: 500;
+	color: var(--colour-muted-foreground);
+	margin-bottom: 0.5rem;
+}
+.strategy-card__payoff-order {
+	margin-top: 0.25rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.725rem;
+	font-size: 0.725rem;
+	line-height: 1.25rem;
+	letter-spacing: 0.025em;
+}
+.strategy-card__payoff-order-item {
+	border-radius: var(--radius-2xl);
+	background: var(--colour-secondary-500);
+	color: var(--colour-background-primary-500);
+	padding: 0.125rem 0.5rem;
+	white-space: nowrap;
+}
+
+.stat-item {
+}
+.stat-label {
+	font-size: 0.725rem;
+	line-height: 1rem;
+	letter-spacing: 0.025em;
+	text-transform: uppercase;
+	color: var(--colour-muted-foreground);
+}
+.stat-value {
+	margin-top: 0.125rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	font-weight: 600;
+	color: var(--colour-foreground);
+}

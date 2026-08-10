@@ -32,6 +32,9 @@
 	/* Line: #d8dee4 - Divider lines, borders, table rules */
 	--colour-line-500: #d8dee4;
 
+	/* Input: #f5f5f5 - input background light gray */
+	--colour-input-500: #f1f5f9;
+
 	/* Muted: #5b6b7a - Captions, meta text, placeholders */
 	--colour-muted-500: #5b6b7a;
 
@@ -56,7 +59,7 @@
 	--colour-destructive: var(--destructive);
 	--colour-destructive-foreground: var(--destructive-foreground);
 	--colour-border: var(--border);
-	--colour-input: var(--input);
+	--colour-input: var(--colour-input-500);
 	--colour-ring: var(--ring);
 	/* Gradients mapped as background images */
 	--background-image-gradient-hero: linear-gradient(
