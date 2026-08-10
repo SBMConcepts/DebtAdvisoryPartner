@@ -20,7 +20,7 @@ export default function HeroSection() {
 							sharing sensitive bank logins.
 						</p>
 						<div className="hero-section-actions">
-							<Link href="/tool" className="hero-section-action-btn">
+							<Link href="/tools" className="hero-section-action-btn">
 								Launch Debt Tool
 								<ArrowRight className="hero-section-action-btn-icon" />
 							</Link>

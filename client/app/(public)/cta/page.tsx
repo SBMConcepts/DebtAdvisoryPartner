@@ -14,7 +14,7 @@ export default function ClosingCTA() {
 						Free, private, and built specifically for South African borrowers.
 						No sign-up, no bank connection, no upsell.
 					</p>
-					<Link href="/tool" className="closingcta-section-content-inner-cta ">
+					<Link href="/tools" className="closingcta-section-content-inner-cta ">
 						Launch the Debt Tool
 						<ArrowRight className="closingcta-section-content-inner-cta-icon" />
 					</Link>

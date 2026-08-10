@@ -45,11 +45,9 @@ export function SiteHeader() {
 						)
 					})}
 				</nav>
-				<div className="site-header__actions">
-					<Link href="/tools" className="site-header__cta">
-						Start Free Plan
-					</Link>
-				</div>
+				{/* <div className="site-header__actions">
+					<Link href="/tools" className="site-header__cta"></Link>
+				</div> */}
 				<button
 					className="site-header__menu-toggle"
 					onClick={() => setOpen((v) => !v)}
