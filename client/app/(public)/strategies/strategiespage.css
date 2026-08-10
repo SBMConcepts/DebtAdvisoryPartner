@@ -1,16 +1,17 @@
 @import "../../globals.css";
 
 .strategies-section {
+	background: #f9fff9;
 	margin-inline: auto;
-	max-width: 1440px;
 	width: 100%;
-	padding-block: 1rem;
+	padding: 4rem 5rem;
+	border-bottom: 1px solid var(--colour-border);
 }
 
 .strategies-header {
 	width: 100%;
 	margin-inline: auto;
-	text-align: center;
+	text-align: start;
 }
 
 .strategies-subtitle {
@@ -23,9 +24,10 @@
 }
 
 .strategies-title {
-	font-size: 2.25rem;
-	line-height: 2.5rem;
-	font-weight: 700;
+	font-size: 1.5rem;
+	line-height: 2rem;
+	font-weight: 600;
+	letter-spacing: 0.025em;
 	color: var(--colour-foreground);
 	margin-top: 0.75rem;
 }
@@ -41,7 +43,7 @@
 .strategies-grid {
 	margin-top: 2rem;
 	display: grid;
-	gap: 1.5rem;
+	gap: 2rem;
 	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
 
@@ -54,7 +56,7 @@
 	transition: all 0.2s ease-in-out;
 }
 .strategies-card:hover {
-	transform: translateY(-0.25rem);
+	transform: translateY(0rem) scale(1.02);
 	box-shadow: var(--shadow-elevated);
 }
 

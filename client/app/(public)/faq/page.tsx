@@ -3,10 +3,10 @@ import "./faq.css"
 export default function FaqPage() {
 	return (
 		<section className="faq-section">
-			<div className="faq-container">
-				<p className="faq-intro">Common questions</p>
-				<h2 className="faq-heading">Things people ask us first.</h2>
-				<div className="faq-list">
+			<div className="faq-heading">
+				<p className="faq-heading-subtitle">Common questions</p>
+				<h2 className="faq-heading-title">Things people ask us first.</h2>
+				<div className="faq-section-list">
 					{[
 						{
 							q: "Is my financial information private?",
@@ -29,10 +29,12 @@ export default function FaqPage() {
 							a: "Yes. We plan to offer a paid plan in the future, but the core debt tool will remain free.",
 						},
 					].map((item) => (
-						<details key={item.q} className="faq-item">
-							<summary className="faq-question">
+						<details key={item.q} className="faq-item group">
+							<summary className="faq-question marker:content-['']">
 								{item.q}
-								<span className="faq-icon" aria-hidden="true">
+								<span
+									className="faq-icon  transition-transform group-open:rotate-45"
+									aria-hidden="true">
 									+
 								</span>
 							</summary>

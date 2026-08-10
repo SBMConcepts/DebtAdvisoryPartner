@@ -3,7 +3,7 @@ import "./howitworks.css"
 
 export default function HowItWorksPage() {
 	return (
-		<section className="howitworks-section ">
+		<section className="howitworks-section">
 			<div className="howitworks-section-content">
 				<div className="howitworks-section-header">
 					<p className="howitworks-section-subtitle">How it works</p>

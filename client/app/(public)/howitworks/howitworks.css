@@ -3,21 +3,21 @@
 .howitworks-section {
 	width: 100%;
 	display: flex;
-	flex-direction: column;
-	align-items: center;
+	max-width: 1440px;
+	padding: 4rem 5rem;
+	margin-inline: auto;
 }
 
 .howitworks-section-content {
-	margin-inline: auto;
-	max-width: 1440px;
 	width: 100%;
-	padding-block: 1rem;
+	display: flex;
+	flex-direction: column;
 }
 
 .howitworks-section-header {
 	width: 100%;
 	margin-inline: auto;
-	text-align: center;
+	text-align: start;
 }
 
 .howitworks-section-subtitle {
@@ -30,9 +30,10 @@
 }
 
 .howitworks-section-title {
-	font-size: 2.25rem;
-	line-height: 2.5rem;
-	font-weight: 700;
+	font-size: 1.5rem;
+	line-height: 2rem;
+	font-weight: 600;
+	letter-spacing: 0.025em;
 	color: var(--colour-foreground);
 	margin-top: 0.75rem;
 }
@@ -40,7 +41,7 @@
 .howitworks-section-steps {
 	margin-top: 2rem;
 	display: grid;
-	gap: 1.5rem;
+	gap: 2rem;
 	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
 
@@ -53,7 +54,7 @@
 	transition: all 0.2s ease-in-out;
 }
 .howitworks-section-step:hover {
-	transform: translateY(-0.25rem);
+	transform: translateY(0rem) scale(1.02);
 	box-shadow: var(--shadow-elevated);
 }
 
@@ -74,26 +75,25 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.5rem;
-	height: 2.5rem;
+	width: 2.75rem;
+	height: 2.75rem;
 	border-radius: var(--radius-md);
 	background: var(--colour-accent);
 	color: var(--colour-background-primary-500);
 }
 
 .howitworks-section-step-title {
-	margin-top: 1.5rem;
 	font-family: var(--font-display);
 	font-size: 1.125rem;
-	font-weight: 700;
+	line-height: 1.75rem;
+	font-weight: 600;
 	color: var(--colour-foreground);
+	margin-top: 1.25rem;
 }
 
 .howitworks-section-step-body {
-	margin-top: 0.5rem;
-	font-family: var(--font-sans);
 	font-size: 0.875rem;
-	font-weight: 400;
 	line-height: 1.25rem;
-	color: var(--colour-muted);
+	color: var(--colour-secondary-500);
+	margin-top: 0.5rem;
 }

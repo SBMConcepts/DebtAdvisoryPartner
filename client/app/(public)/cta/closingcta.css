@@ -1,0 +1,87 @@
+@import "../../globals.css";
+
+@keyframes slide {
+	0%,
+	100% {
+		transform: translateX(0rem);
+	}
+	50% {
+		transform: translateX(0.2rem);
+	}
+}
+
+.closingcta-section {
+	background: #f9fff9;
+	width: 100%;
+	display: flex;
+	padding: 4rem 5rem;
+	margin-inline: auto;
+}
+
+.closingcta-section-content {
+	width: 100%;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background: var(--colour-card);
+	padding: 2.5rem;
+	box-shadow: var(--shadow-elevated);
+}
+
+.closingcta-section-content-inner {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.closingcta-section-content-inner-heading {
+	font-family: var(--font-display);
+	font-size: 1.8rem;
+	line-height: 1.25rem;
+	font-weight: 600;
+	letter-spacing: 0.025em;
+	color: var(--colour-foreground);
+}
+
+.closingcta-section-content-inner-description {
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	color: var(--colour-muted-500);
+	margin-top: 0.75rem;
+}
+
+.closingcta-section-content-inner-cta {
+	margin-top: 2rem;
+	display: inline-flex;
+	height: 3rem;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background: var(--colour-cta-primary-500);
+	color: var(--colour-background-primary-500);
+	border-radius: var(--radius-md);
+	transition:
+		background 0.2s ease-in-out,
+		color 0.2s ease-in-out;
+}
+
+.closingcta-section-content-inner-cta:hover {
+	background: var(--colour-accent-500);
+	color: var(--colour-background-primary-500);
+	transform: translateY(-0.125rem);
+	transition: background 0.2s ease-in-out;
+	.closingcta-section-content-inner-cta-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		animation: slide 1s infinite;
+	}
+}
+
+.closingcta-section-content-inner-cta-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5rem;
+	height: 1.5rem;
+}

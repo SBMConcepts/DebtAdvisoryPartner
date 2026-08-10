@@ -46,7 +46,7 @@ export default function StrategiesPage() {
 						<h3 className="strategies-card-title">{f.title}</h3>
 						<p className="strategies-card-body">{f.body}</p>
 						<p className="strategies-card-example">{f.example}</p>
-						<span className="strategies-card-tag">{f.tag}</span>
+						<span className="strategies-card-tag px-1">{f.tag}</span>
 					</div>
 				))}
 			</div>

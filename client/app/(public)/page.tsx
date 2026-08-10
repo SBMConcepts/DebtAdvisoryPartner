@@ -10,12 +10,6 @@ export default function HeroSection() {
 				<div className="hero-section-content">
 					{/* Left */}
 					<div className="hero-section-left">
-						<span className="hero-section-badge">
-							<span className="hero-section-badge-dot" />
-							<span className="hero-section-badge-text">
-								Built for South Africans
-							</span>
-						</span>
 						<h1 className="hero-section-heading">
 							The evidence-based path to{" "}
 							<span className="hero-section-highlight">financial freedom.</span>
@@ -27,7 +21,7 @@ export default function HeroSection() {
 						</p>
 						<div className="hero-section-actions">
 							<Link href="/tool" className="hero-section-action-btn">
-								Launch Debt Tool — Free
+								Launch Debt Tool
 								<ArrowRight className="hero-section-action-btn-icon" />
 							</Link>
 							<div className="hero-section-action-info">
