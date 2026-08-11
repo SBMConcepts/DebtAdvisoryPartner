@@ -38,15 +38,13 @@ export function AffordabilityPanel({
 		: "Distressed"
 
 	return (
-		<div className="tool-section__affordability-sidebar-card">
-			<h2 className="tool-section__affordability-sidebar-card-title">
-				Affordability
-			</h2>
-			<p className="tool-section__affordability-sidebar-card-description">
+		<div className="affordability-panel__card">
+			<h2 className="affordability-panel__title">Affordability</h2>
+			<p className="affordability-panel__description">
 				Monthly cash-flow check.
 			</p>
 
-			<div className="field-content">
+			<div className="affordability-panel__fields">
 				<Field label="Monthly take-home" value={income} onChange={onIncome} />
 				<Field
 					label="Monthly essential expenses"
@@ -60,28 +58,26 @@ export function AffordabilityPanel({
 				/>
 			</div>
 
-			<div className="tool-section__affordability-sidebar-card tool-section__affordability-sidebar-card--primary">
-				<div className="tool-section__affordability-sidebar-card-stress">
+			<div className="affordability-panel__card affordability-panel__card--primary">
+				<div className="affordability-panel__stress">
 					<input
 						type="checkbox"
 						checked={stress}
 						onChange={(e) => onStress(e.target.checked)}
-						className="tool-section__affordability-sidebar-card-stress-checkbox"
+						className="affordability-panel__stress-checkbox"
 					/>
-					<h6 className="tool-section__affordability-sidebar-card-title">
-						Stress test
-					</h6>
+					<h3 className="affordability-panel__title">Stress test</h3>
 				</div>
 
-				<div className="tool-section__affordability-sidebar-card-stress-text">
-					<p className="tool-section__affordability-sidebar-card-description">
+				<div className="affordability-panel__stress-text">
+					<p className="affordability-panel__description">
 						Rates +2 percentage points, take-home −10%. Tests whether the plan
 						survives a rate hike or a lean month.
 					</p>
 				</div>
 			</div>
 
-			<div className="tool-section__affordability-sidebar-card tool-section__affordability-sidebar-card--secondary">
+			<div className="affordability-panel__card affordability-panel__card--secondary">
 				<Row
 					k={stress ? "Stressed take-home" : "Take-home"}
 					v={formatZAR(effIncome)}
@@ -102,7 +98,7 @@ export function AffordabilityPanel({
 			</div>
 
 			{extra > affordableExtra && (
-				<div className="tool-section__affordability-sidebar-card tool-section__affordability-sidebar-card--warning">
+				<div className="affordability-panel__card affordability-panel__card--warning">
 					<strong>Heads up:</strong> your extra payment exceeds what this budget
 					supports
 					{stress ? " under stress" : ""}. Reduce it to stay sustainable.
