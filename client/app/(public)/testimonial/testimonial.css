@@ -4,8 +4,11 @@
 	background: #f9fff9;
 	display: flex;
 	flex-direction: column;
+	margin-inline: auto;
+	max-width: 1152px;
 	width: 100%;
 	border-bottom: 1px solid var(--colour-border);
+	padding: 1rem 2.5rem;
 }
 
 .testimonial-figure {
@@ -21,7 +24,7 @@
 }
 
 .testimonial-blockquote {
-	font-size: 1.5rem;
+	font-size: var(--subsection-heading);
 	font-weight: 600;
 	font-style: italic;
 	letter-spacing: 0.025em;
@@ -30,13 +33,14 @@
 }
 
 .testimonial-figcaption {
-	font-size: 0.875rem;
+	font-size: var(--paragraph-text);
 	font-weight: 400;
+	letter-spacing: 0.025em;
 	color: var(--colour-muted-foreground);
 	margin-top: 1.5rem;
 }
 .testimonial-name {
-	font-size: 1rem;
+	font-size: var(--paragraph-text);
 	font-weight: 600;
 	color: var(--colour-foreground);
 }

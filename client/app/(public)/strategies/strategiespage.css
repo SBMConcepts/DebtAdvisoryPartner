@@ -1,38 +1,39 @@
 @import "../../globals.css";
 
 .strategies-section {
-	background: #f9fff9;
 	width: 100%;
+	background: #f9fff9;
 	display: flex;
 	flex-direction: column;
-	border-bottom: 1px solid var(--colour-border);
+	margin-inline: auto;
+	max-width: 1152px;
+	padding: 1rem 2.5rem;
 }
 
 .strategies-header {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
-	text-align: start;
 }
 
 .strategies-subtitle {
 	color: var(--colour-accent);
-	font-weight: 700;
+	font-weight: 600;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	font-size: 1rem;
+	font-size: var(--subsection-heading);
 }
 
 .strategies-title {
-	font-size: 1.5rem;
-	font-weight: 600;
+	font-size: var(--section-heading);
+	font-weight: 700;
 	letter-spacing: 0.025em;
 	color: var(--colour-foreground);
 	margin-top: 0.75rem;
 }
 
 .strategies-description {
-	font-size: 0.875rem;
+	font-size: var(--paragraph-text);
 	font-weight: 400;
 	color: var(--colour-muted);
 	margin-top: 1rem;
@@ -49,8 +50,8 @@
 .strategies-card {
 	width: 100%;
 	border-radius: var(--radius-lg);
-	border: 1px solid var(--border);
-	background: var(--card);
+	border: 1px solid var(--colour-border);
+	background: var(--colour-card);
 	padding: 1.5rem;
 	box-shadow: var(--shadow-soft);
 	transition: all 0.2s ease-in-out;
@@ -66,28 +67,30 @@
 	justify-content: center;
 	width: 2.75rem;
 	height: 2.75rem;
-	border-radius: var(--radius-md);
+	border-radius: var(--radius-lg);
 	background: rgba(45, 138, 158, 0.2);
 	color: rgba(45, 138, 158, 1);
 }
 
 .strategies-card-title {
-	font-family: var(--font-display);
-	font-size: 1.125rem;
+	font-size: var(--subsection-heading);
 	font-weight: 600;
+	letter-spacing: 0.025em;
 	color: var(--colour-foreground);
-	margin-top: 1.25rem;
+	margin-top: 1rem;
 }
 .strategies-card-body {
-	font-size: 0.875rem;
+	font-size: var(--paragraph-text);
+	font-weight: 400;
+	letter-spacing: 0.025em;
 	color: var(--colour-secondary-500);
 	margin-top: 0.5rem;
 }
 .strategies-card-example {
-	font-size: 0.75rem;
-	font-weight: 600;
+	font-size: var(--label-text);
+	font-weight: 500;
 	color: var(--colour-accent-500);
-	margin-top: 1rem;
+	margin-top: 0.5rem;
 }
 .strategies-card-tag {
 	display: inline-block;
@@ -96,8 +99,8 @@
 	background: rgba(26, 74, 110, 0.1);
 	color: var(--colour-secondary-foreground);
 	padding: 0.25rem 0.625rem;
-	font-size: 0.625rem;
-	font-weight: 700;
+	font-size: var(--label-text);
+	font-weight: 500;
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 }

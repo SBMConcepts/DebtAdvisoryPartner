@@ -2,12 +2,12 @@
 
 @theme inline {
 	/*Typography Scale*/
-	--page-title: 40px; /* 40px - Display, H1*/
-	--section-heading: 32px; /* 32px - H2 */
-	--subsection-heading: 24px; /* 24px - H3, Card titles */
-	--paragraph-text: 16px; /* 16px - Body text, paragraphs */
-	--label-text: 14px; /* 14px - Labels, meta text, captions */
-	--number-text: 20px; /* 20px - Numbers, data points, chart labels, balances, statistics */
+	--page-title: 40px; /* 40px - Display, H1 fw-700*/
+	--section-heading: 32px; /* 32px - H2 fw-700 */
+	--subsection-heading: 24px; /* 24px - H3, Card titles fw-600 */
+	--paragraph-text: 16px; /* 16px - Body text, paragraphs fw-400 */
+	--label-text: 14px; /* 14px - Labels, meta text, captions fw-500*/
+	--number-text: 20px; /* 20px - Numbers, data points, chart labels, balances, statistics fw-600*/
 
 	/* Radius Variables */
 	--radius-sm: calc(var(--radius) - 4px);

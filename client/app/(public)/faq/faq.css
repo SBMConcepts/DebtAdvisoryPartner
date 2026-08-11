@@ -1,8 +1,10 @@
 @import "../../globals.css";
 
 .faq-section {
-	background: var(--card);
+	background: var(--colour-card);
 	width: 100%;
+	max-width: 1152px;
+	margin-inline: auto;
 	display: flex;
 	flex-direction: column;
 	padding: 1rem 2.5rem;
@@ -10,35 +12,34 @@
 
 .faq-heading {
 	width: 100%;
-	padding: 1rem 2.5rem;
 	display: flex;
 	flex-direction: column;
 }
 
 .faq-heading-subtitle {
 	color: var(--colour-accent);
-	font-weight: 700;
+	font-weight: 600;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	font-size: 1rem;
+	font-size: var(--subsection-heading);
 }
 
 .faq-heading-title {
-	font-size: 1.5rem;
-	line-height: 2rem;
-	font-weight: 600;
+	font-size: var(--section-heading);
+	font-weight: 700;
 	letter-spacing: 0.025em;
 	color: var(--colour-foreground);
 	margin-top: 0.75rem;
 }
 
 .faq-section-list {
-	margin-top: 2.5rem;
+	margin-top: 2rem;
 	border-top: 1px solid var(--colour-border);
 }
 
 .faq-item {
-	padding: 1.25rem 0;
+	width: 100%;
+	padding: 1rem 0;
 	border-bottom: 1px solid var(--colour-border);
 }
 
@@ -47,7 +48,7 @@
 	cursor: pointer;
 	align-items: center;
 	justify-content: space-between;
-	font-size: 1rem;
+	font-size: var(--paragraph-text);
 	font-weight: 600;
 	color: var(--colour-primary-500);
 }
@@ -60,7 +61,6 @@
 
 .faq-answer {
 	margin-top: 0.75rem;
-	font-size: 0.875rem;
-	line-height: 1.625rem;
+	font-size: var(--label-text);
 	color: var(--colour-muted-500);
 }
