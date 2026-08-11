@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
+	/*Typography Scale*/
+	--page-title: 40px; /* 40px - Display, H1*/
+	--section-heading: 32px; /* 32px - H2 */
+	--subsection-heading: 24px; /* 24px - H3, Card titles */
+	--paragraph-text: 16px; /* 16px - Body text, paragraphs */
+	--label-text: 14px; /* 14px - Labels, meta text, captions */
+	--number-text: 20px; /* 20px - Numbers, data points, chart labels, balances, statistics */
+
 	/* Radius Variables */
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
@@ -157,6 +165,7 @@
 		#0c2340 0%,
 		#1a4a6e 100%
 	);
+
 	--background-image-gradient-subtle: linear-gradient(
 		180deg,
 		#fdfdfd 0%,

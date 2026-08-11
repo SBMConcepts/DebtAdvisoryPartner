@@ -74,13 +74,11 @@ export function ComparisonCharts({ results, selected, debts }: Props) {
 		:	debts.map((d) => d.name)
 
 	return (
-		<div className="tool-section__consolidation">
-			<div className="flex items-center justify-between">
-				<div className="tool-section__consolidation-header">
-					<h2 className="tool-section__consolidation-title">
-						Strategy comparison
-					</h2>
-					<p className="tool-section__consolidation-description">
+		<div className="comparison-charts__container">
+			<div className="comparison-charts__toolbar">
+				<div className="comparison-charts__header">
+					<h2 className="comparison-charts__title">Strategy comparison</h2>
+					<p className="comparison-charts__description">
 						{view === "balance" &&
 							"Outstanding balance over time, all three strategies."}
 						{view === "interest" &&
@@ -89,7 +87,7 @@ export function ComparisonCharts({ results, selected, debts }: Props) {
 							`Account-by-account balances under ${selectedResult.label}.`}
 					</p>
 				</div>
-				<div className="flex rounded-md border border-border p-0.5 text-xs">
+				<div className="comparison-charts__view-toggle">
 					{(
 						[
 							["balance", "Balance"],
@@ -100,10 +98,8 @@ export function ComparisonCharts({ results, selected, debts }: Props) {
 						<button
 							key={k}
 							onClick={() => setView(k)}
-							className={`rounded px-2.5 py-1 font-medium transition ${
-								view === k ?
-									"bg-primary text-primary-foreground"
-								:	"text-muted-foreground hover:bg-secondary"
+							className={`comparison-charts__view-btn ${
+								view === k ? "comparison-charts__view-btn--active" : ""
 							}`}>
 							{label}
 						</button>
@@ -111,7 +107,7 @@ export function ComparisonCharts({ results, selected, debts }: Props) {
 				</div>
 			</div>
 
-			<div className="tool-section__chart">
+			<div className="comparison-charts__chart">
 				<ResponsiveContainer>
 					{view === "composition" ?
 						<AreaChart
