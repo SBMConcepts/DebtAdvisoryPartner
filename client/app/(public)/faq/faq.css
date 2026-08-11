@@ -3,7 +3,6 @@
 .faq-section {
 	background: var(--colour-card);
 	width: 100%;
-	max-width: 1152px;
 	margin-inline: auto;
 	display: flex;
 	flex-direction: column;

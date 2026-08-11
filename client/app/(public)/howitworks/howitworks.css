@@ -3,7 +3,6 @@
 .howitworks-section {
 	width: 100%;
 	display: flex;
-	max-width: 1152px;
 	flex-direction: column;
 	margin-inline: auto;
 	padding: 1rem 2.5rem;
