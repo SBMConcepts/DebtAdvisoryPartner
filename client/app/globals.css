@@ -177,23 +177,20 @@
 		0 1px 2px rgb(26 26 26 / 0.04), 0 4px 16px rgb(26 26 26 / 0.06);
 	--shadow-elevated:
 		0 4px 12px rgb(26 26 26 / 0.08), 0 16px 40px rgb(26 26 26 / 0.1);
+
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 0 auto;
 }
 
 @layer base {
 	* {
-		border-colour: var(--border);
+		box-sizing: border-box;
 	}
+
 	body {
-		background: var(--background);
-		color: inherit;
-		font-family: var(--font-sans);
-		line-height: 1.5;
-		width: 100%;
-		max-width: 1220px;
 		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
+		font-family: var(--font-sans);
 	}
 
 	h1,
@@ -203,16 +200,8 @@
 	h5,
 	h6 {
 		font-family: var(--font-display);
-		letter-spacing: -0.015em;
 	}
 
-	main,
-	html {
-		width: 100%;
-		max-width: 1220px;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
+	main {
 	}
 }

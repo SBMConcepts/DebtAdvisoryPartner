@@ -42,13 +42,11 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html
-			lang="en"
-			className={`${libreBaskerville.variable} ${ibmPlexSans.variable}`}>
+		<html>
 			<body>
-				<div className="app-container">
+				<div>
 					<SiteHeader />
-					<main className="w-305">{children}</main>
+					<main>{children}</main>
 					<SiteFooter />
 				</div>
 			</body>
