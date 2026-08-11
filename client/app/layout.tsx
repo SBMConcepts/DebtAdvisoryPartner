@@ -48,7 +48,7 @@ export default function RootLayout({
 			<body>
 				<div>
 					<SiteHeader />
-					<main className="flex-1">{children}</main>
+					<main className="w-full">{children}</main>
 					<SiteFooter />
 				</div>
 			</body>
