@@ -185,10 +185,9 @@
 	}
 
 	body {
-		margin: 0;
 		font-family: var(--font-sans);
 		-webkit-font-smoothing: antialiased;
-		text-rendering: optimizeLegibility;
+		-moz-osx-font-smoothing: grayscale;
 	}
 
 	h1,
