@@ -13,17 +13,17 @@
 .closingcta-section {
 	background: #f9fff9;
 	width: 100%;
+	max-width: 1220px;
 	display: flex;
-	padding: 4rem 5rem;
-	margin-inline: auto;
+	flex-direction: column;
+	padding: 1rem 2.5rem;
 }
 
 .closingcta-section-content {
 	width: 100%;
-	overflow: hidden;
 	border-radius: var(--radius-lg);
 	background: var(--colour-card);
-	padding: 2.5rem;
+	padding: 1rem 2.5rem;
 	box-shadow: var(--shadow-elevated);
 }
 
@@ -45,7 +45,6 @@
 .closingcta-section-content-inner-description {
 	font-family: var(--font-sans);
 	font-size: 0.875rem;
-	line-height: 1.25rem;
 	color: var(--colour-muted-500);
 	margin-top: 0.75rem;
 }

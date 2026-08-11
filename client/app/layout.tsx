@@ -46,9 +46,9 @@ export default function RootLayout({
 			lang="en"
 			className={`${libreBaskerville.variable} ${ibmPlexSans.variable}`}>
 			<body>
-				<div>
+				<div className="app-container">
 					<SiteHeader />
-					<main className="w-full">{children}</main>
+					<main className="w-305">{children}</main>
 					<SiteFooter />
 				</div>
 			</body>

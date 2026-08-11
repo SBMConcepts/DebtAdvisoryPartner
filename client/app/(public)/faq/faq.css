@@ -2,17 +2,19 @@
 
 .faq-section {
 	background: var(--card);
-	max-width: 1200px;
 	width: 100%;
-	padding: 4rem 5rem;
-	margin-inline: auto;
+	max-width: 1220px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	padding: 1rem 2.5rem;
 }
 
 .faq-heading {
-	margin: 0 auto;
-	max-width: 1200px;
 	width: 100%;
-	padding: 4rem 1rem;
+	padding: 1rem 2.5rem;
+	display: flex;
+	flex-direction: column;
 }
 
 .faq-heading-subtitle {
@@ -21,7 +23,6 @@
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	font-size: 1rem;
-	line-height: 1.5rem;
 }
 
 .faq-heading-title {

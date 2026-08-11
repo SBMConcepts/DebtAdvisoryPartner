@@ -5,16 +5,16 @@
 	top: 0;
 	z-index: 50;
 	width: 100%;
+	max-width: 1220px;
 	border-bottom: 1px solid var(--colour-border);
 	background: var(--colour-background);
 	backdrop-filter: blur(10px);
 }
 
 .site-header__container {
-	margin-inline: auto;
 	display: flex;
+	flex-direction: row;
 	height: 64px;
-	max-width: 1440px;
 	width: 100%;
 	min-width: 320px;
 	align-items: center;

@@ -188,6 +188,12 @@
 		color: inherit;
 		font-family: var(--font-sans);
 		line-height: 1.5;
+		width: 100%;
+		max-width: 1220px;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
 	}
 
 	h1,
@@ -198,5 +204,15 @@
 	h6 {
 		font-family: var(--font-display);
 		letter-spacing: -0.015em;
+	}
+
+	main,
+	html {
+		width: 100%;
+		max-width: 1220px;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
 	}
 }

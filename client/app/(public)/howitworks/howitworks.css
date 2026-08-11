@@ -3,9 +3,8 @@
 .howitworks-section {
 	width: 100%;
 	display: flex;
-	max-width: 1200px;
-	padding: 4rem 5rem;
-	margin-inline: auto;
+	max-width: 1220px;
+	padding: 1rem 2.5rem;
 }
 
 .howitworks-section-content {
@@ -16,7 +15,8 @@
 
 .howitworks-section-header {
 	width: 100%;
-	margin-inline: auto;
+	display: flex;
+	flex-direction: column;
 	text-align: start;
 }
 
@@ -26,7 +26,6 @@
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	font-size: 1rem;
-	line-height: 1.5rem;
 }
 
 .howitworks-section-title {
@@ -47,8 +46,8 @@
 
 .howitworks-section-step {
 	border-radius: var(--radius-lg);
-	border: 1px solid var(--border);
-	background: var(--card);
+	border: 1px solid var(--colour-border);
+	background: var(--colour-card);
 	padding: 1.5rem;
 	box-shadow: var(--shadow-soft);
 	transition: all 0.2s ease-in-out;
@@ -85,7 +84,6 @@
 .howitworks-section-step-title {
 	font-family: var(--font-display);
 	font-size: 1.125rem;
-	line-height: 1.75rem;
 	font-weight: 600;
 	color: var(--colour-foreground);
 	margin-top: 1.25rem;
@@ -93,7 +91,7 @@
 
 .howitworks-section-step-body {
 	font-size: 0.875rem;
-	line-height: 1.25rem;
+	letter-spacing: 0.025em;
 	color: var(--colour-secondary-500);
 	margin-top: 0.5rem;
 }
