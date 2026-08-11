@@ -101,13 +101,13 @@ export default function ToolPage() {
 
 	return (
 		<div className="tool-page">
-			<section className="tool-section">
-				<div className="tool-section-header">
-					<p className="tool-section-subtitle">Debt Tool</p>
-					<h1 className="tool-section-title">
+			<section className="tool-page__hero">
+				<div className="tool-page__hero-header">
+					<p className="tool-page__hero-subtitle">Debt Tool</p>
+					<h1 className="tool-page__hero-title">
 						Build and compare your debt payoff plan
 					</h1>
-					<p className="tool-section-description">
+					<p className="tool-page__hero-description">
 						Enter your accounts and cash flow. We model avalanche, snowball and
 						consolidation month by month - including interest, service fees and
 						credit life - so you can see the real cost of each route
@@ -115,23 +115,25 @@ export default function ToolPage() {
 				</div>
 			</section>
 
-			<section className="tool-section__content">
-				<div className="tool-section__grid">
+			<section className="tool-page__content">
+				<div className="tool-page__grid">
 					{/* LEFT: Inputs + Results */}
-					<div className="tool-section__main">
+					<div className="tool-page__main">
 						{/* Debts table */}
 						<DebtInputTable debts={debts} onChange={setDebts} />
 
 						{/* Strategy cards */}
-						<div className="strategy-card">
+						<div className="tool-page__strategy-section">
 							<StrategyCards
 								results={results}
 								selected={selected}
 								onSelect={setSelected}
 							/>
-							<p className="mt-3 text-xs text-muted-foreground">
+							<p className="tool-page__strategy-note">
 								Cheapest route:{" "}
-								<strong className="text-foreground">{bestOverall.label}</strong>{" "}
+								<strong className="tool-page__strategy-note-highlight">
+									{bestOverall.label}
+								</strong>{" "}
 								at {formatZAR(bestOverall.totalPaid)} repaid. Select a card to
 								drive the charts, timeline and schedule below.
 							</p>
@@ -169,7 +171,7 @@ export default function ToolPage() {
 					</div>
 
 					{/* RIGHT: Affordability sidebar */}
-					<aside className="tool-section__affordability-sidebar">
+					<aside className="tool-page__sidebar">
 						<AffordabilityPanel
 							debts={debts}
 							income={income}
@@ -182,14 +184,12 @@ export default function ToolPage() {
 							onStress={setStress}
 						/>
 
-						<div className="tool-section__affordability-sidebar-card tool-section__affordability-sidebar-card--secondary">
-							<p className="tool-section__affordability-sidebar-card-coming-soon-title">
-								Coming soon
-							</p>
-							<p className="tool-section__affordability-sidebar-card-coming-soon-subtitle ">
+						<div className="tool-page__sidebar-card tool-page__sidebar-card--secondary">
+							<p className="tool-page__coming-soon-title">Coming soon</p>
+							<p className="tool-page__coming-soon-subtitle">
 								Save & track your plan
 							</p>
-							<p className="tool-section__affordability-sidebar-card-coming-soon-description">
+							<p className="tool-page__coming-soon-description">
 								Subscriptions will let you save scenarios, track monthly
 								progress and get alerts.
 							</p>

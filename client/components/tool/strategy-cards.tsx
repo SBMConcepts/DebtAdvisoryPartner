@@ -35,7 +35,7 @@ export function StrategyCards({ results, selected, onSelect }: Props) {
 	const bestCost = Math.min(...results.map((r) => r.totalPaid))
 
 	return (
-		<div className="tool-section__strategy-cards">
+		<div className="strategy-cards-container">
 			{results.map((r) => {
 				const delta = r.totalPaid - bestCost
 				return (
@@ -43,34 +43,36 @@ export function StrategyCards({ results, selected, onSelect }: Props) {
 						key={r.key}
 						onClick={() => onSelect(r.key)}
 						aria-pressed={r.key === selected}
-						className="strategy-card">
-						<div className="strategy-card__header">
+						className="strategy-cards__card">
+						<div className="strategy-cards__card-header">
 							<span
-								className="strategy-card__icon"
+								className="strategy-cards__card-icon"
 								style={{
 									backgroundColor: STRATEGY_COLORS[r.key],
-									color: "#fff",
+									color: "#ffffff",
 								}}>
 								{ICONS[r.key]}
 							</span>
 							<div>
-								<p className="strategy-card__title">{r.label}</p>
-								<p className="strategy-card__tagline">{TAGLINES[r.key]}</p>
+								<p className="strategy-cards__card-label">{r.label}</p>
+								<p className="strategy-cards__card-tagline">
+									{TAGLINES[r.key]}
+								</p>
 							</div>
 						</div>
 
-						<dl className="strategy-card__stats">
+						<dl className="strategy-cards__card-stats">
 							<Cell label="Debt-free in" value={formatMonths(r.months)} />
 							<Cell label="Total interest" value={formatZAR(r.totalInterest)} />
 							<Cell label="Fees paid" value={formatZAR(r.totalFees)} />
 							<Cell label="Total repaid" value={formatZAR(r.totalPaid)} />
 						</dl>
 
-						<p className="mt-2 text-xs text-muted-foreground">
+						<p className="strategy-cards__card-cost-delta">
 							{delta <= 1 ?
 								<span className="text-green-500">Cheapest overall</span>
 							:	<span className="text-red-500">
-									<strong className="text-foreground">
+									<strong className="strategy-cards__card-cost-delta-amount">
 										+{formatZAR(delta)}
 									</strong>{" "}
 									more than the cheapest option
@@ -79,13 +81,15 @@ export function StrategyCards({ results, selected, onSelect }: Props) {
 						</p>
 
 						{r.payoffOrder.length > 0 && (
-							<div className="strategy-card__payoff-order-container">
-								<p className="strategy-card__payoff-order-label">
+							<div className="strategy-cards__card-payoff-order-container">
+								<p className="strategy-cards__card-payoff-order-label">
 									Payoff order
 								</p>
-								<ol className="strategy-card__payoff-order">
+								<ol className="strategy-cards__card-payoff-order-items">
 									{r.payoffOrder.map((n, i) => (
-										<li key={n} className="strategy-card__payoff-order-item">
+										<li
+											key={n}
+											className="strategy-cards__card-payoff-order-item">
 											{i + 1}. {n}
 										</li>
 									))}
@@ -101,9 +105,9 @@ export function StrategyCards({ results, selected, onSelect }: Props) {
 
 function Cell({ label, value }: { label: string; value: string }) {
 	return (
-		<div className="stat-item">
-			<dt className="stat-label">{label}</dt>
-			<dd className="stat-value">{value}</dd>
+		<div className="strategy-cards__card-stat-item">
+			<dt className="strategy-cards__card-stat-label">{label}</dt>
+			<dd className="strategy-cards__card-stat-value">{value}</dd>
 		</div>
 	)
 }
