@@ -2,10 +2,8 @@
 
 .site-footer {
 	width: 100%;
-	max-width: 1220px;
 	display: flex;
 	flex-direction: column;
-	height: 100%;
 	border-top: 1px solid var(--colour-border);
 	background: var(--colour-background);
 	backdrop-filter: blur(10px);
@@ -54,7 +52,6 @@
 	font-weight: 400;
 	text-align: left;
 	margin: 0;
-	max-width: 400px;
 	width: 100%;
 	color: var(--colour-muted);
 }
@@ -66,7 +63,6 @@
 
 .site-footer__navigation {
 	width: 100%;
-	max-width: 800px;
 	flex-direction: row;
 	display: flex;
 	gap: 2rem;

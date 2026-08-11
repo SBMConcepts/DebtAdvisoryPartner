@@ -1,23 +1,7 @@
 import type { Metadata } from "next"
-import { Libre_Baskerville, IBM_Plex_Sans } from "next/font/google"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-
-const libreBaskerville = Libre_Baskerville({
-	subsets: ["latin"],
-	weight: ["400", "700"],
-	style: ["normal", "italic"],
-	variable: "--font-baskerville",
-	display: "swap",
-})
-
-const ibmPlexSans = IBM_Plex_Sans({
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	variable: "--font-plex",
-	display: "swap",
-})
 
 export const metadata: Metadata = {
 	title: "D.A.P - Take Control of Your Debt",
