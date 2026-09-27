@@ -3,7 +3,7 @@
 .site-header {
 	position: sticky;
 	top: 0;
-	z-index: 50;
+	z-index: 40;
 	width: 100%;
 	border-bottom: 1px solid var(--colour-border);
 	background: var(--colour-background);
@@ -11,90 +11,100 @@
 }
 
 .site-header__container {
-	display: flex;
-	flex-direction: row;
+	margin-left: auto;
+	margin-right: auto;
 	height: 64px;
-	width: 100%;
-	min-width: 320px;
+	max-width: 100%;
+	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding-inline: 16px;
+
+	overflow: hidden;
+	@media (min-width: 680px) {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
 }
 
 .site-header__brand {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	justify-content: center;
+	padding-inline: 16px;
+	box-sizing: border-box;
 }
 
 .site-header__logo {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	border-radius: 0;
-	gap: 4px;
 }
 
-.site-header__logo-icon {
-	width: 32px;
-	height: 32px;
-	background: var(--colour-primary-500);
-	color: var(--colour-background-primary-500);
-	border-radius: var(--radius-lg);
-	align-items: center;
-	justify-content: center;
-	display: flex;
-}
-.site-header__logo-text {
-	font-size: 1.25rem;
-	font-weight: 700;
-	letter-spacing: 0.05em;
-	color: var(--colour-primary-500);
+.site-header__image {
+	height: 64px;
+	width: auto;
+	box-sizing: border-box;
+	object-fit: contain;
+	object-position: center;
+	max-width: 100%;
+	min-width: 0;
+	max-height: 64px;
+	min-height: 64px;
+	aspect-ratio: auto 64 / 64;
+	overflow: hidden;
 }
 
 .site-header__nav {
 	display: none;
-	gap: 16px;
-	@media (min-width: 768px) {
+	gap: 4px;
+	align-items: center;
+	@media (min-width: 680px) {
 		display: flex;
 	}
 }
 
 .site-header__nav-link {
-	padding: 8px 12px;
-	font-size: 0.875rem;
-	font-weight: 500;
-	transition: color 0.2s ease-in-out;
-}
-
-.site-header__nav-link--active {
-	background: var(--accent);
-	color: var(--colour-background-primary-500);
-	border-radius: var(--radius-md);
-}
-
-.site-header__nav-link--inactive {
-	color: var(--muted);
-	&:hover {
-		background: var(--accent);
-		color: var(--colour-background-primary-500);
-		border-radius: var(--radius-md);
-		transition:
-			background 0.2s ease-in-out,
-			color 0.2s ease-in-out;
+	display: none;
+	@media (min-width: 680px) {
+		display: flex;
 	}
 }
 
-.site-header__actions {
-	display: flex;
-	align-items: center;
-	gap: 8px;
+.site-header__nav-link--active {
+	border-radius: 6px;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
+}
+
+.site-header__nav-link--inactive {
+	border-radius: 6px;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	font-size: 14px;
+	line-height: 20px;
+	transition-property:
+		color, var(--colour-background), var(--colour-border),
+		var(--colour-foreground), fill, stroke;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 150ms;
+}
+
+.site-header__nav-link--inactive:hover {
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
 }
 
 .site-header__cta {
 	padding: 8px 16px;
-	font-size: 0.875rem;
-	font-weight: 700;
+	font-size: 14px;
 	background: var(--colour-cta-primary-500);
 	color: var(--colour-background-primary-500);
 	border-radius: var(--radius-md);
@@ -109,69 +119,79 @@
 }
 
 .site-header__menu-toggle {
-	display: flex;
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 40px;
-	height: 40px;
+	width: 36px;
+	height: 36px;
 	border-radius: var(--radius-md);
-	background: var(--colour-background-primary-500);
-	color: var(--colour-primary-500);
-	transition:
-		background 0.2s ease-in-out,
-		color 0.2s ease-in-out;
-	&:hover {
-		background: var(--accent);
-		color: var(--colour-background-primary-500);
-	}
+	border: 1px solid var(--colour-border);
 	@media (min-width: 768px) {
 		display: none;
 	}
 }
 
 .site-header__mobile-menu {
-	position: absolute;
-	top: 64px;
-	left: 0;
-	width: 100%;
-	background: var(--colour-background-primary-500);
-	border-bottom: 1px solid var(--colour-border);
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	padding: 16px;
+	border-top-width: 1px;
+	background-color: var(--colour-background-primary-500);
 	@media (min-width: 768px) {
 		display: none;
 	}
 }
 
 .site-header__mobile-menu-links {
+	margin-left: auto;
+	margin-right: auto;
 	display: flex;
+	max-width: 100%;
 	flex-direction: column;
-	gap: 8px;
+	gap: 0.25rem;
+	padding-left: 1rem;
+	padding-right: 1rem;
+	padding-top: 0.75rem;
+	padding-bottom: 0.75rem;
 }
 
 .site-header__mobile-menu-link {
-	padding: 8px 12px;
-	font-size: 0.875rem;
+	border-radius: var(--radius-md);
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	font-size: 14px;
+	line-height: 20px;
 	font-weight: 500;
-	transition: color 0.2s ease-in-out;
 }
 
 .site-header__mobile-menu-link--active {
-	background: var(--accent);
-	color: var(--colour-background-primary-500);
-	border-radius: var(--radius-md);
+	border-radius: 6px;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
 }
 
 .site-header__mobile-menu-link--inactive {
-	color: var(--muted);
-	&:hover {
-		background: var(--accent);
-		color: var(--colour-background-primary-500);
-		border-radius: var(--radius-md);
-		transition:
-			background 0.2s ease-in-out,
-			color 0.2s ease-in-out;
-	}
+	border-radius: 6px;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	font-size: 14px;
+	line-height: 20px;
+	transition-property:
+		color, var(--colour-background), var(--colour-border),
+		var(--colour-foreground), fill, stroke;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 150ms;
+}
+
+.site-header__mobile-menu-link--inactive:hover {
+	background-color: var(--colour-accent);
+	color: var(--colour-background);
 }

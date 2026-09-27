@@ -1,16 +1,27 @@
+/* eslint-disable @next/next/no-img-element */
+"use client"
 import Link from "next/link"
-import { ShieldCheck } from "lucide-react"
 import "./footer.css"
+
+import BrandFull from "../public/dawn_analytics_logo.png"
 
 export function SiteFooter() {
 	return (
 		<footer className="site-footer">
-			<div className="site-footer-content">
+			<div className="site-footer-container">
 				<div className="site-footer__brand">
-					<span className="site-footer__brand-icon">
-						<ShieldCheck />
-					</span>
-					<span className="site-footer__brand-name">D.A.P</span>
+					<a
+						onClick={() => (window.location.href = "/")}
+						className="site-footer__logo">
+						<img
+							className="site-footer__image"
+							src={BrandFull.src}
+							alt="Dawn Analytics Logo"
+							width={846}
+							height={240}
+						/>
+					</a>
+
 					<p className="site-footer__brand-description">
 						Clear, evidence-based tools to help South Africans understand their
 						debt, choose a payoff strategy, and reach financial freedom.
@@ -26,13 +37,13 @@ export function SiteFooter() {
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/library" className="site-footer__section-link">
-									Resource Library
+								<Link href="/blog" className="site-footer__section-link">
+									Articles
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/blog" className="site-footer__section-link">
-									Articles
+								<Link href="/library" className="site-footer__section-link">
+									Library
 								</Link>
 							</li>
 						</ul>
@@ -50,8 +61,13 @@ export function SiteFooter() {
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
+								<a href="/terms-of-use" className="site-footer__section-link">
+									Terms of Use
+								</a>
+							</li>
+							<li className="site-footer__section-item">
 								<a
-									href="mailto:hello@tallydebt.co.za"
+									href="mailto:admin@dawn-analytics.com"
 									className="site-footer__section-link">
 									Contact
 								</a>
@@ -64,8 +80,8 @@ export function SiteFooter() {
 			<div className="site-footer__bottom">
 				<div className="site-footer__bottom-content">
 					<p className="site-footer__bottom-text">
-						© {new Date().getFullYear()} Debt Advisory Partner. Information only
-						— not financial advice.
+						© {new Date().getFullYear()} Dawn Analytics. Information only and
+						Educational Tool — not financial advice.
 					</p>
 					<p className="site-footer__bottom-text">Made for South Africa 🇿🇦</p>
 				</div>

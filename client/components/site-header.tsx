@@ -24,16 +24,15 @@ export function SiteHeader() {
 			<header className="site-header">
 				<div className="site-header__container">
 					<div className="site-header__brand">
-						<button
+						<a
 							onClick={() => (window.location.href = "/")}
 							className="site-header__logo">
 							<img
-								className="site-header__icon"
-								//src={BrandFull}
+								className="site-header__image"
+								src={BrandFull.src}
 								alt="Dawn Analytics Logo"
 							/>
-							<span className="site-header__logo-text">D.A.P</span>
-						</button>
+						</a>
 					</div>
 
 					<nav className="site-header__nav">

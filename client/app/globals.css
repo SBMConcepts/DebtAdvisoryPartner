@@ -59,7 +59,7 @@
 	--colour-primary: var(--primary);
 	--colour-primary-foreground: var(--primary-foreground);
 	--colour-secondary: var(--secondary);
-	--colour-secondary-foreground: var(--secondary-foreground);
+	--colour-secondary-foreground: var(--colour-secondary-500);
 	--colour-accent: var(--accent);
 	--colour-accent-foreground: var(--accent-foreground);
 	--colour-muted: var(--muted);
