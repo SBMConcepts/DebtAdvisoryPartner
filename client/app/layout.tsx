@@ -4,14 +4,14 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 
 export const metadata: Metadata = {
-	title: "D.A.P - Take Control of Your Debt",
+	title: "Dawn Analytics — Debt Planning for South Africans",
 	description:
-		"Evidence-based debt-payoff planning built for South African households and small entrepreneurs. Compare avalanche, snowball and consolidation in ZAR — privately, on your device.",
+		"Evidence-based debt-payoff planning built for South African households and small entrepreneurs. Compare avalanche, snowball and consolidation in Rands — privately, on your device.",
 	authors: [{ name: "Dawn Analytics Pty Ltd" }],
 	openGraph: {
-		title: "D.A.P - Take Control of Your Debt",
+		title: "Dawn Analytics — Debt Planning for South Africans",
 		description:
-			"Evidence-based debt-payoff planning built for South African households and small entrepreneurs. Compare avalanche, snowball and consolidation in ZAR — privately, on your device.",
+			"Evidence-based debt-payoff planning built for South African households and small entrepreneurs. Compare avalanche, snowball and consolidation in Rands — privately, on your device.",
 		type: "website",
 	},
 	twitter: {

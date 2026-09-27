@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Metadata } from "next"
 import { articles } from "@/lib/content"
 import { ArrowLeft } from "lucide-react"
+import { articleImages } from "../../../../lib/article-images"
 
 interface Props {
 	params: { slug: string }
@@ -13,7 +15,7 @@ export function generateMetadata({ params }: Props): Metadata {
 	if (!article) return { title: "Article Not Found" }
 
 	return {
-		title: `${article.title} — Tally`,
+		title: `${article.title} —  Dawn Analytics`,
 		description: article.excerpt,
 		openGraph: {
 			title: article.title,
@@ -29,6 +31,8 @@ export default function ArticlePage({ params }: Props) {
 	if (!article) {
 		notFound()
 	}
+
+	const image = articleImages[article.slug]
 
 	return (
 		<article className="mx-auto max-w-3xl px-6 py-24">

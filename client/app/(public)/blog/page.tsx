@@ -1,13 +1,18 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
 import { Metadata } from "next"
 import { articles } from "@/lib/content"
 import { ArrowRight } from "lucide-react"
 import "./blogpage.css"
+import { articleImages } from "../../../lib/article-images"
 
 export const metadata: Metadata = {
-	title: "Articles & Insights — DAWN",
+	title: "Articles & Insights — Dawn Analytics",
 	description:
 		"Articles, think pieces and explainers on personal finance and financial literacy in South Africa.",
+	openGraph: {
+		type: "website",
+	},
 }
 
 export default function BlogPage() {
@@ -61,6 +66,13 @@ export default function BlogPage() {
 							key={a.slug}
 							href={`/blog/${a.slug}`}
 							className="blog-page__card">
+							<img
+								src={articleImages[a.slug].src}
+								alt={articleImages[a.slug].alt}
+								width={1536}
+								height={1024}
+								className="h-full min-h-72 w-full object-cover"
+							/>
 							<span className="blog-page__badge">{a.category}</span>
 							<h3 className="blog-page__card-title">{a.title}</h3>
 							<p className="blog-page__card-excerpt">{a.excerpt}</p>

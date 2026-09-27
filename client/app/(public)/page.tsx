@@ -1,6 +1,8 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
 import { ArrowRight, ShieldCheck } from "lucide-react"
 import "./hero.css"
+import homeFamily from "../../public/home-family-planning.jpg"
 
 export default function HeroSection() {
 	return (
@@ -38,6 +40,14 @@ export default function HeroSection() {
 						<div className="hero-section-right">
 							<div className="hero-section-mockup-overlay" />
 							<div className="hero-section-mockup">
+								<img
+									src={homeFamily.src}
+									alt="South African couple calmly planning their household finances together"
+									width={1536}
+									height={1024}
+									fetchPriority="high"
+									className="aspect-4/3 w-full object-cover"
+								/>
 								<div className="hero-section-mockup-header">
 									<div className="hero-section-mockup-dots">
 										<span className="hero-section-mockup__dot-red" />
