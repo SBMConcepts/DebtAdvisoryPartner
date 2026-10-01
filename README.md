@@ -1,6 +1,6 @@
-# Debt Advisory Platform
+# Dawn Analytics Platform
 
-**Debt Advisory Platform** is a comprehensive, modern web application designed to help South African households manage, understand, and strategically pay off their debt. It provides free, evidence-based tools (avalanche, snowball, and consolidation calculators) alongside educational resources, while serving as a full case-management platform for NCR-registered debt counsellors.
+**Dawn Analytics Platform** is a comprehensive, modern web application designed to help South African households manage, understand, and strategically pay off their debt. It provides free, evidence-based tools (avalanche, snowball, and consolidation calculators) alongside educational resources, while serving as a full case-management platform for NCR-registered debt counsellors.
 
 This repository is structured as a **Monorepo** containing both the Next.js frontend client and the NestJS backend server.
 
