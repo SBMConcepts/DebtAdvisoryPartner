@@ -12,6 +12,10 @@ This directory contains the backend REST API for Dawn Analytics Platform, built 
 - **Background Processing:** BullMQ integration backed by Redis to handle heavy tasks like PDF generation (NCA compliance forms) and email dispatch.
 - **Payments:** Webhook handlers and checkout generation for the PayFast payment gateway.
 
+## PayFast idempotency integration test
+
+Run `npm run test:e2e` with `PREMIUM_USER_JWT` set to a valid premium-user token against a running backend. The test targets `http://localhost:3000/api/v1` by default; set `API_URL` to override it. The PayFast checkout test is skipped when `PREMIUM_USER_JWT` is not set. It requires the checkout endpoint and idempotency handling to be available in the target backend.
+
 ## 📂 Folder Structure
 
 ```bash
