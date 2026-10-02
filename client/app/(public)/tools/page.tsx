@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
+import dynamic from "next/dynamic"
 import { useMemo, useState } from "react"
 
 import {
@@ -14,13 +15,20 @@ import {
 import { DebtInputTable } from "@/components/tool/debt-input-table"
 import { AffordabilityPanel } from "@/components/tool/affordability-panel"
 import { StrategyCards } from "@/components/tool/strategy-cards"
-import { ComparisonCharts } from "@/components/tool/comparison-charts"
 import { ConsolidationEstimator } from "@/components/tool/consolidation-estimator"
 import { ProgressTimeline } from "@/components/tool/progress-timeline"
 import { AmortisationTable } from "@/components/tool/amortisation-table"
 import "./tools.css"
 import "./strategycard.css"
 import toolReassurance from "../../../public/tool-reassurance.jpg"
+
+const ComparisonCharts = dynamic(
+	() =>
+		import("@/components/tool/comparison-charts").then(
+			(module) => module.ComparisonCharts,
+		),
+	{ ssr: false },
+)
 
 const sample: Debt[] = [
 	{
