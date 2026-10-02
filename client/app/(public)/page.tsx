@@ -26,7 +26,7 @@ export default function HeroSection() {
 							</p>
 							<div className="hero-section-actions">
 								<Link href="/tools" className="hero-section-action-btn">
-									Access Debt Tool
+									Dawns-Debt Tool
 									<ArrowRight className="hero-section-action-btn-icon" />
 								</Link>
 								<div className="hero-section-action-info">
