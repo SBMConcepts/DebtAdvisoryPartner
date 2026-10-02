@@ -12,6 +12,14 @@ on:
     paths:
       - "client/**"
       - ".github/workflows/QA-test-agent.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: client
 
 jobs:
   test-and-validate:
