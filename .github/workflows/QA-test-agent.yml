@@ -1,10 +1,16 @@
-name: 🇿🇦 Fintech Automated Testing Agent Suite
+name: Fintech Automated Testing Agent Suite
 
 on:
   pull_request:
-    branches: [main, develop]
+    paths:
+      - "/**"
+      - ".github/workflows/QA-test-agent.yml"
+    branches: [master]
   push:
-    branches: [main]
+    paths:
+      - "/**"
+      - ".github/workflows/QA-test-agent.yml"
+    branches: [master]
 
 jobs:
   test-and-validate:
@@ -17,11 +23,11 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres_test_pwd
-          POSTGRES_DB: debt_SaaS_test
+          POSTGRES_DB: dawn_saas_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d debt_SaaS_test"
+          --health-cmd "pg_isready -U postgres -d dawn_saas_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -56,7 +62,7 @@ jobs:
       - name: 🚀 Push Database Schema to Test Instance
         run: npx prisma db push --accept-data-loss
         env:
-          DATABASE_URL: "postgresql://postgres:postgres_test_pwd@localhost:5432/debt_SaaS_test?schema=public"
+          DATABASE_URL: "postgresql://postgres:postgres_test_pwd@localhost:5432/dawn_saas_test?schema=public"
 
       - name: 🧪 Run Automated QA & Testing Agent Suite
         run: npm run test:e2e
@@ -67,7 +73,7 @@ jobs:
           API_URL: http://localhost:3000/api/v1
 
           # Database & Cache Layer
-          DATABASE_URL: "postgresql://postgres:postgres_test_pwd@localhost:5432/debt_SaaS_test?schema=public"
+          DATABASE_URL: "postgresql://postgres:postgres_test_pwd@localhost:5432/dawn_saas_test?schema=public"
           REDIS_HOST: localhost
           REDIS_PORT: 6379
           REDIS_PASSWORD: ""
@@ -90,8 +96,6 @@ jobs:
           PAYFAST_PASSPHRASE: test_payfast_passphrase_secure
           PAYFAST_NOTIFY_URL: http://localhost:3000/api/v1/payments/payfast/notify
 
-          # 🧡 CLOUDFLARE WRANGLER & EDGENEXT BINDINGS
-          # Instructs the automation testing agent on worker environment specifics
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: "false"
           NEXT_LOG_LEVEL: debug
