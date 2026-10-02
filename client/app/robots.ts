@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
 			allow: "/",
 			disallow: ["/login/", "/register/", "/consumer/", "/counsellor/"],
 		},
-		sitemap: `${siteUrl}/sitemap.xml`,
+		sitemap: `${siteUrl}/sitemap.ts`,
 		host: siteUrl,
 	}
 }
