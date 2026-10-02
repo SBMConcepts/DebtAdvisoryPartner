@@ -10,8 +10,8 @@ export default function StrategiesPage() {
 					One honest comparison, in rands and cents.
 				</h2>
 				<p className="strategies-description">
-					Most people pick a payoff method by feel. Tally shows you the real
-					trade-off between each option for <em>your</em> debts.
+					Most people pick a payoff method by feel. Dawn-Debt Tool shows you the
+					real trade-off between each option for <em>your</em> debts.
 				</p>
 			</div>
 

@@ -7,7 +7,7 @@ import "./blogpage.css"
 import { articleImages } from "../../../lib/article-images"
 
 export const metadata: Metadata = {
-	title: "Articles & Insights — Dawn Analytics",
+	title: "Dawn Analytics SA — Articles & Insights",
 	description:
 		"Articles, think pieces and explainers on personal finance and financial literacy in South Africa.",
 	openGraph: {

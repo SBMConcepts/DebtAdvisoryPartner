@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 		template: "%s | Dawn Analytics SA",
 	},
 	description:
-		"Educational debt-planning tools and financial literacy resources for South Africans. Not regulated financial or debt-counselling advice.",
+		"Educational debt-analysis tools and financial literacy resources for South Africans. Not regulated financial or debt-counselling advice.",
 	authors: [{ name: "Dawn Analytics Pty Ltd" }],
 	alternates: {
 		canonical: "/",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 		title:
 			"Dawn Analytics SA — Debt Clarity and Financial Literacy for South Africans",
 		description:
-			"Educational debt-planning tools and financial literacy resources for South Africans.",
+			"Educational debt-analysis tools and financial literacy resources for South Africans.",
 		type: "website",
 		url: siteUrl,
 		siteName: "Dawn Analytics SA",
@@ -48,7 +48,7 @@ const structuredData = [
 		legalName: "Dawn Analytics Pty Ltd",
 		url: siteUrl,
 		description:
-			"Educational debt-planning tools and financial literacy resources for South Africans.",
+			"Educational debt-analysis tools and financial literacy resources for South Africans.",
 	},
 	{
 		"@context": "https://schema.org",
@@ -56,7 +56,17 @@ const structuredData = [
 		name: "Dawn Analytics SA",
 		url: siteUrl,
 		description:
-			"Educational debt-planning tools and financial literacy resources for South Africans.",
+			"Educational debt-analysis tools and financial literacy resources for South Africans.",
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		name: "Dawn Analytics SA",
+		legalName: "Dawn Analytics Pty Ltd",
+		url: siteUrl,
+		description:
+			"Educational debt-analysis tools and financial literacy resources for South Africans.",
+		sameAs: ["https://www.linkedin.com/company/dawn-analytics-sa/"],
 	},
 ]
 

@@ -8,14 +8,14 @@ export default function ClosingCTA() {
 			<div className="closingcta-section-content ">
 				<div className="closingcta-section-content-inner">
 					<h2 className="closingcta-section-content-inner-heading">
-						Ready to see your debt-free date?
+						Ready to understand your finances and see your debt-free date?
 					</h2>
 					<p className="closingcta-section-content-inner-description">
 						Free, private, and built specifically for South African borrowers.
 						No sign-up, no bank connection, no upsell.
 					</p>
 					<Link href="/tools" className="closingcta-section-content-inner-cta ">
-						Launch the Debt Tool
+						Launch the Dawn-Debt Tool
 						<ArrowRight className="closingcta-section-content-inner-cta-icon" />
 					</Link>
 				</div>

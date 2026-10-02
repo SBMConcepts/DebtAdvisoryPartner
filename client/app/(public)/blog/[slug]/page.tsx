@@ -15,7 +15,7 @@ export function generateMetadata({ params }: Props): Metadata {
 	if (!article) return { title: "Article Not Found" }
 
 	return {
-		title: `${article.title} —  Dawn Analytics`,
+		title: `${article.title} —  Dawn Analytics SA - Educational debt-analysis tools and financial literacy resources for South Africans.`,
 		description: article.excerpt,
 		alternates: {
 			canonical: `/blog/${article.slug}`,
@@ -118,12 +118,12 @@ export default function ArticlePage({ params }: Props) {
 					Ready to put this into practice?
 				</p>
 				<p className="mt-1 text-sm text-muted-foreground mb-4">
-					Open the Tally Debt Tool to plan your own payoff strategy.
+					Open the Dawn-Debt Tool to plan your own payoff strategy.
 				</p>
 				<Link
 					href="/tools"
 					className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground">
-					Open Debt Tool
+					Open Dawn-Debt Tool
 				</Link>
 			</div>
 		</article>
