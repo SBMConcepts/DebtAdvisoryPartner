@@ -24,105 +24,32 @@ defaults:
 jobs:
   test-and-validate:
     runs-on: ubuntu-latest
-
-    services:
-      # Native GitHub Service Container for isolated PostgreSQL testing
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres_test_pwd
-          POSTGRES_DB: dawn_saas_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d dawn_saas_test"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
-      # Native GitHub Service Container for isolated Redis (BullMQ queue testing)
-      redis:
-        image: redis:7-alpine
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+    defaults:
+      run:
+        working-directory: client
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js Environment
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22" # Optimal parity for NestJS 11 & React 19
-          cache: "npm"
+          node-version: "22"
+          cache: npm
           cache-dependency-path: client/package-lock.json
 
-      - name: Install Project Dependencies
+      - name: Install dependencies
         run: npm ci
 
-      - name: Generate Prisma Client
-        run: npx prisma generate
+      - name: Lint
+        run: npm run lint
 
-      - name: Push Database Schema to Test Instance
-        run: npx prisma db push --accept-data-loss
-        env:
-          DATABASE_URL: >-
-            postgresql://postgres:postgres_test_pwd@localhost:5432/dawn_saas_test?schema=public
+      - name: Build
+        run: npm run build
 
-      - name: Run Automated QA & Testing Agent Suite
-        run: npm run test:e2e
-        env:
-          # Application Context
-          NODE_ENV: test
-          APP_URL: http://localhost:3000
-          API_URL: http://localhost:3000/api/v1
+      - name: Test
+        run: npm test
 
-          # Database & Cache Layer
-          DATABASE_URL: "postgresql://postgres:postgres_test_pwd@localhost:5432/dawn_saas_test?schema=public"
-          REDIS_HOST: localhost
-          REDIS_PORT: 6379
-          REDIS_PASSWORD: ""
-          REDIS_DB_QUEUE: 1
-
-          # Security & Compliance Frameworks
-          JWT_SECRET: github_actions_pipeline_runtime_secret_key_998877!
-          JWT_EXPIRATION_TIME: 15m
-          POPIA_STRICT_TEST_MASKING: true
-
-          # 🇿🇦 South African Macroeconomic Variables (NCA)
-          ZA_PRIME_RATE: 11.25
-          NCR_MAX_INITIATION_FEE_ZAR: 165.00
-          NCR_MAX_MONTHLY_SERVICE_FEE_ZAR: 60.00
-          NCR_VAT_RATE: 0.15
-
-          # Sandbox Integrations
-          PAYFAST_MERCHANT_ID: 10000100
-          PAYFAST_MERCHANT_KEY: 46ca277420ee1
-          PAYFAST_PASSPHRASE: test_payfast_passphrase_secure
-          PAYFAST_NOTIFY_URL: http://localhost:3000/api/v1/payments/payfast/notify
-
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_SEND_METRICS: "false"
-          NEXT_LOG_LEVEL: debug
-          # Mocking KV / D1 / Durable Object bindings for Next.js App Router context on edge
-          CF_PAGES: "0"
-          OPENNEXT_STATIC_MEM_CACHE: "true"
-
-          # Automated Testing Agent Directives
-          RUN_E2E_ACCESSIBILITY_AXE: true
-          RUN_PROPERTY_BASED_MATH_TESTS: true
-          IDEMPOTENCY_LOCK_TIMEOUT_MS: 5000
-
-      - name: Upload Test Coverage Reports
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: test-coverage-report
-          path: coverage/
-          retention-days: 7
+      - name: Validate
+        run: npm run validate
