@@ -15,10 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		"/tools",
 	]
 
-	return {
+	return [
 		...publicPages.map((path) => ({
 			url: `${siteUrl}${path}`,
-			changeFrequency: path === "" ? "weekly" : "monthly",
+			changeFrequency: (path === "" ? "weekly" : "monthly") as
+				| "weekly"
+				| "monthly",
 			priority: path === "" || path === "/tools" ? 1 : 0.7,
 		})),
 		...articles.map((article) => ({
@@ -27,5 +29,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			changeFrequency: "monthly" as const,
 			priority: 0.8,
 		})),
-	}
+	]
 }
