@@ -20,6 +20,9 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		site: "@dawnanalyticssa",
 	},
+	verification: {
+		google: "3KXOg4082qd4Qf9EAgdHsbQH5Byt4MSEpCCNH_hNLZk",
+	},
 }
 
 export default function RootLayout({
