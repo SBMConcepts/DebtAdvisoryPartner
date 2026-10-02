@@ -49,7 +49,7 @@ export const articles: Article[] = [
 		date: "2025-02-10",
 		body: [
 			"Consolidation can simplify your life — one payment, one due date, one rate. But the wrong consolidation loan can cost you more over the long term, even at a 'lower' rate, because the term is often extended.",
-			"Compare the total amount paid (principal + interest) across the full term, not just the monthly instalment. Tally's tool does this comparison automatically.",
+			"Compare the total amount paid (principal + interest) across the full term, not just the monthly instalment. Dawn Analytics's tool does this comparison automatically.",
 		],
 	},
 	{

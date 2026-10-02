@@ -2,7 +2,7 @@
 
 ## Dawn Analytics Platform - Client
 
-This directory contains the frontend application for Tally Debt Advisory, built with **Next.js (App Router)** and **Tailwind CSS v4**.
+This directory contains the frontend application for Dawn Analytics Platform, built with **Next.js (App Router)** and **Tailwind CSS v4**.
 
 ## ✨ Features
 

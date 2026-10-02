@@ -1,9 +1,8 @@
-### Server Directory
+# Server Directory
 
+## Debt Advisory Platform - Server
 
-# Debt Advisory Platform - Server
-
-This directory contains the backend REST API for Tally Debt Advisory, built with **NestJS**, **Prisma**, and **PostgreSQL**.
+This directory contains the backend REST API for Dawn Analytics Platform, built with **NestJS**, **Prisma**, and **PostgreSQL**.
 
 ## ✨ Features
 
@@ -15,7 +14,7 @@ This directory contains the backend REST API for Tally Debt Advisory, built with
 
 ## 📂 Folder Structure
 
-```
+```bash
 server/
 ├── prisma/                # Prisma schema and database migrations
 ├── src/
@@ -31,6 +30,7 @@ server/
 ## 🗄 Database Schema Overview
 
 The database is heavily normalized to support the South African National Credit Act (NCA) workflow:
+
 - `User`: Handles all authentication and KYC.
 - `Case`: Tracks the state machine of a debt review application.
 - `Creditor` & `Agreement`: Maps the consumer's debt to specific financial institutions.
