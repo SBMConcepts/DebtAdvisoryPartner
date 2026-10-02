@@ -27,30 +27,19 @@
 }
 
 .site-header__brand {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding-inline: 16px;
-	box-sizing: border-box;
 }
 
 .site-header__logo {
 	display: flex;
 	align-items: center;
+	justify-content: center;
+	width: auto;
+	height: 120px;
 }
 
 .site-header__image {
-	height: 64px;
 	width: auto;
-	box-sizing: border-box;
-	object-fit: contain;
-	object-position: center;
-	max-width: 100%;
-	min-width: 0;
-	max-height: 64px;
-	min-height: 64px;
-	aspect-ratio: auto 64 / 64;
-	overflow: hidden;
+	height: 120px;
 }
 
 .site-header__nav {
@@ -63,10 +52,10 @@
 }
 
 .site-header__nav-link {
-	display: none;
-	@media (min-width: 680px) {
-		display: flex;
-	}
+	color: var(--colour-foreground);
+	text-decoration: none;
+	transition: color 0.2s ease-in-out;
+	cursor: pointer;
 }
 
 .site-header__nav-link--active {

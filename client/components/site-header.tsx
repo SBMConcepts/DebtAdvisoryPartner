@@ -31,6 +31,8 @@ export function SiteHeader() {
 								className="site-header__image"
 								src={BrandFull.src}
 								alt="Dawn Analytics Logo"
+								width="auto"
+								height="120"
 							/>
 						</a>
 					</div>
