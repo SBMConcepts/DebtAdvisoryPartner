@@ -3,12 +3,12 @@ name: Fintech Automated Testing Agent Suite
 on:
   pull_request:
     paths:
-      - "/**"
+      - "client/**"
       - ".github/workflows/QA-test-agent.yml"
     branches: [master]
   push:
     paths:
-      - "/**"
+      - "client/**"
       - ".github/workflows/QA-test-agent.yml"
     branches: [master]
 
