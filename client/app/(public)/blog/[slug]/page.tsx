@@ -17,10 +17,21 @@ export function generateMetadata({ params }: Props): Metadata {
 	return {
 		title: `${article.title} —  Dawn Analytics`,
 		description: article.excerpt,
+		alternates: {
+			canonical: `/blog/${article.slug}`,
+		},
 		openGraph: {
 			title: article.title,
 			description: article.excerpt,
 			type: "article",
+			url: `/blog/${article.slug}`,
+			publishedTime: article.date,
+			images: [
+				{
+					url: articleImages[article.slug].src,
+					alt: articleImages[article.slug].alt,
+				},
+			],
 		},
 	}
 }
@@ -33,9 +44,42 @@ export default function ArticlePage({ params }: Props) {
 	}
 
 	const image = articleImages[article.slug]
+	const siteUrl = "https://www.dawn-analytics.com"
+	const articleUrl = `${siteUrl}/blog/${article.slug}`
 
+	const articleStructuredData = {
+		"@context": "https://schema.org",
+		"@type": "Article",
+		headline: article.title,
+		description: article.excerpt,
+		datePublished: article.date,
+		dateModified: article.date,
+		articleSection: article.category,
+		mainEntityOfPage: {
+			"@type": "WebPage",
+			"@id": articleUrl,
+		},
+		author: {
+			"@type": "Organization",
+			name: "Dawn Analytics SA",
+		},
+		publisher: {
+			"@type": "Organization",
+			name: "Dawn Analytics SA",
+		},
+		image: new URL(image.src, siteUrl).toString(),
+	}
 	return (
 		<article className="mx-auto max-w-3xl px-6 py-24">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(articleStructuredData).replace(
+						/</g,
+						"\\u003c",
+					),
+				}}
+			/>
 			<Link
 				href="/blog"
 				className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-8">

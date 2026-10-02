@@ -3,18 +3,36 @@ import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 
+const siteUrl = "https://www.dawn-analytics.com"
 export const metadata: Metadata = {
-	title:
-		"Dawn Analytics SA — Debt Clarity and Financial Literacy for South Africans",
+	metadataBase: new URL(siteUrl),
+	title: {
+		default:
+			"Dawn Analytics SA — Debt Clarity and Financial Literacy for South Africans",
+		template: "%s | Dawn Analytics SA",
+	},
 	description:
-		"Evidence-based debt-payoff planning built for South African households and small entrepreneurs. Compare avalanche, snowball and consolidation in Rands — privately, on your device.",
+		"Educational debt-planning tools and financial literacy resources for South Africans. Not regulated financial or debt-counselling advice.",
 	authors: [{ name: "Dawn Analytics Pty Ltd" }],
+	alternates: {
+		canonical: "/",
+	},
+	robots: {
+		index: true,
+		follow: true,
+	},
+	verification: {
+		google: "3KXOg4082qd4Qf9EAgdHsbQH5Byt4MSEpCCNH_hNLZk",
+	},
 	openGraph: {
 		title:
 			"Dawn Analytics SA — Debt Clarity and Financial Literacy for South Africans",
 		description:
-			"Evidence-based debt-payoff planning built for South African households and small entrepreneurs. Compare avalanche, snowball and consolidation in Rands — privately, on your device.",
+			"Educational debt-planning tools and financial literacy resources for South Africans.",
 		type: "website",
+		url: siteUrl,
+		siteName: "Dawn Analytics SA",
+		locale: "en_ZA",
 	},
 	twitter: {
 		card: "summary_large_image",
@@ -22,21 +40,40 @@ export const metadata: Metadata = {
 	},
 }
 
+const structuredData = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		name: "Dawn Analytics SA",
+		legalName: "Dawn Analytics Pty Ltd",
+		url: siteUrl,
+		description:
+			"Educational debt-planning tools and financial literacy resources for South Africans.",
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		name: "Dawn Analytics SA",
+		url: siteUrl,
+		description:
+			"Educational debt-planning tools and financial literacy resources for South Africans.",
+	},
+]
+
 export default function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="en">
-			<head>
-				<meta
-					name="google-site-verification"
-					content="3KXOg4082qd4Qf9EAgdHsbQH5Byt4MSEpCCNH_hNLZk"
-				/>
-				<meta name="msvalidate.01" content="48B79F8EFD1C4E27995BDB619204D484" />
-			</head>
+		<html lang="en-ZA">
 			<body>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+					}}
+				/>
 				<div>
 					<SiteHeader />
 					<main>{children}</main>
