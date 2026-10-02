@@ -24,7 +24,7 @@ export default function AboutPage() {
 					<div>
 						<p className="about-page__hero-eyebrow">About Us</p>
 						<h1 className="about-page__hero-title">
-							The Financial Literacy for every South African
+							The Financial clarity for every South African
 						</h1>
 						<p className="about-page__hero-description">
 							<strong>
@@ -61,6 +61,30 @@ export default function AboutPage() {
 
 			<section className="about-page__content">
 				<div className="about-page__card">
+					<h2 className="about-page__card-title">Our Mission</h2>
+					<p className="about-page__card-text">
+						Our mission is to provide South Africans with clear, practical tools
+						and educational resources to understand and manage their debt
+						effectively. We aim to empower individuals to make informed
+						decisions about their financial future, without selling loans or
+						providing financial advice.
+					</p>
+				</div>
+			</section>
+			<section className="about-page__content">
+				<div className="about-page__card">
+					<h2 className="about-page__card-title">Why South Africa?</h2>
+					<p className="about-page__card-text">
+						South Africa faces unique economic challenges, including high levels
+						of personal debt and limited access to financial education. Our
+						platform is designed specifically for South Africans, providing
+						clear, practical tools and educational resources to help manage debt
+						effectively and make informed financial decisions.
+					</p>
+				</div>
+			</section>
+			<section className="about-page__content">
+				<div className="about-page__card">
 					<h2 className="about-page__card-title">Our methodology</h2>
 					<p className="about-page__card-text">
 						Dawn Analytics simulates monthly compounding interest on every debt
@@ -71,10 +95,10 @@ export default function AboutPage() {
 						loan formula.
 					</p>
 					<p className="about-page__card-disclaimer">
-						Tally provides educational information only and is not a registered
-						financial services provider. For regulated advice, consult an
-						FSCA-registered advisor or a National Credit Regulator (NCR) debt
-						counsellor.
+						Dawn Analytics provides educational information only and is not a
+						registered financial services provider. For regulated advice,
+						consult an FSCA-registered advisor or a National Credit Regulator
+						(NCR) debt counsellor.
 					</p>
 				</div>
 			</section>
