@@ -20,9 +20,6 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		site: "@dawnanalyticssa",
 	},
-	verification: {
-		google: "3KXOg4082qd4Qf9EAgdHsbQH5Byt4MSEpCCNH_hNLZk",
-	},
 }
 
 export default function RootLayout({
@@ -31,7 +28,13 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html>
+		<html lang="en">
+			<head>
+				<meta
+					name="google-site-verification"
+					content="3KXOg4082qd4Qf9EAgdHsbQH5Byt4MSEpCCNH_hNLZk"
+				/>
+			</head>
 			<body>
 				<div>
 					<SiteHeader />
