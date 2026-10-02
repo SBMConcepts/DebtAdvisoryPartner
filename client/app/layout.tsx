@@ -34,6 +34,7 @@ export default function RootLayout({
 					name="google-site-verification"
 					content="3KXOg4082qd4Qf9EAgdHsbQH5Byt4MSEpCCNH_hNLZk"
 				/>
+				<meta name="msvalidate.01" content="48B79F8EFD1C4E27995BDB619204D484" />
 			</head>
 			<body>
 				<div>
