@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "client/**"
+      - "server/**"
       - ".github/workflows/QA-test-agent.yml"
 
   push:
@@ -11,6 +12,7 @@ on:
       - master
     paths:
       - "client/**"
+      - "server/**"
       - ".github/workflows/QA-test-agent.yml"
   workflow_dispatch:
 
@@ -19,7 +21,7 @@ permissions:
 
 defaults:
   run:
-    working-directory: client
+    working-directory: server
 
 jobs:
   test-and-validate:
@@ -61,16 +63,16 @@ jobs:
         with:
           node-version: "22" # Optimal parity for NestJS 11 & React 19
           cache: "npm"
-          cache-dependency-path: client/package-lock.json
+          cache-dependency-path: server/package-lock.json
 
       - name: Install Project Dependencies
         run: npm ci
 
       - name: Generate Prisma Client
-        run: npx prisma generate
+        run: npx prisma generate --schema src/database/schema.prisma
 
       - name: Push Database Schema to Test Instance
-        run: npx prisma db push --accept-data-loss
+        run: npx prisma db push --schema src/database/schema.prisma --accept-data-loss
         env:
           DATABASE_URL: >-
             postgresql://postgres:postgres_test_pwd@localhost:5432/dawn_saas_test?schema=public
