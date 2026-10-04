@@ -11,7 +11,6 @@ const environmentDirectory = resolve(
   '../..',
 );
 
-config({ path: resolve(environmentDirectory, '.env.local') });
 config({ path: resolve(environmentDirectory, '.env') });
 
 export const db = postgres<Contract>({
