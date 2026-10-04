@@ -15,14 +15,14 @@ The RC packages must remain compatible with the ORM toolchain bundled by the Pri
 
 ## Contract Layout
 
-| File                         | Purpose                                                                                     |
-| ---------------------------- | ------------------------------------------------------------------------------------------- |
-| `prisma.config.ts`           | Loads `.env` and configures the ORM contract, database connection, and migration directory. |
-| `src/prisma/contract.prisma` | Canonical data contract: models, relations, enum values, and constraints.                   |
-| `src/prisma/contract.json`   | Generated Contract IR consumed by the runtime and CLI. Do not edit manually.                |
-| `src/prisma/contract.d.ts`   | Generated contract types. Do not edit manually.                                             |
-| `src/prisma/db.ts`           | Module-level Postgres runtime client.                                                       |
-| `src/prisma/migrations/`     | Reviewed migration plans when the project starts managing schema changes.                   |
+| File                         | Purpose                                                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `prisma.config.ts`           | Loads `.env.local` before `.env`, then configures the ORM contract, database connection, and migration directory. |
+| `src/prisma/contract.prisma` | Canonical data contract: models, relations, enum values, and constraints.                                         |
+| `src/prisma/contract.json`   | Generated Contract IR consumed by the runtime and CLI. Do not edit manually.                                      |
+| `src/prisma/contract.d.ts`   | Generated contract types. Do not edit manually.                                                                   |
+| `src/prisma/db.ts`           | Module-level Postgres runtime client.                                                                             |
+| `src/prisma/migrations/`     | Reviewed migration plans when the project starts managing schema changes.                                         |
 
 The Prisma Client schema and generated client were deliberately retired. Edit `contract.prisma`, then emit the artifacts.
 
@@ -48,13 +48,27 @@ The contract uses `temporal.createdAt()` and `temporal.updatedAt()` presets. Nod
 
 ## Connection Configuration
 
-Create `server/.env` locally and never commit or log it:
+Use `server/.env` for cloud configuration and `server/.env.local` for the Docker database. Both files are ignored by Git; `.env.local` takes precedence when present.
+
+Cloud configuration:
 
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
 ```
 
 The current cloud connection is a direct PostgreSQL URL. It is passed to the Postgres runtime as `url`; it is not a `prisma://` Accelerate URL.
+
+## Local PostgreSQL
+
+`compose.yaml` runs PostgreSQL 17 on `localhost:5433`. The local URL in `.env.local` is isolated from the cloud URL in `.env`.
+
+```powershell
+npm run db:local:up --workspace server
+npm run db:local:migrate --workspace server
+npm run db:local:verify --workspace server
+```
+
+Use `npm run db:local:down --workspace server` to stop the container. `npm run db:local:reset --workspace server` removes the local Docker volume and all local development data before starting a fresh database.
 
 ## Commands
 

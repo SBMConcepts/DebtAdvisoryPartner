@@ -1,8 +1,18 @@
-import 'dotenv/config';
+import { config } from 'dotenv';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import 'temporal-polyfill/full/global';
 import postgres from '@prisma/orm-postgres/runtime';
 import type { Contract } from './contract.d';
 import contractJson from './contract.json' with { type: 'json' };
+
+const environmentDirectory = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  '../..',
+);
+
+config({ path: resolve(environmentDirectory, '.env.local') });
+config({ path: resolve(environmentDirectory, '.env') });
 
 export const db = postgres<Contract>({
   contractJson,

@@ -29,6 +29,7 @@
     "dist",
     "test",
     "**/*.spec.ts",
+    "src/prisma/migrations",
     "prisma.config.ts"
   ]
 }
