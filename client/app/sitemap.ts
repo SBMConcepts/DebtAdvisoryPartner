@@ -1,3 +1,4 @@
+"use client"
 import type { MetadataRoute } from "next"
 import { articles } from "@/lib/content"
 
@@ -19,8 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		...publicPages.map((path) => ({
 			url: `${siteUrl}${path}`,
 			changeFrequency: (path === "" ? "weekly" : "monthly") as
-				| "weekly"
-				| "monthly",
+				"weekly" | "monthly",
 			priority: path === "" || path === "/tools" ? 1 : 0.7,
 		})),
 		...articles.map((article) => ({

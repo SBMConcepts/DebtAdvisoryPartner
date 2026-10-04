@@ -1,3 +1,4 @@
+"use client"
 import "./closingcta.css"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
