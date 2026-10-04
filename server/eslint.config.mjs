@@ -6,7 +6,12 @@ import tseslint from 'typescript-eslint';
 import { globalIgnores } from 'eslint/config';
 
 export default tseslint.config(
-  globalIgnores(['dist/**', 'node_modules/**', 'src/generated/**']),
+  globalIgnores([
+    'dist/**',
+    'node_modules/**',
+    'src/generated/**',
+    'prisma.config.ts',
+  ]),
 
   {
     ignores: ['eslint.config.mjs'],
@@ -22,7 +27,9 @@ export default tseslint.config(
       },
       sourceType: 'commonjs',
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ['src/*.spec.ts', 'test/*.ts'],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },
