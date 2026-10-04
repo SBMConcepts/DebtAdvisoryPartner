@@ -1,32 +1,32 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import "./header.css"
+
 const nav = [
 	{ href: "/", label: "Home" },
 	{ href: "/tools", label: "Debt Tool" },
 	{ href: "/blog", label: "Articles" },
 	{ href: "/library", label: "Library" },
 	{ href: "/about", label: "About" },
-] as const
+]
 
 import BrandFull from "@/public/dawn_analytics_logo.png"
 
 export function SiteHeader() {
 	const [open, setOpen] = useState(false)
 	const pathname = usePathname()
+	const router = useRouter()
 
 	return (
 		<>
 			<header className="site-header">
 				<div className="site-header__container">
 					<div className="site-header__brand">
-						<a
-							onClick={() => (window.location.href = "/")}
-							className="site-header__logo">
+						<a onClick={() => router.push("/")} className="site-header__logo">
 							<img
 								className="site-header__image"
 								src={BrandFull.src}
