@@ -1,0 +1,137 @@
+// use prisma-8
+
+enum Role {
+  CONSUMER
+  COUNSELLOR
+  PDA
+  ADMIN
+}
+
+enum KycStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  NOT_APPLICABLE
+}
+
+enum CaseStatus {
+  DRAFT
+  INTAKE_COMPLETE
+  ASSIGNED
+  REVIEW_IN_PROGRESS
+  PROPOSALS_SENT
+  REJECTED_BY_CREDITOR
+  COURT_ORDER_ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id              String    @id @default(uuid())
+  email           String    @unique
+  passwordHash    String
+  role            Role      @default(CONSUMER)
+  firstName       String
+  lastName        String
+  phone           String?
+  idNumber        String?   @unique
+  ncrRegNo        String?   @unique
+  kycStatus       KycStatus @default(NOT_APPLICABLE)
+  createdAt       temporal.createdAt()
+  updatedAt       temporal.updatedAt()
+  consumerCases   Case[]    @relation("ConsumerCases")
+  counsellorCases Case[]    @relation("CounsellorCases")
+  documents       Document[]
+  payments        Payment[]
+  auditLogs       AuditLog[]
+}
+
+model Case {
+  id           String     @id @default(uuid())
+  consumerId   String
+  counsellorId String?
+  status       CaseStatus @default(DRAFT)
+  intakeData   Json?
+  createdAt    temporal.createdAt()
+  updatedAt    temporal.updatedAt()
+  consumer     User       @relation("ConsumerCases", fields: [consumerId], references: [id])
+  counsellor   User?      @relation("CounsellorCases", fields: [counsellorId], references: [id])
+  agreements   Agreement[]
+  documents    Document[]
+  payments     Payment[]
+}
+
+model Creditor {
+  id           String      @id @default(uuid())
+  name         String
+  department   String?
+  contactEmail String
+  ncrRegNo     String?
+  createdAt    temporal.createdAt()
+  updatedAt    temporal.updatedAt()
+  agreements   Agreement[]
+}
+
+model Agreement {
+  id                 String   @id @default(uuid())
+  caseId             String
+  creditorId         String
+  accountNumber      String
+  currentBalance     Numeric(12, 2)
+  monthlyInstallment Numeric(12, 2)
+  interestRate       Numeric(5, 2)
+  arrearsAmount      Numeric(12, 2)?
+  createdAt          temporal.createdAt()
+  updatedAt          temporal.updatedAt()
+  case               Case     @relation(fields: [caseId], references: [id])
+  creditor           Creditor @relation(fields: [creditorId], references: [id])
+
+  @@unique([caseId, accountNumber])
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  ownerId   String
+  caseId    String?
+  s3Key     String   @unique
+  docType   String
+  fileName  String
+  mimeType  String
+  checksum  String
+  createdAt temporal.createdAt()
+  owner     User     @relation(fields: [ownerId], references: [id])
+  case      Case?    @relation(fields: [caseId], references: [id])
+}
+
+model Payment {
+  id        String        @id @default(uuid())
+  userId    String
+  caseId    String?
+  amount    Numeric(10, 2)
+  gateway   String        @default("PAYFAST")
+  status    PaymentStatus @default(PENDING)
+  reference String        @unique
+  gatewayRef String?
+  createdAt temporal.createdAt()
+  updatedAt temporal.updatedAt()
+  user      User          @relation(fields: [userId], references: [id])
+  case      Case?         @relation(fields: [caseId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String
+  metadata  Json?
+  timestamp temporal.createdAt()
+  actor     User?    @relation(fields: [actorId], references: [id])
+}

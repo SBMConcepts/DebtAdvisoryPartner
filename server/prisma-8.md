@@ -1,73 +1,84 @@
-# Prisma Client Setup
+# Prisma ORM 8 RC
 
-This server uses Prisma Client 7 with PostgreSQL through the `@prisma/adapter-pg` driver adapter. It does not use the Prisma ORM contract runtime.
+This server uses the Prisma ORM 8 release-candidate contract workflow with PostgreSQL. It no longer uses Prisma Client, `@prisma/client`, `@prisma/adapter-pg`, `schema.prisma`, or `prisma generate`.
 
-## Packages
+## Package Pairing
 
-The Prisma packages in `package.json` are intentionally aligned on the same major and minor version:
+The RC packages must remain compatible with the ORM toolchain bundled by the Prisma CLI:
 
-- `prisma` - CLI, schema validation, client generation, and migrations
-- `@prisma/client` - generated type-safe query client
-- `@prisma/adapter-pg` and `pg` - direct PostgreSQL driver adapter used by the Nest application
+- `prisma@^8.0.0-rc.15` is the CLI.
+- `@prisma/orm-postgres@8.0.0-rc.11` is the Postgres runtime. It is pinned exactly because a caret range resolves incompatible later prereleases.
+- `temporal-polyfill@^1.0.5` provides `Temporal` on the project's Node 24 runtime.
+- `pg` is used internally by the Postgres runtime.
 
-## Files
+`@prisma/orm-postgres` and `temporal-polyfill` are runtime dependencies. The CLI stays in `devDependencies`.
 
-| File                       | Purpose                                                                  |
-| -------------------------- | ------------------------------------------------------------------------ |
-| `src/prisma/schema.prisma` | Source of truth for models, enums, and the Prisma Client generator.      |
-| `prisma.config.ts`         | Points the CLI to the schema and supplies `DATABASE_URL` for migrations. |
-| `src/generated/prisma/`    | Generated Prisma Client code. Regenerate it; do not edit it manually.    |
-| `src/prisma/db.ts`         | Runtime Prisma Client configured with the PostgreSQL adapter.            |
-| `src/prisma/migrations/`   | Prisma Migrate history. Created when the first migration is made.        |
+## Contract Layout
+
+| File                         | Purpose                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------- |
+| `prisma.config.ts`           | Loads `.env` and configures the ORM contract, database connection, and migration directory. |
+| `src/prisma/contract.prisma` | Canonical data contract: models, relations, enum values, and constraints.                   |
+| `src/prisma/contract.json`   | Generated Contract IR consumed by the runtime and CLI. Do not edit manually.                |
+| `src/prisma/contract.d.ts`   | Generated contract types. Do not edit manually.                                             |
+| `src/prisma/db.ts`           | Module-level Postgres runtime client.                                                       |
+| `src/prisma/migrations/`     | Reviewed migration plans when the project starts managing schema changes.                   |
+
+The Prisma Client schema and generated client were deliberately retired. Edit `contract.prisma`, then emit the artifacts.
+
+## Runtime
+
+`src/prisma/db.ts` creates a lazy, module-level client:
+
+```ts
+import 'temporal-polyfill/full/global';
+import postgres from '@prisma/orm-postgres/runtime';
+import type { Contract } from './contract.d';
+import contractJson from './contract.json' with { type: 'json' };
+
+export const db = postgres<Contract>({
+  contractJson,
+  url: process.env['DATABASE_URL']!,
+});
+```
+
+Use the ORM query surface, for example `db.orm.public.User.all()`. Do not call `db.close()` in HTTP handlers; it owns a connection pool for the process lifetime. Short-lived scripts should call `await db.close()` when finished.
+
+The contract uses `temporal.createdAt()` and `temporal.updatedAt()` presets. Node 24 does not provide `globalThis.Temporal`, so `db.ts` must load `temporal-polyfill/full/global` before the Prisma runtime.
 
 ## Connection Configuration
 
-Create `server/.env` locally. Do not commit it or log its value.
+Create `server/.env` locally and never commit or log it:
 
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
 ```
 
-`prisma.config.ts` uses this URL for schema commands and migrations. The application uses the same URL through `PrismaPg` in `src/prisma/db.ts`.
-
-The current cloud endpoint is a PostgreSQL connection URL, so the application uses a driver adapter. Do not configure `accelerateUrl` unless the connection string uses the `prisma://` protocol.
-
-## Application Client
-
-Use the exported client from `src/prisma/db.ts`:
-
-```ts
-import { db } from './prisma/db.js';
-
-const users = await db.user.findMany();
-```
-
-The client is generated from `src/prisma/schema.prisma` and connects through `@prisma/adapter-pg`.
+The current cloud connection is a direct PostgreSQL URL. It is passed to the Postgres runtime as `url`; it is not a `prisma://` Accelerate URL.
 
 ## Commands
 
-Run commands from the repository root so npm resolves the `server` workspace consistently.
+Run these from the repository root:
 
 ```powershell
-npm exec --workspace server -- prisma validate --config prisma.config.ts
-npm exec --workspace server -- prisma generate --config prisma.config.ts
-npm exec --workspace server -- prisma migrate status --config prisma.config.ts
+npm run contract:emit --workspace server
+npm run build --workspace server
+npm exec --workspace server -- prisma contract format
+npm exec --workspace server -- prisma db verify
+npm exec --workspace server -- prisma migration status
+npm exec --workspace server -- prisma migration plan
 ```
 
-Create a migration only for a disposable development database:
+`npm run build --workspace server` emits `contract.json` and `contract.d.ts` before compiling. `contract emit`, formatting, build, and migration planning do not apply schema changes.
+
+## Cloud Database Safety
+
+Do not run a schema-mutating command against the cloud database without reviewing the generated plan and obtaining explicit approval. In particular, do not run `prisma db init`, `prisma db sign`, or migration apply commands on a shared or production database by default.
+
+For a non-mutating preview of additive initialization, use:
 
 ```powershell
-npm exec --workspace server -- prisma migrate dev --name init --config prisma.config.ts
+npm exec --workspace server -- prisma db init --dry-run
 ```
 
-For CI and protected environments, apply reviewed migrations with `migrate deploy`, never `migrate dev`.
-
-```powershell
-npm exec --workspace server -- prisma migrate deploy --config prisma.config.ts
-```
-
-## Existing Cloud Database
-
-The connected cloud database is reachable but currently has no Prisma Migrate history. Do not create or apply an initial migration against a shared or production database until it has been baselined. Follow Prisma's migration baselining process before adopting Prisma Migrate for existing schema.
-
-`contract:emit`, `contract.json`, and `contract.d.ts` belong to the retired Prisma ORM contract workflow and are not used by this server.
+Use `prisma db verify` to inspect whether the emitted contract matches the connected database. It is read-only, but it does connect to the configured database.
