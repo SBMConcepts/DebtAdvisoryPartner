@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "client/**"
+      - "server/**"
+      - "packages/**"
+      - "tests/**"
+      - "infra/**"
       - ".github/workflows/QA-test-agent.yml"
 
   push:
@@ -11,22 +15,46 @@ on:
       - master
     paths:
       - "client/**"
+      - "server/**"
+      - "packages/**"
+      - "tests/**"
+      - "infra/**"
       - ".github/workflows/QA-test-agent.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-defaults:
-  run:
-    working-directory: client
-
 jobs:
   test-and-validate:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: client
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/debt_advisory_test
+      REDIS_URL: redis://localhost:6379
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: debt_advisory_test
+          POSTGRES_PASSWORD: test
+          POSTGRES_USER: test
+        options: >-
+          --health-cmd "pg_isready -U test -d debt_advisory_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
 
     steps:
       - name: Checkout repository
@@ -37,16 +65,22 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: client/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
+      - name: Test decimal financial domain
+        run: npm run test:financial
 
-      - name: Build
-        run: npm run build
+      - name: Test NestJS API
+        run: npm run test:server:e2e
 
-      - name: Test
-        run: npm test
+      - name: Lint client
+        run: npm run lint --workspace client
+
+      - name: Test client
+        run: npm run test:client
+
+      - name: Build client
+        run: npm run build --workspace client

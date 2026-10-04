@@ -49,11 +49,12 @@ The automated testing agent you design must independently validate the following
 
 Provide a comprehensive, production-grade technical implementation plan containing:
 
-1. **Directory & Architecture Map:** A clean repository folder structure showing where the test agent's core logic, e2e Playwright suites, Jest/Supertest integration files, BullMQ mock workers, and validation scripts reside within a Next.js/NestJS monorepo or split-repo architecture.
-2. **Executable Code Boilerplate:** Provide functional, production-ready TypeScript code snippets demonstrating:
+1. **Directory & Architecture Map:** A clean repository folder structure showing where the test agent's core logic, e2e Playwright suites, Jest/Supertest integration files, BullMQ mock workers, and validation
+2. scripts reside within a Next.js/NestJS monorepo or split-repo architecture.
+3. **Executable Code Boilerplate:** Provide functional, production-ready TypeScript code snippets demonstrating:
    - A Jest/Supertest test checking the NestJS calculator controller for floating-point and banker's rounding errors using `decimal.js`.
    - A NestJS integration test verifying API idempotency by simulating rapid duplicate PayFast webhook requests.
    - An integration/security test asserting that a NestJS guard blocks an authenticated Debt Counsellor (JWT) from accessing a tenant profile or client folder they do not own.
-3. **CI/CD Integration Blueprint:** Define a GitHub Actions workflow configuration tailored for this stack. Show how it runs Jest/Supertest for backend APIs, spins up a local Redis/PostgreSQL docker instance for BullMQ/Prisma testing, executes frontend testing, and includes automated data masking strategies to keep test pipelines POPIA-compliant.
+4. **CI/CD Integration Blueprint:** Define a GitHub Actions workflow configuration tailored for this stack. Show how it runs Jest/Supertest for backend APIs, spins up a local Redis/PostgreSQL docker instance for BullMQ/Prisma testing, executes frontend testing, and includes automated data masking strategies to keep test pipelines POPIA-compliant.
 
 Maintain a direct, highly technical, and execution-focused tone. Do not provide high-level summaries; deliver the precise code structures and configuration templates needed to start building immediately.

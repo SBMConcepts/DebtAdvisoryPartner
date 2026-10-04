@@ -1,10 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { describe, beforeEach, it } from 'node:test';
-import assert from 'node:assert/strict';
 
-void describe('AppController', () => {
+describe('AppController', () => {
   let appController: AppController;
 
   beforeEach(async () => {
@@ -16,9 +14,9 @@ void describe('AppController', () => {
     appController = app.get<AppController>(AppController);
   });
 
-  void describe('root', () => {
-    void it('should return "Hello World!"', () => {
-      assert.equal(appController.getHello(), 'Hello World!');
+  describe('root', () => {
+    it('should return "Hello World!"', () => {
+      expect(appController.getHello()).toBe('Hello World!');
     });
   });
 });
