@@ -21,5 +21,12 @@
     "noFallthroughCasesInSwitch": false,
     "types": ["node", "jest"],
     "resolveJsonModule": true
-  }
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "**/*.spec.ts",
+    "prisma.config.ts"
+  ]
 }
