@@ -31,7 +31,7 @@
     "@prisma/orm-postgres": "^8.0.0-rc.14",
     "bullmq": "^5.76.4",
     "dotenv": "^16.6.1",
-    "pg": "^8.22.0",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },
