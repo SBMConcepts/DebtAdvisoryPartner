@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link"
 import { ArrowRight, ShieldCheck } from "lucide-react"
 import "./hero.css"
 import homeFamily from "../../public/home-family-planning.jpg"
@@ -25,10 +24,10 @@ export default function HeroSection() {
 								sharing sensitive bank logins.
 							</p>
 							<div className="hero-section-actions">
-								<Link href="/tools" className="hero-section-action-btn">
+								<a href="/tools" className="hero-section-action-btn">
 									Dawns-Debt Tool
 									<ArrowRight className="hero-section-action-btn-icon" />
-								</Link>
+								</a>
 								<div className="hero-section-action-info">
 									<ShieldCheck className="hero-section-action-info-icon" />
 									Local device calculations

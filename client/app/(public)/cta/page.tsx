@@ -1,5 +1,4 @@
 import "./closingcta.css"
-import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 export default function ClosingCTA() {
@@ -14,10 +13,10 @@ export default function ClosingCTA() {
 						Free, private, and built specifically for South African borrowers.
 						No sign-up, no bank connection, no upsell.
 					</p>
-					<Link href="/tools" className="closingcta-section-content-inner-cta ">
+					<a href="/tools" className="closingcta-section-content-inner-cta ">
 						Launch the Dawn-Debt Tool
 						<ArrowRight className="closingcta-section-content-inner-cta-icon" />
-					</Link>
+					</a>
 				</div>
 			</div>
 		</section>
