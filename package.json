@@ -1,14 +1,22 @@
 {
 	"name": "debt-advisory-partner",
 	"private": true,
+	"engines": {
+		"node": ">=22 <25"
+	},
 	"workspaces": [
 		"client",
 		"server",
 		"packages/*"
 	],
 	"scripts": {
+		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client && npm run build --workspace server",
+		"lint": "npm run lint --workspace client && npm run lint --workspace server",
+		"typecheck": "npm run typecheck --workspace client && npm run typecheck --workspace server",
+		"test": "npm run test:financial && npm run test:client && npm run test --workspace server",
+		"test:e2e": "npm run test:server:e2e",
 		"test:financial": "npm run test --workspace @dawn/financial-domain",
-		"test:server:e2e": "npm run build --workspace @dawn/financial-domain && npm run test:e2e --workspace server",
+		"test:server:e2e": "npm run test:e2e --workspace server",
 		"test:client": "npm run test --workspace client"
 	},
 	"allowScripts": {

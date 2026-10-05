@@ -8,6 +8,8 @@ on:
       - "packages/**"
       - "tests/**"
       - "infra/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/QA-test-agent.yml"
 
   push:
@@ -19,6 +21,8 @@ on:
       - "packages/**"
       - "tests/**"
       - "infra/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/QA-test-agent.yml"
   workflow_dispatch:
 
@@ -70,14 +74,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint and typecheck workspaces
+        run: npm run lint && npm run typecheck
+
       - name: Test decimal financial domain
         run: npm run test:financial
 
       - name: Test NestJS API
         run: npm run test:server:e2e
-
-      - name: Lint client
-        run: npm run lint --workspace client
 
       - name: Test client
         run: npm run test:client

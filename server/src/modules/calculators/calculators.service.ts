@@ -1,8 +1,8 @@
+import { Injectable } from '@nestjs/common';
 import {
   calculateConsolidationInstallment,
   type ConsolidationInstallmentInput,
-} from '@dawn/financial-domain';
-import { Injectable } from '@nestjs/common';
+} from './domain/consolidation-calculator';
 
 @Injectable()
 export class CalculatorsService {

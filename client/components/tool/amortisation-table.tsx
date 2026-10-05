@@ -1,3 +1,5 @@
+"use client"
+
 import { Fragment, useState } from "react"
 import { Download, ChevronDown } from "lucide-react"
 import { formatZAR2, monthLabel, type StrategyResult } from "@/lib/debt"
