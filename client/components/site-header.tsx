@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
+"use client"
+
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import "./header.css"
@@ -17,8 +19,8 @@ import BrandFull from "@/public/dawn_analytics_logo.png"
 
 export function SiteHeader() {
 	const [open, setOpen] = useState(false)
-	const pathname = usePathname()
 	const router = useRouter()
+	const pathname = router.pathname
 
 	return (
 		<>
