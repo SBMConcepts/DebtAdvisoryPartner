@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-"use client"
 import dynamic from "next/dynamic"
 import { useMemo, useState } from "react"
 

@@ -1,4 +1,3 @@
-"use client"
 import "./faq.css"
 
 const faqs = [

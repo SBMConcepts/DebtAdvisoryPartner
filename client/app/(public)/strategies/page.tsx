@@ -1,4 +1,3 @@
-"use client"
 import { TrendingDown, Snowflake, Layers } from "lucide-react"
 import "./strategiespage.css"
 

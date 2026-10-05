@@ -1,4 +1,3 @@
-"use client"
 import HeroSection from "@/app/(public)/page"
 import StrategiesPage from "./(public)/strategies/page"
 import HowItWorksPage from "@/app/(public)/howitworks/page"
