@@ -42,10 +42,10 @@ export default function HeroSection() {
 								<img
 									src={homeFamily.src}
 									alt="South African couple calmly planning their household finances together"
-									width={1536}
-									height={1024}
+									width={1024}
+									height={768}
 									fetchPriority="high"
-									className="aspect-4/3 w-full object-cover"
+									className="object-cover"
 								/>
 								<div className="hero-section-mockup-header">
 									<div className="hero-section-mockup-dots">

@@ -180,21 +180,18 @@
 
 .hero-section-right {
 	position: relative;
+	padding-bottom: 3rem;
+
+	@media (min-width: 640px) {
+		padding-bottom: 2rem;
+	}
 }
 .hero-section-mockup-overlay {
-	pointer-events: none;
-	position: absolute;
-	inset: -16px;
-	transform: translate(0, 0) rotate(-2deg) skewX(0) skewY(0) scaleX(1) scaleY(1);
-	border-radius: 32px;
-	background: var(--background-image-gradient-subtle);
-	box-shadow: var(--shadow-elevated);
 }
 
 .hero-section-mockup {
-	position: relative;
 	overflow: hidden;
-	border-radius: 0.75rem;
+	border-radius: 0.5rem;
 	border-width: 1px;
 	border-style: solid;
 	border-color: var(--colour-border);
@@ -348,31 +345,45 @@
 }
 
 .home-page-proof-strip-content {
-	margin-left: auto;
-	margin-right: auto;
 	display: grid;
-	max-width: 1200px;
+	padding-left: 1rem;
+	padding-right: 1rem;
+	padding-top: 2.5rem;
+	padding-bottom: 2.5rem;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	row-gap: 32px;
-	padding-left: 16px;
-	padding-right: 16px;
-	padding-top: 40px;
-	padding-bottom: 40px;
+	row-gap: 2rem;
+	max-width: 72rem;
 
-	@media (max-width: 768px) {
+	@media (min-width: 640px) {
 		padding-left: 1.5rem;
-		padding-top: 2.5rem;
 		padding-right: 1.5rem;
-		padding-bottom: 2.5rem;
+	}
+
+	@media (min-width: 1024px) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 
 .home-page-proof-strip-item {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 0.25rem;
+	font-size: 1.5rem;
+	line-height: 2rem;
+	font-weight: 700;
+	color: var(--colour-foreground);
+	border-right: 1px solid var(--colour-border);
+	color: var(--colour-foreground);
+	padding-right: 1rem;
+	padding-left: 1rem;
+	border-left: 1px solid var(--colour-border);
+
+	@media (min-width: 640px) {
+		font-size: 2.875rem;
+		line-height: 2.25rem;
+		line-height: 3rem;
+	}
+}
+
+.home-page-proof-strip-item:last-child {
+	border-right: none;
 }
 
 .hero-section-proof-strip-stat {
@@ -403,17 +414,31 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
-	padding: 0.5rem 1rem;
-	width: 100%;
-	border: 1px solid rgba(26, 74, 110, 0.2);
-	border-radius: var(--radius-md);
+	padding: 1rem;
+	border-radius: 0.5rem;
+	border-width: 1px;
+	border-style: solid;
+	border-color: rgba(26, 74, 110, 0.2);
 	background: rgba(26, 74, 110, 0.05);
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
 }
 .debt-row-header {
 	display: flex;
 	flex-direction: row;
+	flex-wrap: wrap;
+	margin-bottom: 0.5rem;
 	justify-content: space-between;
 	align-items: center;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	font-weight: 500;
+	gap: 0.5rem;
+	@media (min-width: 640px) {
+		font-size: 0.75rem;
+		line-height: 1rem;
+	}
 }
 
 .debt-row-header-name {
