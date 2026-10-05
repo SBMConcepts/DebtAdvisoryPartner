@@ -10,7 +10,7 @@ on:
       - "infra/**"
       - "package.json"
       - "package-lock.json"
-      - ".github/workflows/QA-test-agent.yml"
+      - ".github/workflows/**"
 
   push:
     branches:
@@ -23,7 +23,7 @@ on:
       - "infra/**"
       - "package.json"
       - "package-lock.json"
-      - ".github/workflows/QA-test-agent.yml"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
@@ -71,9 +71,6 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      - name: Clean npm cache and install dependencies
-        run: npm cache clean --force && npm install
-
       - name: Install dependencies
         run: npm ci
 
@@ -89,5 +86,5 @@ jobs:
       - name: Test client
         run: npm run test:client
 
-      - name: Build client
-        run: npm run build --workspace client
+      - name: Build workspaces
+        run: npm run build
