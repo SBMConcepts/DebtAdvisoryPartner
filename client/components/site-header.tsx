@@ -1,6 +1,9 @@
+"use client"
+
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import "./header.css"
 
@@ -15,6 +18,8 @@ const nav = [
 import BrandFull from "@/public/dawn_analytics_logo.png"
 
 export function SiteHeader() {
+	const pathname = usePathname()
+
 	return (
 		<header className="site-header">
 			<div className="site-header__container">
@@ -24,21 +29,29 @@ export function SiteHeader() {
 							className="site-header__image"
 							src={BrandFull.src}
 							alt="Dawn Analytics Logo"
-							width="auto"
-							height="120"
+							width="846"
+							height="240"
 						/>
 					</Link>
 				</div>
 
 				<nav className="site-header__nav" aria-label="Primary navigation">
-					{nav.map((item) => (
-						<Link
-							key={item.href}
-							href={item.href}
-							className="site-header__nav-link site-header__nav-link--inactive">
-							{item.label}
-						</Link>
-					))}
+					{nav.map((item) => {
+						const isActive =
+							item.href === "/" ?
+								pathname === item.href
+							:	pathname === item.href || pathname.startsWith(`${item.href}/`)
+
+						return (
+							<Link
+								key={item.href}
+								href={item.href}
+								aria-current={isActive ? "page" : undefined}
+								className={`site-header__nav-link site-header__nav-link--${isActive ? "active" : "inactive"}`}>
+								{item.label}
+							</Link>
+						)
+					})}
 				</nav>
 				<details className="site-header__mobile-disclosure">
 					<summary
@@ -51,14 +64,23 @@ export function SiteHeader() {
 						<nav
 							className="site-header__mobile-menu-links"
 							aria-label="Mobile navigation">
-							{nav.map((item) => (
-								<Link
-									key={item.href}
-									href={item.href}
-									className="site-header__mobile-menu-link site-header__mobile-menu-link--inactive">
-									{item.label}
-								</Link>
-							))}
+							{nav.map((item) => {
+								const isActive =
+									item.href === "/" ?
+										pathname === item.href
+									:	pathname === item.href ||
+										pathname.startsWith(`${item.href}/`)
+
+								return (
+									<Link
+										key={item.href}
+										href={item.href}
+										aria-current={isActive ? "page" : undefined}
+										className={`site-header__mobile-menu-link site-header__mobile-menu-link--${isActive ? "active" : "inactive"}`}>
+										{item.label}
+									</Link>
+								)
+							})}
 						</nav>
 					</div>
 				</details>

@@ -24,11 +24,11 @@ export function ProgressTimeline({ result, comparison }: Props) {
 				<h2 className="tool-section__progress-timeline-header-title">
 					Debt-free progress timeline
 				</h2>
-				<p className="tool-section__progress-timeline-description">
-					{result.label} · debt-free in {formatMonths(result.months)} (
-					{monthLabel(result.months)})
-				</p>
 			</div>
+			<p className="tool-section__progress-timeline-description">
+				{result.label} · debt-free in {formatMonths(result.months)} (
+				{monthLabel(result.months)})
+			</p>
 
 			<div className="tool-section__progress-timeline-bar">
 				<div className="tool-section__progress-timeline-bar-bg">
@@ -82,7 +82,7 @@ export function ProgressTimeline({ result, comparison }: Props) {
 					)
 				})}
 				<li className="tool-section__progress-timeline-milestone">
-					<Flag className="tool-section__progress-timeline-milestone-icon" />
+					<Flag className="tool-section__progress-timeline-milestone-icon w-4 h-4 " />
 					<div className="tool-section__progress-timeline-milestone-content">
 						<p className="tool-section__progress-timeline-milestone-title">
 							Debt free — {monthLabel(result.months)}

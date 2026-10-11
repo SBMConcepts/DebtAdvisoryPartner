@@ -112,15 +112,9 @@ export function ComparisonCharts({ results, selected, debts }: Props) {
 			<div className="comparison-charts__toolbar">
 				<div className="comparison-charts__header">
 					<h2 className="comparison-charts__title">Strategy comparison</h2>
-					<p className="comparison-charts__description">
-						{view === "balance" &&
-							"Outstanding balance over time, all three strategies."}
-						{view === "interest" &&
-							"Cumulative interest paid — where the real cost difference shows."}
-						{view === "composition" &&
-							`Account-by-account balances under ${selectedResult.label}.`}
-					</p>
+					<p className="comparison-charts__description">{description}</p>
 				</div>
+
 				<div
 					className="comparison-charts__view-toggle"
 					role="group"

@@ -68,16 +68,16 @@ export function ConsolidationEstimator({
 			}
 
 	return (
-		<div className="tool-section__consolidation">
+		<section className="tool-section__consolidation">
 			<div className="tool-section__consolidation-header">
 				<h2 className="tool-section__consolidation-title">
 					Consolidation estimator
 				</h2>
-				<p className="tool-section__consolidation-description">
-					Model one loan of {formatZAR(consolidation.settled)} settling every
-					account above.
-				</p>
 			</div>
+			<p className="tool-section__consolidation-description">
+				Model one loan of {formatZAR(consolidation.settled)} settling every
+				account above.
+			</p>
 
 			<div className="tool-section__consolidation-content">
 				<Field
@@ -154,6 +154,6 @@ export function ConsolidationEstimator({
 					<strong>total repaid</strong>, not the instalment.
 				</p>
 			</div>
-		</div>
+		</section>
 	)
 }
