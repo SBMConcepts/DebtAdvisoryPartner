@@ -1,24 +1,24 @@
 @import "../../globals.css";
 
 .howitworks-section {
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	margin-inline: auto;
-	padding: 1rem 2.5rem;
 }
 
 .howitworks-section-content {
-	width: 100%;
-	display: flex;
-	flex-direction: column;
+	padding-left: 16px;
+	padding-right: 16px;
+	padding-top: 80px;
+	padding-bottom: 80px;
+	max-width: 1152px;
+	margin-inline: auto;
+
+	@media (max-width: 640px) {
+		padding-left: 24px;
+		padding-right: 24px;
+	}
 }
 
 .howitworks-section-header {
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	text-align: start;
+	max-width: 672px;
 }
 
 .howitworks-section-subtitle {
@@ -26,60 +26,65 @@
 	font-weight: 600;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	font-size: var(--subsection-heading);
+	font-size: var(--subsection-text);
 }
 
 .howitworks-section-title {
-	font-size: var(--section-heading);
-	font-weight: 700;
-	letter-spacing: 0.025em;
-	color: var(--colour-foreground);
 	margin-top: 0.75rem;
+	font-size: var(--section-heading);
+	line-height: 2.25rem;
+	line-spacing: 0.025em;
+
+	@media (max-width: 640px) {
+		font-size: var(--section-heading-mobile);
+		line-height: var(--section-heading-line-height-mobile);
+	}
 }
 
 .howitworks-section-steps {
-	width: 100%;
-	margin-top: 2rem;
 	display: grid;
-	gap: 2rem;
+	margin-top: 3rem;
+	gap: 1.5rem;
 	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+	@media (max-width: 768px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
 
 .howitworks-section-step {
-	width: 100%;
+	padding: 1.5rem;
 	border-radius: var(--radius-lg);
 	border: 1px solid var(--colour-border);
 	background: var(--colour-card);
-	padding: 1.5rem;
 	box-shadow: var(--shadow-soft);
 	transition: all 0.2s ease-in-out;
 }
+
 .howitworks-section-step:hover {
 	transform: translateY(0rem) scale(1.02);
 	box-shadow: var(--shadow-elevated);
 }
 
 .howitworks-section-step-header {
-	width: 100%;
 	display: flex;
-	flex-direction: row;
 	align-items: center;
 	justify-content: space-between;
 }
 
 .howitworks-section-step-number {
 	font-family: var(--font-display);
-	font-size: 2rem;
+	font-size: var(--subsection-heading);
 	font-weight: 700;
 	color: var(--colour-accent);
 }
 
 .howitworks-section-step-icon {
 	display: flex;
-	align-items: center;
 	justify-content: center;
-	width: 2.75rem;
-	height: 2.75rem;
+	align-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
 	border-radius: var(--radius-lg);
 	background: var(--colour-accent);
 	color: var(--colour-background-primary-500);

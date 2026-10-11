@@ -25,7 +25,7 @@ export default function HeroSection() {
 							</p>
 							<div className="hero-section-actions">
 								<a href="/tools" className="hero-section-action-btn">
-									Dawns-Debt Tool
+									Launch Dawns-Debt Tool
 									<ArrowRight className="hero-section-action-btn-icon" />
 								</a>
 								<div className="hero-section-action-info">
@@ -37,15 +37,14 @@ export default function HeroSection() {
 
 						{/* Right — product mockup */}
 						<div className="hero-section-right">
-							<div className="hero-section-mockup-overlay" />
 							<div className="hero-section-mockup">
 								<img
 									src={homeFamily.src}
 									alt="South African couple calmly planning their household finances together"
-									width={1024}
-									height={768}
+									width={1536}
+									height={1024}
 									fetchPriority="high"
-									className="object-cover"
+									className=" aspect-4/3 w-full object-cover"
 								/>
 								<div className="hero-section-mockup-header">
 									<div className="hero-section-mockup-dots">
