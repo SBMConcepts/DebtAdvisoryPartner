@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-
+"use client"
 import { useState, useMemo } from "react"
 import { resources } from "@/lib/content"
 import {
