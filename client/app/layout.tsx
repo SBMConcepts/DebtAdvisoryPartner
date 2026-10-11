@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		site: "@dawnanalyticssa",
+		site: "@dawnanalytics.sa",
 	},
 }
 
@@ -77,6 +77,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en-ZA">
+			<head></head>
 			<body>
 				<script
 					type="application/ld+json"
@@ -84,9 +85,9 @@ export default function RootLayout({
 						__html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
 					}}
 				/>
-				<div>
+				<div className="flex flex-col min-h-screen">
 					<SiteHeader />
-					<main>{children}</main>
+					<main className="flex-1">{children}</main>
 					<SiteFooter />
 				</div>
 			</body>

@@ -6,6 +6,7 @@ import {
 	type StrategyResult,
 } from "@/lib/debt"
 import "../../app/(public)/tools/tools.css"
+import "../../app/(public)/tools/strategycard.css"
 
 export const STRATEGY_COLORS: Record<StrategyKey, string> = {
 	avalanche: "oklch(0.32 0.07 250)",

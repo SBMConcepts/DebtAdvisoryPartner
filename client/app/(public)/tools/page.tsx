@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+"use client"
 import dynamic from "next/dynamic"
 import { useMemo, useState } from "react"
 
@@ -110,9 +111,9 @@ export default function ToolPage() {
 
 	return (
 		<>
-			<div className="tool-page">
-				<section className="tool-page__hero">
-					<div className="tool-page__hero-header">
+			<section className="tool-page__section">
+				<div className="tool-page__content">
+					<div>
 						<p className="tool-page__hero-subtitle">Debt Tool</p>
 						<h1 className="tool-page__hero-title">
 							Build and compare your debt payoff plan
@@ -122,99 +123,99 @@ export default function ToolPage() {
 							and consolidation month by month - including interest, service
 							fees and credit life - so you can see the real cost of each route
 						</p>
-						<img
-							src={toolReassurance.src}
-							alt="South African customer reviewing a clear debt plan at home"
-							width={1536}
-							height={1024}
-							className="aspect-3/2 w-full rounded-lg border border-border object-cover shadow-(--shadow-soft)"
-						/>
 					</div>
-				</section>
+					<img
+						src={toolReassurance.src}
+						alt="South African customer reviewing a clear debt plan at home"
+						width={1536}
+						height={1024}
+						className="aspect-3/2 w-full rounded-lg border border-border object-cover shadow-(--shadow-soft)"
+					/>
+				</div>
+			</section>
 
-				<section className="tool-page__content">
-					<div className="tool-page__grid">
-						{/* LEFT: Inputs + Results */}
-						<div className="tool-page__main">
-							{/* Debts table */}
-							<DebtInputTable debts={debts} onChange={setDebts} />
+			<section className="tool-page__widget-section">
+				<div className="tool-page__widget-grid">
+					{/* LEFT: Inputs + Results */}
+					<div className="tool-page__widget-main">
+						{/* Debts table */}
+						<DebtInputTable debts={debts} onChange={setDebts} />
 
-							{/* Strategy cards */}
-							<div className="tool-page__strategy-section">
-								<StrategyCards
-									results={results}
-									selected={selected}
-									onSelect={setSelected}
-								/>
-								<p className="tool-page__strategy-note">
-									Cheapest route:{" "}
-									<strong className="tool-page__strategy-note-highlight">
-										{bestOverall.label}
-									</strong>{" "}
-									at {formatZAR(bestOverall.totalPaid)} repaid. Select a card to
-									drive the charts, timeline and schedule below.
-								</p>
-							</div>
-
-							{/* Chart */}
-							<ComparisonCharts
+						{/* Strategy cards */}
+						<div className="tool-page__strategy-section">
+							<StrategyCards
 								results={results}
 								selected={selected}
-								debts={debts}
+								onSelect={setSelected}
 							/>
-
-							<ProgressTimeline
-								result={selectedResult}
-								comparison={
-									selectedResult.key === bestOverall.key ?
-										bestSelfManaged
-									:	bestOverall
-								}
-							/>
-
-							<AmortisationTable result={selectedResult} />
-
-							{/* Consolidation */}
-							<ConsolidationEstimator
-								input={consolidationInput}
-								onChange={(patch) =>
-									setConsolidationInput((prev) => ({ ...prev, ...patch }))
-								}
-								consolidation={consolidation}
-								best={bestSelfManaged}
-								currentMonthly={totalMin + extra}
-								weightedAvgRate={weightedAvgRate}
-							/>
+							<p className="tool-page__strategy-note">
+								Cheapest route:{" "}
+								<strong className="tool-page__strategy-note-highlight">
+									{bestOverall.label}
+								</strong>{" "}
+								at {formatZAR(bestOverall.totalPaid)} repaid. Select a card to
+								drive the charts, timeline and schedule below.
+							</p>
 						</div>
 
-						{/* RIGHT: Affordability sidebar */}
-						<aside className="tool-page__sidebar">
-							<AffordabilityPanel
-								debts={debts}
-								income={income}
-								expenses={expenses}
-								extra={extra}
-								stress={stress}
-								onIncome={setIncome}
-								onExpenses={setExpenses}
-								onExtra={setExtra}
-								onStress={setStress}
-							/>
+						{/* Chart */}
+						<ComparisonCharts
+							results={results}
+							selected={selected}
+							debts={debts}
+						/>
 
-							<div className="tool-page__sidebar-card tool-page__sidebar-card--secondary">
-								<p className="tool-page__coming-soon-title">Coming soon</p>
-								<p className="tool-page__coming-soon-subtitle">
-									Save & track your plan
-								</p>
-								<p className="tool-page__coming-soon-description">
-									Subscriptions will let you save scenarios, track monthly
-									progress and get alerts.
-								</p>
-							</div>
-						</aside>
+						<ProgressTimeline
+							result={selectedResult}
+							comparison={
+								selectedResult.key === bestOverall.key ?
+									bestSelfManaged
+								:	bestOverall
+							}
+						/>
+
+						<AmortisationTable result={selectedResult} />
+
+						{/* Consolidation */}
+						<ConsolidationEstimator
+							input={consolidationInput}
+							onChange={(patch) =>
+								setConsolidationInput((prev) => ({ ...prev, ...patch }))
+							}
+							consolidation={consolidation}
+							best={bestSelfManaged}
+							currentMonthly={totalMin + extra}
+							weightedAvgRate={weightedAvgRate}
+						/>
 					</div>
-				</section>
-			</div>
+
+					{/* RIGHT: Affordability sidebar */}
+					<aside className="tool-page__sidebar">
+						<AffordabilityPanel
+							debts={debts}
+							income={income}
+							expenses={expenses}
+							extra={extra}
+							stress={stress}
+							onIncome={setIncome}
+							onExpenses={setExpenses}
+							onExtra={setExtra}
+							onStress={setStress}
+						/>
+
+						<div className="tool-page__sidebar-card tool-page__sidebar-card--secondary">
+							<p className="tool-page__coming-soon-title">Coming soon</p>
+							<p className="tool-page__coming-soon-subtitle">
+								Save & track your plan
+							</p>
+							<p className="tool-page__coming-soon-description">
+								Subscriptions will let you save scenarios, track monthly
+								progress and get alerts.
+							</p>
+						</div>
+					</aside>
+				</div>
+			</section>
 		</>
 	)
 }
