@@ -15,8 +15,7 @@ export function ProgressTimeline({ result, comparison }: Props) {
 		result.schedule[0] ?
 			result.schedule[0].totalBalance +
 			result.schedule[0].payment -
-			result.schedule[0].interest -
-			result.schedule[0].fees
+			result.schedule[0].interest
 		:	0
 
 	return (

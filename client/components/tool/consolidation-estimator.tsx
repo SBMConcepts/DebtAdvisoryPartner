@@ -75,7 +75,7 @@ export function ConsolidationEstimator({
 				</h2>
 				<p className="tool-section__consolidation-description">
 					Model one loan of {formatZAR(consolidation.settled)} settling every
-					account above, including fees.
+					account above.
 				</p>
 			</div>
 
@@ -113,12 +113,12 @@ export function ConsolidationEstimator({
 				<Stat
 					label="Monthly instalment"
 					value={formatZAR(consolidation.instalment)}
-					hint="Capital + interest + fees"
+					hint="Capital + interest"
 				/>
 				<Stat
 					label="Effective annual cost"
 					value={`${consolidation.effectiveApr.toFixed(2)}%`}
-					hint="All fees included"
+					hint="Initiation fee included when paid upfront"
 				/>
 				<Stat
 					label="Total cost of credit"
@@ -130,7 +130,6 @@ export function ConsolidationEstimator({
 					label="Total interest"
 					value={formatZAR(consolidation.totalInterest)}
 				/>
-				<Stat label="Total fees" value={formatZAR(consolidation.totalFees)} />
 				<Stat
 					label="Current weighted avg rate"
 					value={`${weightedAvgRate.toFixed(1)}%`}

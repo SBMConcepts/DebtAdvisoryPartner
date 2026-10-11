@@ -65,7 +65,6 @@ export function StrategyCards({ results, selected, onSelect }: Props) {
 						<dl className="strategy-cards__card-stats">
 							<Cell label="Debt-free in" value={formatMonths(r.months)} />
 							<Cell label="Total interest" value={formatZAR(r.totalInterest)} />
-							<Cell label="Fees paid" value={formatZAR(r.totalFees)} />
 							<Cell label="Total repaid" value={formatZAR(r.totalPaid)} />
 						</dl>
 

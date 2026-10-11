@@ -36,8 +36,8 @@ export default function AboutPage() {
 							debt strategies—including the avalanche, snowball and
 							consolidation approaches—using real South African debt types and
 							rates. Through our educational library and articles, we also
-							explain topics such as debt review, garnishee orders, credit life
-							insurance, NCR rate caps and dealing with creditors.
+							explain topics such as debt review, garnishee orders, NCR rate
+							caps and dealing with creditors.
 							<br />
 							We don’t sell loans or provide financial or debt counselling. We
 							provide clear, personalised education based on your numbers — so

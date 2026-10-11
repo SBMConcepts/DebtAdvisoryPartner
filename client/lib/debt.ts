@@ -39,8 +39,6 @@ export type Debt = {
 	balance: number
 	rate: number // annual nominal %
 	minPayment: number
-	monthlyFee: number // monthly service fee, ZAR
-	// creditLifeRate: number // ZAR per R1 000 outstanding, per month
 }
 
 export type Strategy = "avalanche" | "snowball"
@@ -51,7 +49,6 @@ export type DebtMonthRow = {
 	name: string
 	opening: number
 	interest: number
-	fees: number
 	payment: number
 	principal: number
 	closing: number
@@ -61,10 +58,8 @@ export type MonthSnapshot = {
 	month: number
 	totalBalance: number
 	interest: number
-	fees: number
 	payment: number
 	totalInterestPaid: number
-	totalFeesPaid: number
 	totalPaid: number
 	rows: DebtMonthRow[]
 }
@@ -76,7 +71,6 @@ export type StrategyResult = {
 	label: string
 	months: number
 	totalInterest: number
-	totalFees: number
 	totalPaid: number
 	firstMonthPayment: number
 	schedule: MonthSnapshot[]
@@ -87,16 +81,8 @@ export type StrategyResult = {
 
 const MAX_MONTHS = 600
 
-function monthlyCharges(d: {
-	balance: number
-	rate: number
-	monthlyFee: number
-	//creditLifeRate: number
-}) {
-	const interest = (d.balance * (d.rate / 100)) / 12
-	const fees = d.monthlyFee + d.balance / 1000
-	// const fees = d.monthlyFee + (d.balance / 1000) * d.creditLifeRate
-	return { interest, fees }
+function monthlyInterest(d: { balance: number; rate: number }) {
+	return (d.balance * (d.rate / 100)) / 12
 }
 
 export function simulate(
@@ -111,37 +97,30 @@ export function simulate(
 
 	let month = 0
 	let totalInterest = 0
-	let totalFees = 0
 	let totalPaid = 0
 	let firstMonthPayment = 0
 
 	while (working.some((d) => d.balance > 0.01) && month < MAX_MONTHS) {
 		month++
 		let monthInterest = 0
-		let monthFees = 0
 		let monthPayment = 0
 
 		const rows = new Map<string, DebtMonthRow>()
 
-		// 1. Accrue interest + fees
+		// 1. Accrue interest
 		for (const d of working) {
 			const opening = Math.max(0, d.balance)
 			let interest = 0
-			let fees = 0
 			if (d.balance > 0.01) {
-				const c = monthlyCharges(d)
-				interest = c.interest
-				fees = c.fees
-				d.balance += interest + fees
+				interest = monthlyInterest(d)
+				d.balance += interest
 				monthInterest += interest
-				monthFees += fees
 			}
 			rows.set(d.id, {
 				debtId: d.id,
 				name: d.name,
 				opening,
 				interest,
-				fees,
 				payment: 0,
 				principal: 0,
 				closing: 0,
@@ -184,7 +163,7 @@ export function simulate(
 		for (const d of working) {
 			const row = rows.get(d.id)!
 			row.closing = Math.max(0, d.balance)
-			row.principal = Math.max(0, row.payment - row.interest - row.fees)
+			row.principal = Math.max(0, row.payment - row.interest)
 			if (d.balance <= 0.01 && !done.has(d.id)) {
 				done.add(d.id)
 				milestones.push({ debtId: d.id, name: d.name, month })
@@ -192,7 +171,6 @@ export function simulate(
 		}
 
 		totalInterest += monthInterest
-		totalFees += monthFees
 		totalPaid += monthPayment
 		if (month === 1) firstMonthPayment = monthPayment
 
@@ -200,10 +178,8 @@ export function simulate(
 			month,
 			totalBalance: working.reduce((s, d) => s + Math.max(0, d.balance), 0),
 			interest: monthInterest,
-			fees: monthFees,
 			payment: monthPayment,
 			totalInterestPaid: totalInterest,
-			totalFeesPaid: totalFees,
 			totalPaid,
 			rows: [...rows.values()],
 		})
@@ -214,7 +190,6 @@ export function simulate(
 		label: strategy === "avalanche" ? "Avalanche" : "Snowball",
 		months: month,
 		totalInterest,
-		totalFees,
 		totalPaid,
 		firstMonthPayment,
 		schedule,
@@ -229,8 +204,6 @@ export type ConsolidationInput = {
 	termMonths: number
 	initiationFee: number
 	capitaliseFee: boolean
-	monthlyFee: number
-	// creditLifeRate: number // per R1 000 of opening balance, monthly
 }
 
 export function annuityPayment(
@@ -263,7 +236,6 @@ export function simulateConsolidation(
 	const schedule: MonthSnapshot[] = []
 	let balance = principal
 	let totalInterest = 0
-	let totalFees = upfrontFee
 	let totalPaid = upfrontFee
 	let month = 0
 	const cashflows: number[] = []
@@ -272,16 +244,12 @@ export function simulateConsolidation(
 		month++
 		const opening = balance
 		const interest = (balance * (input.rate / 100)) / 12
-		//const fees = input.monthlyFee + (principal / 1000) * input.creditLifeRate
-		//balance += interest
-		const fees = input.monthlyFee + principal / 1000
 		balance += interest
 		const capitalPortion = Math.min(base, balance)
 		balance -= capitalPortion
-		const payment = capitalPortion + fees
+		const payment = capitalPortion
 
 		totalInterest += interest
-		totalFees += fees
 		totalPaid += payment
 		cashflows.push(payment)
 
@@ -289,10 +257,8 @@ export function simulateConsolidation(
 			month,
 			totalBalance: Math.max(0, balance),
 			interest,
-			fees,
 			payment,
 			totalInterestPaid: totalInterest,
-			totalFeesPaid: totalFees,
 			totalPaid,
 			rows: [
 				{
@@ -300,7 +266,6 @@ export function simulateConsolidation(
 					name: "Consolidation loan",
 					opening,
 					interest,
-					fees,
 					payment,
 					principal: capitalPortion,
 					closing: Math.max(0, balance),
@@ -309,9 +274,7 @@ export function simulateConsolidation(
 		})
 	}
 
-	const instalment =
-		//base + input.monthlyFee + (principal / 1000) * input.creditLifeRate
-		base + input.monthlyFee + principal / 1000
+	const instalment = base
 	const netAdvance = settled - upfrontFee
 	const effectiveApr = solveApr(netAdvance, cashflows)
 
@@ -320,7 +283,6 @@ export function simulateConsolidation(
 		label: "Consolidation",
 		months: month,
 		totalInterest,
-		totalFees,
 		totalPaid,
 		firstMonthPayment: instalment,
 		schedule,
@@ -373,12 +335,12 @@ export function validateDebts(debts: Debt[]): DebtWarning[] {
 			})
 			continue
 		}
-		const { interest, fees } = monthlyCharges(d)
-		if (d.minPayment <= interest + fees) {
+		const interest = monthlyInterest(d)
+		if (d.minPayment <= interest) {
 			out.push({
 				debtId: d.id,
 				level: "error",
-				message: `${d.name}: the minimum of ${formatZAR(d.minPayment)} doesn't cover ${formatZAR(interest + fees)} of monthly interest and fees — this account never amortises.`,
+				message: `${d.name}: the minimum of ${formatZAR(d.minPayment)} doesn't cover ${formatZAR(interest)} of monthly interest — this account never amortises.`,
 			})
 		}
 		const cap = rateCapFor(d.type)
@@ -391,10 +353,6 @@ export function validateDebts(debts: Debt[]): DebtWarning[] {
 		}
 	}
 	return out
-}
-
-export function stressDebts(debts: Debt[], ratePoints = 2): Debt[] {
-	return debts.map((d) => ({ ...d, rate: d.rate + ratePoints }))
 }
 
 export function formatZAR(n: number): string {

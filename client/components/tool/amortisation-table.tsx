@@ -10,7 +10,6 @@ function toCsv(result: StrategyResult): string {
 		"Account",
 		"Opening",
 		"Interest",
-		"Fees",
 		"Payment",
 		"Principal",
 		"Closing",
@@ -25,7 +24,6 @@ function toCsv(result: StrategyResult): string {
 					`"${r.name.replace(/"/g, '""')}"`,
 					r.opening.toFixed(2),
 					r.interest.toFixed(2),
-					r.fees.toFixed(2),
 					r.payment.toFixed(2),
 					r.principal.toFixed(2),
 					r.closing.toFixed(2),
@@ -63,8 +61,7 @@ export function AmortisationTable({ result }: { result: StrategyResult }) {
 						Month-by-month breakdown — {result.label}
 					</h2>
 					<p className="amortisation-table__description">
-						Interest, fees and principal for every month until you&apos;re debt
-						free.
+						Interest and principal for every month until you&apos;re debt free.
 					</p>
 				</div>
 				<div className="amortisation-table__actions">
@@ -113,9 +110,6 @@ export function AmortisationTable({ result }: { result: StrategyResult }) {
 										Interest
 									</th>
 									<th className="amortisation-table__head-cell amortisation-table__head-cell--right">
-										Fees
-									</th>
-									<th className="amortisation-table__head-cell amortisation-table__head-cell--right">
 										Payment
 									</th>
 									<th className="amortisation-table__head-cell amortisation-table__head-cell--right">
@@ -148,9 +142,6 @@ export function AmortisationTable({ result }: { result: StrategyResult }) {
 														{formatZAR2(r.interest)}
 													</td>
 													<td className="amortisation-table__cell amortisation-table__cell--right">
-														{formatZAR2(r.fees)}
-													</td>
-													<td className="amortisation-table__cell amortisation-table__cell--right">
 														{formatZAR2(r.payment)}
 													</td>
 													<td className="amortisation-table__cell amortisation-table__cell--right amortisation-table__cell--positive">
@@ -167,9 +158,6 @@ export function AmortisationTable({ result }: { result: StrategyResult }) {
 											<td className="amortisation-table__cell"></td>
 											<td className="amortisation-table__cell amortisation-table__cell--right">
 												{formatZAR2(snap.interest)}
-											</td>
-											<td className="amortisation-table__cell amortisation-table__cell--right">
-												{formatZAR2(snap.fees)}
 											</td>
 											<td className="amortisation-table__cell amortisation-table__cell--right">
 												{formatZAR2(snap.payment)}

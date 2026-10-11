@@ -6,7 +6,6 @@ import { useMemo, useState } from "react"
 import {
 	simulate,
 	simulateConsolidation,
-	stressDebts,
 	formatZAR,
 	type ConsolidationInput,
 	type Debt,
@@ -38,7 +37,6 @@ const sample: Debt[] = [
 		balance: 35000,
 		rate: 20.5,
 		minPayment: 1200,
-		monthlyFee: 45,
 	},
 	{
 		id: "2",
@@ -47,7 +45,6 @@ const sample: Debt[] = [
 		balance: 80000,
 		rate: 24,
 		minPayment: 2400,
-		monthlyFee: 69,
 	},
 	{
 		id: "3",
@@ -56,7 +53,6 @@ const sample: Debt[] = [
 		balance: 8500,
 		rate: 26.5,
 		minPayment: 450,
-		monthlyFee: 55,
 	},
 ]
 
@@ -65,7 +61,6 @@ export default function ToolPage() {
 	const [income, setIncome] = useState(28000)
 	const [expenses, setExpenses] = useState(20000)
 	const [extra, setExtra] = useState(2000)
-	const [stress, setStress] = useState(false)
 	const [selected, setSelected] = useState<StrategyKey>("avalanche")
 	const [consolidationInput, setConsolidationInput] =
 		useState<ConsolidationInput>({
@@ -73,25 +68,19 @@ export default function ToolPage() {
 			termMonths: 60,
 			initiationFee: 1207.5,
 			capitaliseFee: true,
-			monthlyFee: 69,
 		})
 
-	const modelled = useMemo(
-		() => (stress ? stressDebts(debts, 2) : debts),
-		[debts, stress],
-	)
-
 	const avalanche = useMemo(
-		() => simulate(modelled, extra, "avalanche"),
-		[modelled, extra],
+		() => simulate(debts, extra, "avalanche"),
+		[debts, extra],
 	)
 	const snowball = useMemo(
-		() => simulate(modelled, extra, "snowball"),
-		[modelled, extra],
+		() => simulate(debts, extra, "snowball"),
+		[debts, extra],
 	)
 	const consolidation = useMemo(
-		() => simulateConsolidation(modelled, consolidationInput),
-		[modelled, consolidationInput],
+		() => simulateConsolidation(debts, consolidationInput),
+		[debts, consolidationInput],
 	)
 
 	const results = [avalanche, snowball, consolidation]
@@ -103,10 +92,10 @@ export default function ToolPage() {
 	)
 
 	const totalMin = debts.reduce((s, d) => s + d.minPayment, 0)
-	const principal = modelled.reduce((s, d) => s + d.balance, 0)
+	const principal = debts.reduce((s, d) => s + d.balance, 0)
 	const weightedAvgRate =
 		principal > 0 ?
-			modelled.reduce((s, d) => s + d.balance * d.rate, 0) / principal
+			debts.reduce((s, d) => s + d.balance * d.rate, 0) / principal
 		:	0
 
 	return (
@@ -120,8 +109,8 @@ export default function ToolPage() {
 						</h1>
 						<p className="tool-page__hero-description">
 							Enter your accounts and cash flow. We model avalanche, snowball
-							and consolidation month by month - including interest, service
-							fees and credit life - so you can see the real cost of each route
+							and consolidation month by month with interest, so you can compare
+							the cost of each route.
 						</p>
 					</div>
 					<img
@@ -196,11 +185,9 @@ export default function ToolPage() {
 							income={income}
 							expenses={expenses}
 							extra={extra}
-							stress={stress}
 							onIncome={setIncome}
 							onExpenses={setExpenses}
 							onExtra={setExtra}
-							onStress={setStress}
 						/>
 
 						<div className="tool-page__sidebar-card tool-page__sidebar-card--secondary">

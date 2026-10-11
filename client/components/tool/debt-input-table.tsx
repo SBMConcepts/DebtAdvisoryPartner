@@ -21,10 +21,6 @@ export function DebtInputTable({ debts, onChange }: Props) {
 	const warnings = validateDebts(debts)
 	const totalDebt = debts.reduce((s, d) => s + d.balance, 0)
 	const totalMin = debts.reduce((s, d) => s + d.minPayment, 0)
-	const totalFees = debts.reduce(
-		(s, d) => s + d.monthlyFee + d.balance / 1000,
-		0,
-	)
 
 	function update(id: string, patch: Partial<Debt>) {
 		onChange(debts.map((d) => (d.id === id ? { ...d, ...patch } : d)))
@@ -51,7 +47,6 @@ export function DebtInputTable({ debts, onChange }: Props) {
 								balance: 10000,
 								rate: 18,
 								minPayment: 500,
-								monthlyFee: 69,
 							},
 						])
 					}
@@ -153,12 +148,6 @@ export function DebtInputTable({ debts, onChange }: Props) {
 					Total minimums:{" "}
 					<strong className="debt-input-table__summary-value">
 						{formatZAR(totalMin)}/mo
-					</strong>
-				</span>
-				<span className="debt-input-table__summary-item">
-					Fees &amp; premiums:{" "}
-					<strong className="debt-input-table__summary-value">
-						{formatZAR(totalFees)}/mo
 					</strong>
 				</span>
 			</div>

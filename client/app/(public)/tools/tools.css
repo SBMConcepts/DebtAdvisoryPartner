@@ -20,7 +20,7 @@
 		padding-left: 1.5rem;
 		padding-right: 1.5rem;
 	}
-	@media (min-width: 768px) {
+	@media (min-width: 1024px) {
 		padding-left: 2rem;
 		padding-right: 2rem;
 		grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -49,31 +49,43 @@
 
 .tool-page__hero-description {
 	margin-top: 0.75rem;
-	width: 100%;
 	font-size: var(--paragraph-text);
 	color: var(--colour-muted-foreground);
 
 	@media (min-width: 640px) {
 		font-size: var(--paragraph-text);
 	}
+
+	@media (min-width: 1024px) {
+		font-size: var(--paragraph-text);
+	}
 }
 
 .tool-page__widget-section {
-	padding-inline: 1rem;
-	max-width: 1024px;
+	width: 100%;
+	min-width: 0;
+	max-width: 1220px;
 	margin-inline: auto;
 
 	@media (min-width: 640px) {
 		padding-left: 1.5rem;
 		padding-right: 1.5rem;
 	}
+	@media (min-width: 1024px) {
+		padding-left: 2rem;
+		padding-right: 2rem;
+	}
 }
 
 .tool-page__widget-grid {
+	width: 100%;
+	margin-inline: auto;
 	display: grid;
 	gap: 2rem;
+	align-items: start;
+	justify-content: start;
 	@media (min-width: 1024px) {
-		grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+		grid-template-columns: 2fr 1fr;
 	}
 }
 
@@ -129,7 +141,7 @@
 }
 
 .debt-input-table__title {
-	font-family: var(--font);
+	font-family: var(--font-sans);
 	font-size: 16px;
 	font-weight: 600;
 	letter-spacing: 0.025em;
