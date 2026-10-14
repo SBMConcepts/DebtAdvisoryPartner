@@ -27,43 +27,48 @@ export function AffordabilityPanel({
 	const totalDebt = debts.reduce((s, d) => s + d.balance, 0)
 	const dti = income > 0 ? ((totalMin + extra) / income) * 100 : 0
 	const dtiBand =
-		dti < 20 ? "Healthy"
-		: dti < 36 ? "Manageable"
-		: dti < 50 ? "Stretched"
-		: "Distressed"
+		dti < 20 ?
+			"Healthy" // Less than 20% of income goes to debt
+		: dti < 36 ?
+			"Manageable" // 20% - 35% of income goes to debt
+		: dti < 50 ?
+			"Stretched" // 36% - 49% of income goes to debt
+		:	"Distressed" // 50% or more of income goes to debt
 
 	return (
 		<div className="affordability-panel__card">
 			<h2 className="affordability-panel__title">Affordability</h2>
 			<p className="affordability-panel__description">
-				Monthly cash-flow check.
+				Enter your values below to assess your monthly cash-flow.
 			</p>
 
 			<div className="affordability-panel__fields">
-				<Field label="Monthly take-home" value={income} onChange={onIncome} />
+				<Field label="Monthly Income" value={income} onChange={onIncome} />
 				<Field
-					label="Monthly essential expenses"
+					label="Monthly Expenses (debt included)"
 					value={expenses}
 					onChange={onExpenses}
 				/>
 				<Field
-					label="Extra payment to debts"
+					label="Additional payments to debts"
 					value={extra}
 					onChange={onExtra}
 				/>
 			</div>
 
 			<div className="affordability-panel__card affordability-panel__card--secondary">
-				<Row k="Take-home" v={formatZAR(income)} />
+				<div>Summary</div>
+				{/* Overview of your financial situation */}
+				<Row k="Income" v={formatZAR(income)} />
 				<Row k="Surplus after expenses" v={formatZAR(surplus)} />
 				<Row k="Required for minimums" v={formatZAR(totalMin)} />
 				<Row
-					k="Affordable extra"
+					k="Avail funds for extra payments"
 					v={formatZAR(affordableExtra)}
 					highlight={affordableExtra >= extra}
 				/>
 				<Row
-					k={`Debt-to-income (${dtiBand})`}
+					k={`Debt-To-Income (${dtiBand})`}
 					v={`${dti.toFixed(1)}%`}
 					highlight={dti < 36}
 				/>
@@ -71,6 +76,7 @@ export function AffordabilityPanel({
 			</div>
 
 			{extra > affordableExtra && (
+				//Add link to tips or guidance page for managing extra payments
 				<div className="affordability-panel__card affordability-panel__card--warning">
 					<strong>Heads up:</strong> your extra payment exceeds what this budget
 					supports. Reduce it to stay sustainable.

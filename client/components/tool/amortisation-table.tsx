@@ -9,8 +9,8 @@ function toCsv(result: StrategyResult): string {
 		"Date",
 		"Account",
 		"Opening",
-		"Interest",
 		"Payment",
+		"Interest",
 		"Principal",
 		"Closing",
 	]
@@ -23,8 +23,8 @@ function toCsv(result: StrategyResult): string {
 					monthLabel(snap.month - 1),
 					`"${r.name.replace(/"/g, '""')}"`,
 					r.opening.toFixed(2),
-					r.interest.toFixed(2),
 					r.payment.toFixed(2),
+					r.interest.toFixed(2),
 					r.principal.toFixed(2),
 					r.closing.toFixed(2),
 				].join(","),
@@ -107,10 +107,10 @@ export function AmortisationTable({ result }: { result: StrategyResult }) {
 										Opening
 									</th>
 									<th className="amortisation-table__head-cell amortisation-table__head-cell--right">
-										Interest
+										Payment
 									</th>
 									<th className="amortisation-table__head-cell amortisation-table__head-cell--right">
-										Payment
+										Interest
 									</th>
 									<th className="amortisation-table__head-cell amortisation-table__head-cell--right">
 										Principal
@@ -138,12 +138,13 @@ export function AmortisationTable({ result }: { result: StrategyResult }) {
 													<td className="amortisation-table__cell amortisation-table__cell--right">
 														{formatZAR2(r.opening)}
 													</td>
-													<td className="amortisation-table__cell amortisation-table__cell--right amortisation-table__cell--destructive">
-														{formatZAR2(r.interest)}
-													</td>
 													<td className="amortisation-table__cell amortisation-table__cell--right">
 														{formatZAR2(r.payment)}
 													</td>
+													<td className="amortisation-table__cell amortisation-table__cell--right amortisation-table__cell--destructive">
+														{formatZAR2(r.interest)}
+													</td>
+
 													<td className="amortisation-table__cell amortisation-table__cell--right amortisation-table__cell--positive">
 														{formatZAR2(r.principal)}
 													</td>
@@ -157,11 +158,12 @@ export function AmortisationTable({ result }: { result: StrategyResult }) {
 											<td className="amortisation-table__cell">Month total</td>
 											<td className="amortisation-table__cell"></td>
 											<td className="amortisation-table__cell amortisation-table__cell--right">
-												{formatZAR2(snap.interest)}
-											</td>
-											<td className="amortisation-table__cell amortisation-table__cell--right">
 												{formatZAR2(snap.payment)}
 											</td>
+											<td className="amortisation-table__cell amortisation-table__cell--right">
+												{formatZAR2(snap.interest)}
+											</td>
+
 											<td className="amortisation-table__cell"></td>
 											<td className="amortisation-table__cell amortisation-table__cell--right">
 												{formatZAR2(snap.totalBalance)}

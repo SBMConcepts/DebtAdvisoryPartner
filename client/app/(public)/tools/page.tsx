@@ -146,14 +146,6 @@ export default function ToolPage() {
 								drive the charts, timeline and schedule below.
 							</p>
 						</div>
-
-						{/* Chart */}
-						<ComparisonCharts
-							results={results}
-							selected={selected}
-							debts={debts}
-						/>
-
 						<ProgressTimeline
 							result={selectedResult}
 							comparison={
@@ -161,6 +153,13 @@ export default function ToolPage() {
 									bestSelfManaged
 								:	bestOverall
 							}
+						/>
+
+						{/* Chart */}
+						<ComparisonCharts
+							results={results}
+							selected={selected}
+							debts={debts}
 						/>
 
 						<AmortisationTable result={selectedResult} />
