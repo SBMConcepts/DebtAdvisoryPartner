@@ -68,30 +68,32 @@ export function SiteFooter() {
 						<ul className="site-footer__section-list">
 							<li className="site-footer__section-title">Legal</li>
 							<li className="site-footer__section-item">
-								<a href="/privacy-policy" className="site-footer__section-link">
+								<Link
+									href="/policy/privacy"
+									className="site-footer__section-link">
 									Privacy Policy
-								</a>
+								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<a
-									href="/terms-and-conditions"
+								<Link
+									href="/policy/terms-and-conditions"
 									className="site-footer__section-link">
 									Terms & Conditions
-								</a>
+								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<a
-									href="/terms-of-service"
+								<Link
+									href="/policy/terms-of-service"
 									className="site-footer__section-link">
 									Terms of Service
-								</a>
+								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<a
-									href="/ai-governance-policy"
+								<Link
+									href="/policy/ai-governance"
 									className="site-footer__section-link">
 									AI Governance Policy
-								</a>
+								</Link>
 							</li>
 						</ul>
 					</div>

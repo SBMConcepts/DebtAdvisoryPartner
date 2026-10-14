@@ -11,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		"/faq",
 		"/howitworks",
 		"/library",
+		"/policy",
+		"/policy/privacy",
+		"/policy/terms-and-conditions",
+		"/policy/terms-of-service",
+		"/policy/ai-governance",
 		"/strategies",
 		"/tools",
 	]
