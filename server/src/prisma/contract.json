@@ -4,43 +4,43 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
-    "Agreement": {
+    "agreement": {
       "model": "Agreement",
       "namespace": "public"
     },
-    "AuditLog": {
+    "auditLog": {
       "model": "AuditLog",
       "namespace": "public"
     },
-    "Case": {
+    "case": {
       "model": "Case",
       "namespace": "public"
     },
-    "Creditor": {
+    "creditor": {
       "model": "Creditor",
       "namespace": "public"
     },
-    "Document": {
+    "document": {
       "model": "Document",
       "namespace": "public"
     },
-    "EditorialAuditEvent": {
+    "editorialAuditEvent": {
       "model": "EditorialAuditEvent",
       "namespace": "public"
     },
-    "EditorialReview": {
+    "editorialReview": {
       "model": "EditorialReview",
       "namespace": "public"
     },
-    "EditorialSubmission": {
+    "editorialSubmission": {
       "model": "EditorialSubmission",
       "namespace": "public"
     },
-    "Payment": {
+    "payment": {
       "model": "Payment",
       "namespace": "public"
     },
-    "User": {
+    "user": {
       "model": "User",
       "namespace": "public"
     }
@@ -429,7 +429,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Agreement"
+              "table": "agreement"
             }
           },
           "AuditLog": {
@@ -527,7 +527,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "AuditLog"
+              "table": "auditLog"
             }
           },
           "Case": {
@@ -692,7 +692,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Case"
+              "table": "case"
             }
           },
           "Creditor": {
@@ -789,7 +789,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Creditor"
+              "table": "creditor"
             }
           },
           "Document": {
@@ -923,7 +923,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Document"
+              "table": "document"
             }
           },
           "EditorialAuditEvent": {
@@ -1033,7 +1033,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "EditorialAuditEvent"
+              "table": "editorialAuditEvent"
             }
           },
           "EditorialReview": {
@@ -1143,7 +1143,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "EditorialReview"
+              "table": "editorialReview"
             }
           },
           "EditorialSubmission": {
@@ -1449,7 +1449,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "EditorialSubmission"
+              "table": "editorialSubmission"
             }
           },
           "Payment": {
@@ -1603,7 +1603,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Payment"
+              "table": "payment"
             }
           },
           "User": {
@@ -1877,7 +1877,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "User"
+              "table": "user"
             }
           }
         }
@@ -1889,7 +1889,7 @@
       "public": {
         "entries": {
           "table": {
-            "Agreement": {
+            "agreement": {
               "columns": {
                 "accountNumber": {
                   "codecId": "pg/text@1",
@@ -1961,40 +1961,40 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Agreement_caseId_idx_f7093793"
+                    "name": "agreement_caseId_idx_f7093793"
                   },
                   "source": {
                     "columns": [
                       "caseId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Agreement"
+                    "tableName": "agreement"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Case"
+                    "tableName": "case"
                   }
                 },
                 {
                   "index": {
-                    "name": "Agreement_creditorId_idx_cd0f9f23"
+                    "name": "agreement_creditorId_idx_cd0f9f23"
                   },
                   "source": {
                     "columns": [
                       "creditorId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Agreement"
+                    "tableName": "agreement"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Creditor"
+                    "tableName": "creditor"
                   }
                 }
               ],
@@ -2003,16 +2003,16 @@
                   "columns": [
                     "caseId"
                   ],
-                  "name": "Agreement_caseId_idx_f7093793",
-                  "prefix": "Agreement_caseId_idx",
+                  "name": "agreement_caseId_idx_f7093793",
+                  "prefix": "agreement_caseId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "creditorId"
                   ],
-                  "name": "Agreement_creditorId_idx_cd0f9f23",
-                  "prefix": "Agreement_creditorId_idx",
+                  "name": "agreement_creditorId_idx_cd0f9f23",
+                  "prefix": "agreement_creditorId_idx",
                   "unique": false
                 }
               ],
@@ -2030,7 +2030,7 @@
                 }
               ]
             },
-            "AuditLog": {
+            "auditLog": {
               "columns": {
                 "action": {
                   "codecId": "pg/text@1",
@@ -2071,21 +2071,21 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "AuditLog_actorId_idx_a58f6b4b"
+                    "name": "auditLog_actorId_idx_a58f6b4b"
                   },
                   "source": {
                     "columns": [
                       "actorId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "AuditLog"
+                    "tableName": "auditLog"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -2094,8 +2094,8 @@
                   "columns": [
                     "actorId"
                   ],
-                  "name": "AuditLog_actorId_idx_a58f6b4b",
-                  "prefix": "AuditLog_actorId_idx",
+                  "name": "auditLog_actorId_idx_a58f6b4b",
+                  "prefix": "auditLog_actorId_idx",
                   "unique": false
                 }
               ],
@@ -2106,12 +2106,12 @@
               },
               "uniques": []
             },
-            "Case": {
+            "case": {
               "checks": [
                 {
                   "expression": "\"status\" IN ('DRAFT', 'INTAKE_COMPLETE', 'ASSIGNED', 'REVIEW_IN_PROGRESS', 'PROPOSALS_SENT', 'REJECTED_BY_CREDITOR', 'COURT_ORDER_ACTIVE', 'COMPLETED', 'CANCELLED')",
-                  "name": "Case_status_check_7ba79ded",
-                  "prefix": "Case_status_check"
+                  "name": "case_status_check_7ba79ded",
+                  "prefix": "case_status_check"
                 }
               ],
               "columns": {
@@ -2164,40 +2164,40 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Case_consumerId_idx_48e25188"
+                    "name": "case_consumerId_idx_48e25188"
                   },
                   "source": {
                     "columns": [
                       "consumerId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Case"
+                    "tableName": "case"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 },
                 {
                   "index": {
-                    "name": "Case_counsellorId_idx_2ec1773a"
+                    "name": "case_counsellorId_idx_2ec1773a"
                   },
                   "source": {
                     "columns": [
                       "counsellorId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Case"
+                    "tableName": "case"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -2206,16 +2206,16 @@
                   "columns": [
                     "consumerId"
                   ],
-                  "name": "Case_consumerId_idx_48e25188",
-                  "prefix": "Case_consumerId_idx",
+                  "name": "case_consumerId_idx_48e25188",
+                  "prefix": "case_consumerId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "counsellorId"
                   ],
-                  "name": "Case_counsellorId_idx_2ec1773a",
-                  "prefix": "Case_counsellorId_idx",
+                  "name": "case_counsellorId_idx_2ec1773a",
+                  "prefix": "case_counsellorId_idx",
                   "unique": false
                 }
               ],
@@ -2226,7 +2226,7 @@
               },
               "uniques": []
             },
-            "Creditor": {
+            "creditor": {
               "columns": {
                 "contactEmail": {
                   "codecId": "pg/text@1",
@@ -2273,7 +2273,7 @@
               },
               "uniques": []
             },
-            "Document": {
+            "document": {
               "columns": {
                 "caseId": {
                   "codecId": "pg/text@1",
@@ -2324,40 +2324,40 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Document_ownerId_idx_e2d0c1ef"
+                    "name": "document_ownerId_idx_e2d0c1ef"
                   },
                   "source": {
                     "columns": [
                       "ownerId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Document"
+                    "tableName": "document"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 },
                 {
                   "index": {
-                    "name": "Document_caseId_idx_f7093793"
+                    "name": "document_caseId_idx_f7093793"
                   },
                   "source": {
                     "columns": [
                       "caseId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Document"
+                    "tableName": "document"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Case"
+                    "tableName": "case"
                   }
                 }
               ],
@@ -2366,16 +2366,16 @@
                   "columns": [
                     "caseId"
                   ],
-                  "name": "Document_caseId_idx_f7093793",
-                  "prefix": "Document_caseId_idx",
+                  "name": "document_caseId_idx_f7093793",
+                  "prefix": "document_caseId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "ownerId"
                   ],
-                  "name": "Document_ownerId_idx_e2d0c1ef",
-                  "prefix": "Document_ownerId_idx",
+                  "name": "document_ownerId_idx_e2d0c1ef",
+                  "prefix": "document_ownerId_idx",
                   "unique": false
                 }
               ],
@@ -2392,12 +2392,12 @@
                 }
               ]
             },
-            "EditorialAuditEvent": {
+            "editorialAuditEvent": {
               "checks": [
                 {
                   "expression": "\"action\" IN ('CREATED', 'UPDATED', 'SUBMITTED', 'REVIEWED', 'PUBLISHED', 'ARCHIVED')",
-                  "name": "EditorialAuditEvent_action_check_f0da9a32",
-                  "prefix": "EditorialAuditEvent_action_check"
+                  "name": "editorialAuditEvent_action_check_f0da9a32",
+                  "prefix": "editorialAuditEvent_action_check"
                 }
               ],
               "columns": {
@@ -2441,40 +2441,40 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "EditorialAuditEvent_submissionId_idx_89cd3f4e"
+                    "name": "editorialAuditEvent_submissionId_idx_89cd3f4e"
                   },
                   "source": {
                     "columns": [
                       "submissionId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "EditorialAuditEvent"
+                    "tableName": "editorialAuditEvent"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "EditorialSubmission"
+                    "tableName": "editorialSubmission"
                   }
                 },
                 {
                   "index": {
-                    "name": "EditorialAuditEvent_actorId_idx_a58f6b4b"
+                    "name": "editorialAuditEvent_actorId_idx_a58f6b4b"
                   },
                   "source": {
                     "columns": [
                       "actorId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "EditorialAuditEvent"
+                    "tableName": "editorialAuditEvent"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -2483,8 +2483,8 @@
                   "columns": [
                     "actorId"
                   ],
-                  "name": "EditorialAuditEvent_actorId_idx_a58f6b4b",
-                  "prefix": "EditorialAuditEvent_actorId_idx",
+                  "name": "editorialAuditEvent_actorId_idx_a58f6b4b",
+                  "prefix": "editorialAuditEvent_actorId_idx",
                   "unique": false
                 },
                 {
@@ -2492,16 +2492,16 @@
                     "submissionId",
                     "createdAt"
                   ],
-                  "name": "EditorialAuditEvent_submissionId_createdAt_idx_0c213691",
-                  "prefix": "EditorialAuditEvent_submissionId_createdAt_idx",
+                  "name": "editorialAuditEvent_submissionId_createdAt_idx_0c213691",
+                  "prefix": "editorialAuditEvent_submissionId_createdAt_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "submissionId"
                   ],
-                  "name": "EditorialAuditEvent_submissionId_idx_89cd3f4e",
-                  "prefix": "EditorialAuditEvent_submissionId_idx",
+                  "name": "editorialAuditEvent_submissionId_idx_89cd3f4e",
+                  "prefix": "editorialAuditEvent_submissionId_idx",
                   "unique": false
                 }
               ],
@@ -2512,12 +2512,12 @@
               },
               "uniques": []
             },
-            "EditorialReview": {
+            "editorialReview": {
               "checks": [
                 {
                   "expression": "\"decision\" IN ('APPROVED', 'CHANGES_REQUESTED', 'REJECTED')",
-                  "name": "EditorialReview_decision_check_b5ef3f17",
-                  "prefix": "EditorialReview_decision_check"
+                  "name": "editorialReview_decision_check_b5ef3f17",
+                  "prefix": "editorialReview_decision_check"
                 }
               ],
               "columns": {
@@ -2561,40 +2561,40 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "EditorialReview_submissionId_idx_89cd3f4e"
+                    "name": "editorialReview_submissionId_idx_89cd3f4e"
                   },
                   "source": {
                     "columns": [
                       "submissionId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "EditorialReview"
+                    "tableName": "editorialReview"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "EditorialSubmission"
+                    "tableName": "editorialSubmission"
                   }
                 },
                 {
                   "index": {
-                    "name": "EditorialReview_reviewerId_idx_25a27b4e"
+                    "name": "editorialReview_reviewerId_idx_25a27b4e"
                   },
                   "source": {
                     "columns": [
                       "reviewerId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "EditorialReview"
+                    "tableName": "editorialReview"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -2604,16 +2604,16 @@
                     "reviewerId",
                     "createdAt"
                   ],
-                  "name": "EditorialReview_reviewerId_createdAt_idx_448c968e",
-                  "prefix": "EditorialReview_reviewerId_createdAt_idx",
+                  "name": "editorialReview_reviewerId_createdAt_idx_448c968e",
+                  "prefix": "editorialReview_reviewerId_createdAt_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "reviewerId"
                   ],
-                  "name": "EditorialReview_reviewerId_idx_25a27b4e",
-                  "prefix": "EditorialReview_reviewerId_idx",
+                  "name": "editorialReview_reviewerId_idx_25a27b4e",
+                  "prefix": "editorialReview_reviewerId_idx",
                   "unique": false
                 },
                 {
@@ -2621,16 +2621,16 @@
                     "submissionId",
                     "createdAt"
                   ],
-                  "name": "EditorialReview_submissionId_createdAt_idx_0c213691",
-                  "prefix": "EditorialReview_submissionId_createdAt_idx",
+                  "name": "editorialReview_submissionId_createdAt_idx_0c213691",
+                  "prefix": "editorialReview_submissionId_createdAt_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "submissionId"
                   ],
-                  "name": "EditorialReview_submissionId_idx_89cd3f4e",
-                  "prefix": "EditorialReview_submissionId_idx",
+                  "name": "editorialReview_submissionId_idx_89cd3f4e",
+                  "prefix": "editorialReview_submissionId_idx",
                   "unique": false
                 }
               ],
@@ -2641,22 +2641,22 @@
               },
               "uniques": []
             },
-            "EditorialSubmission": {
+            "editorialSubmission": {
               "checks": [
                 {
                   "expression": "\"resourceType\" IN ('PDF', 'Excel', 'Template', 'Worksheet')",
-                  "name": "EditorialSubmission_resourceType_check_f2166882",
-                  "prefix": "EditorialSubmission_resourceType_check"
+                  "name": "editorialSubmission_resourceType_check_f2166882",
+                  "prefix": "editorialSubmission_resourceType_check"
                 },
                 {
                   "expression": "\"status\" IN ('DRAFT', 'SUBMITTED', 'CHANGES_REQUESTED', 'APPROVED', 'PUBLISHED', 'REJECTED', 'ARCHIVED')",
-                  "name": "EditorialSubmission_status_check_80a6786b",
-                  "prefix": "EditorialSubmission_status_check"
+                  "name": "editorialSubmission_status_check_80a6786b",
+                  "prefix": "editorialSubmission_status_check"
                 },
                 {
                   "expression": "\"type\" IN ('ARTICLE', 'LIBRARY_RESOURCE')",
-                  "name": "EditorialSubmission_type_check_c676a48a",
-                  "prefix": "EditorialSubmission_type_check"
+                  "name": "editorialSubmission_type_check_c676a48a",
+                  "prefix": "editorialSubmission_type_check"
                 }
               ],
               "columns": {
@@ -2805,21 +2805,21 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "EditorialSubmission_authorId_idx_e47547ed"
+                    "name": "editorialSubmission_authorId_idx_e47547ed"
                   },
                   "source": {
                     "columns": [
                       "authorId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "EditorialSubmission"
+                    "tableName": "editorialSubmission"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 }
               ],
@@ -2828,8 +2828,8 @@
                   "columns": [
                     "authorId"
                   ],
-                  "name": "EditorialSubmission_authorId_idx_e47547ed",
-                  "prefix": "EditorialSubmission_authorId_idx",
+                  "name": "editorialSubmission_authorId_idx_e47547ed",
+                  "prefix": "editorialSubmission_authorId_idx",
                   "unique": false
                 },
                 {
@@ -2837,8 +2837,8 @@
                     "authorId",
                     "status"
                   ],
-                  "name": "EditorialSubmission_authorId_status_idx_31c98439",
-                  "prefix": "EditorialSubmission_authorId_status_idx",
+                  "name": "editorialSubmission_authorId_status_idx_31c98439",
+                  "prefix": "editorialSubmission_authorId_status_idx",
                   "unique": false
                 },
                 {
@@ -2847,8 +2847,8 @@
                     "status",
                     "publishedAt"
                   ],
-                  "name": "EditorialSubmission_type_status_publishedAt_idx_53dfcb7f",
-                  "prefix": "EditorialSubmission_type_status_publishedAt_idx",
+                  "name": "editorialSubmission_type_status_publishedAt_idx_53dfcb7f",
+                  "prefix": "editorialSubmission_type_status_publishedAt_idx",
                   "unique": false
                 }
               ],
@@ -2875,12 +2875,12 @@
                 }
               ]
             },
-            "Payment": {
+            "payment": {
               "checks": [
                 {
                   "expression": "\"status\" IN ('PENDING', 'SUCCESS', 'FAILED', 'REFUNDED')",
-                  "name": "Payment_status_check_3b453265",
-                  "prefix": "Payment_status_check"
+                  "name": "payment_status_check_3b453265",
+                  "prefix": "payment_status_check"
                 }
               ],
               "columns": {
@@ -2956,40 +2956,40 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Payment_userId_idx_a489d58a"
+                    "name": "payment_userId_idx_a489d58a"
                   },
                   "source": {
                     "columns": [
                       "userId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Payment"
+                    "tableName": "payment"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "user"
                   }
                 },
                 {
                   "index": {
-                    "name": "Payment_caseId_idx_f7093793"
+                    "name": "payment_caseId_idx_f7093793"
                   },
                   "source": {
                     "columns": [
                       "caseId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Payment"
+                    "tableName": "payment"
                   },
                   "target": {
                     "columns": [
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Case"
+                    "tableName": "case"
                   }
                 }
               ],
@@ -2998,16 +2998,16 @@
                   "columns": [
                     "caseId"
                   ],
-                  "name": "Payment_caseId_idx_f7093793",
-                  "prefix": "Payment_caseId_idx",
+                  "name": "payment_caseId_idx_f7093793",
+                  "prefix": "payment_caseId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "userId"
                   ],
-                  "name": "Payment_userId_idx_a489d58a",
-                  "prefix": "Payment_userId_idx",
+                  "name": "payment_userId_idx_a489d58a",
+                  "prefix": "payment_userId_idx",
                   "unique": false
                 }
               ],
@@ -3024,17 +3024,17 @@
                 }
               ]
             },
-            "User": {
+            "user": {
               "checks": [
                 {
                   "expression": "\"kycStatus\" IN ('NOT_APPLICABLE', 'DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'PENDING')",
-                  "name": "User_kycStatus_check_31bf7625",
-                  "prefix": "User_kycStatus_check"
+                  "name": "user_kycStatus_check_31bf7625",
+                  "prefix": "user_kycStatus_check"
                 },
                 {
                   "expression": "\"role\" IN ('ADMIN', 'EDITOR', 'CONTRIBUTOR')",
-                  "name": "User_role_check_036acdb1",
-                  "prefix": "User_role_check"
+                  "name": "user_role_check_036acdb1",
+                  "prefix": "user_role_check"
                 }
               ],
               "columns": {
@@ -3251,10 +3251,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "3791c7aba0f6a563bc417150fbe99239c797ed3672786ef0f102ce6016616602"
+    "storageHash": "811b60434e66e94673734b0f1d5bcdd37370af8bc39e5814e7d346451fff86b5"
   },
   "execution": {
-    "executionHash": "e62d3e835748fff37769e1b8a525936d3b1c31f4eedef999b10c7ace910988d7",
+    "executionHash": "be59694dde11e48b483b792e2d4d0bebbc2d8dda7d61ce3a91db1a676fa09b16",
     "mutations": {
       "defaults": [
         {
@@ -3263,7 +3263,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Agreement",
+            "entry": "agreement",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3274,7 +3274,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Agreement",
+            "entry": "agreement",
             "field": "id",
             "namespace": "public"
           }
@@ -3289,7 +3289,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Agreement",
+            "entry": "agreement",
             "field": "updatedAt",
             "namespace": "public"
           }
@@ -3300,7 +3300,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "AuditLog",
+            "entry": "auditLog",
             "field": "id",
             "namespace": "public"
           }
@@ -3311,7 +3311,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "AuditLog",
+            "entry": "auditLog",
             "field": "timestamp",
             "namespace": "public"
           }
@@ -3322,7 +3322,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Case",
+            "entry": "case",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3333,7 +3333,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Case",
+            "entry": "case",
             "field": "id",
             "namespace": "public"
           }
@@ -3348,7 +3348,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Case",
+            "entry": "case",
             "field": "updatedAt",
             "namespace": "public"
           }
@@ -3359,7 +3359,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Creditor",
+            "entry": "creditor",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3370,7 +3370,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Creditor",
+            "entry": "creditor",
             "field": "id",
             "namespace": "public"
           }
@@ -3385,7 +3385,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Creditor",
+            "entry": "creditor",
             "field": "updatedAt",
             "namespace": "public"
           }
@@ -3396,7 +3396,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Document",
+            "entry": "document",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3407,7 +3407,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Document",
+            "entry": "document",
             "field": "id",
             "namespace": "public"
           }
@@ -3418,7 +3418,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "EditorialAuditEvent",
+            "entry": "editorialAuditEvent",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3429,7 +3429,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "EditorialAuditEvent",
+            "entry": "editorialAuditEvent",
             "field": "id",
             "namespace": "public"
           }
@@ -3440,7 +3440,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "EditorialReview",
+            "entry": "editorialReview",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3451,7 +3451,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "EditorialReview",
+            "entry": "editorialReview",
             "field": "id",
             "namespace": "public"
           }
@@ -3462,7 +3462,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "EditorialSubmission",
+            "entry": "editorialSubmission",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3473,7 +3473,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "EditorialSubmission",
+            "entry": "editorialSubmission",
             "field": "id",
             "namespace": "public"
           }
@@ -3488,7 +3488,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "EditorialSubmission",
+            "entry": "editorialSubmission",
             "field": "updatedAt",
             "namespace": "public"
           }
@@ -3499,7 +3499,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Payment",
+            "entry": "payment",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3510,7 +3510,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Payment",
+            "entry": "payment",
             "field": "id",
             "namespace": "public"
           }
@@ -3525,7 +3525,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Payment",
+            "entry": "payment",
             "field": "updatedAt",
             "namespace": "public"
           }
@@ -3536,7 +3536,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "User",
+            "entry": "user",
             "field": "createdAt",
             "namespace": "public"
           }
@@ -3547,7 +3547,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "User",
+            "entry": "user",
             "field": "id",
             "namespace": "public"
           }
@@ -3562,7 +3562,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "User",
+            "entry": "user",
             "field": "updatedAt",
             "namespace": "public"
           }

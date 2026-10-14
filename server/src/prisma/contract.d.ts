@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'3791c7aba0f6a563bc417150fbe99239c797ed3672786ef0f102ce6016616602'>;
+  StorageHashBase<'811b60434e66e94673734b0f1d5bcdd37370af8bc39e5814e7d346451fff86b5'>;
 export type ExecutionHash =
-  ExecutionHashBase<'e62d3e835748fff37769e1b8a525936d3b1c31f4eedef999b10c7ace910988d7'>;
+  ExecutionHashBase<'be59694dde11e48b483b792e2d4d0bebbc2d8dda7d61ce3a91db1a676fa09b16'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -512,7 +512,7 @@ export type FieldInputTypes = {
 };
 export type StorageColumnTypes = {
   readonly public: {
-    readonly Agreement: {
+    readonly agreement: {
       readonly accountNumber: CodecTypes['pg/text@1']['output'];
       readonly arrearsAmount: Numeric<12, 2> | null;
       readonly caseId: CodecTypes['pg/text@1']['output'];
@@ -524,7 +524,7 @@ export type StorageColumnTypes = {
       readonly monthlyInstallment: Numeric<12, 2>;
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
     };
-    readonly AuditLog: {
+    readonly auditLog: {
       readonly action: CodecTypes['pg/text@1']['output'];
       readonly actorId: CodecTypes['pg/text@1']['output'] | null;
       readonly entity: CodecTypes['pg/text@1']['output'];
@@ -533,7 +533,7 @@ export type StorageColumnTypes = {
       readonly metadata: CodecTypes['pg/json@1']['output'] | null;
       readonly timestamp: CodecTypes['pg/timestamptz-temporal@1']['output'];
     };
-    readonly Case: {
+    readonly case: {
       readonly consumerId: CodecTypes['pg/text@1']['output'];
       readonly counsellorId: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -551,7 +551,7 @@ export type StorageColumnTypes = {
         | 'CANCELLED';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
     };
-    readonly Creditor: {
+    readonly creditor: {
       readonly contactEmail: CodecTypes['pg/text@1']['output'];
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly department: CodecTypes['pg/text@1']['output'] | null;
@@ -560,7 +560,7 @@ export type StorageColumnTypes = {
       readonly ncrRegNo: CodecTypes['pg/text@1']['output'] | null;
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
     };
-    readonly Document: {
+    readonly document: {
       readonly caseId: CodecTypes['pg/text@1']['output'] | null;
       readonly checksum: CodecTypes['pg/text@1']['output'];
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -571,7 +571,7 @@ export type StorageColumnTypes = {
       readonly ownerId: CodecTypes['pg/text@1']['output'];
       readonly s3Key: CodecTypes['pg/text@1']['output'];
     };
-    readonly EditorialAuditEvent: {
+    readonly editorialAuditEvent: {
       readonly action: 'CREATED' | 'UPDATED' | 'SUBMITTED' | 'REVIEWED' | 'PUBLISHED' | 'ARCHIVED';
       readonly actorId: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -579,7 +579,7 @@ export type StorageColumnTypes = {
       readonly metadata: CodecTypes['pg/json@1']['output'] | null;
       readonly submissionId: CodecTypes['pg/text@1']['output'];
     };
-    readonly EditorialReview: {
+    readonly editorialReview: {
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly decision: 'APPROVED' | 'CHANGES_REQUESTED' | 'REJECTED';
       readonly id: CodecTypes['pg/text@1']['output'];
@@ -587,7 +587,7 @@ export type StorageColumnTypes = {
       readonly reviewerId: CodecTypes['pg/text@1']['output'];
       readonly submissionId: CodecTypes['pg/text@1']['output'];
     };
-    readonly EditorialSubmission: {
+    readonly editorialSubmission: {
       readonly approvedAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
       readonly archivedAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
       readonly articleBody: CodecTypes['pg/json@1']['output'] | null;
@@ -619,7 +619,7 @@ export type StorageColumnTypes = {
       readonly type: 'ARTICLE' | 'LIBRARY_RESOURCE';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
     };
-    readonly Payment: {
+    readonly payment: {
       readonly amount: Numeric<10, 2>;
       readonly caseId: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -631,7 +631,7 @@ export type StorageColumnTypes = {
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly userId: CodecTypes['pg/text@1']['output'];
     };
-    readonly User: {
+    readonly user: {
       readonly authUserId: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly email: CodecTypes['pg/text@1']['output'];
@@ -651,7 +651,7 @@ export type StorageColumnTypes = {
 };
 export type StorageColumnInputTypes = {
   readonly public: {
-    readonly Agreement: {
+    readonly agreement: {
       readonly accountNumber: CodecTypes['pg/text@1']['input'];
       readonly arrearsAmount: CodecTypes['pg/numeric@1']['input'] | null;
       readonly caseId: CodecTypes['pg/text@1']['input'];
@@ -663,7 +663,7 @@ export type StorageColumnInputTypes = {
       readonly monthlyInstallment: CodecTypes['pg/numeric@1']['input'];
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
     };
-    readonly AuditLog: {
+    readonly auditLog: {
       readonly action: CodecTypes['pg/text@1']['input'];
       readonly actorId: CodecTypes['pg/text@1']['input'] | null;
       readonly entity: CodecTypes['pg/text@1']['input'];
@@ -672,7 +672,7 @@ export type StorageColumnInputTypes = {
       readonly metadata: CodecTypes['pg/json@1']['input'] | null;
       readonly timestamp: CodecTypes['pg/timestamptz-temporal@1']['input'];
     };
-    readonly Case: {
+    readonly case: {
       readonly consumerId: CodecTypes['pg/text@1']['input'];
       readonly counsellorId: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
@@ -690,7 +690,7 @@ export type StorageColumnInputTypes = {
         | 'CANCELLED';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
     };
-    readonly Creditor: {
+    readonly creditor: {
       readonly contactEmail: CodecTypes['pg/text@1']['input'];
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly department: CodecTypes['pg/text@1']['input'] | null;
@@ -699,7 +699,7 @@ export type StorageColumnInputTypes = {
       readonly ncrRegNo: CodecTypes['pg/text@1']['input'] | null;
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
     };
-    readonly Document: {
+    readonly document: {
       readonly caseId: CodecTypes['pg/text@1']['input'] | null;
       readonly checksum: CodecTypes['pg/text@1']['input'];
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
@@ -710,7 +710,7 @@ export type StorageColumnInputTypes = {
       readonly ownerId: CodecTypes['pg/text@1']['input'];
       readonly s3Key: CodecTypes['pg/text@1']['input'];
     };
-    readonly EditorialAuditEvent: {
+    readonly editorialAuditEvent: {
       readonly action: 'CREATED' | 'UPDATED' | 'SUBMITTED' | 'REVIEWED' | 'PUBLISHED' | 'ARCHIVED';
       readonly actorId: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
@@ -718,7 +718,7 @@ export type StorageColumnInputTypes = {
       readonly metadata: CodecTypes['pg/json@1']['input'] | null;
       readonly submissionId: CodecTypes['pg/text@1']['input'];
     };
-    readonly EditorialReview: {
+    readonly editorialReview: {
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly decision: 'APPROVED' | 'CHANGES_REQUESTED' | 'REJECTED';
       readonly id: CodecTypes['pg/text@1']['input'];
@@ -726,7 +726,7 @@ export type StorageColumnInputTypes = {
       readonly reviewerId: CodecTypes['pg/text@1']['input'];
       readonly submissionId: CodecTypes['pg/text@1']['input'];
     };
-    readonly EditorialSubmission: {
+    readonly editorialSubmission: {
       readonly approvedAt: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
       readonly archivedAt: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
       readonly articleBody: CodecTypes['pg/json@1']['input'] | null;
@@ -758,7 +758,7 @@ export type StorageColumnInputTypes = {
       readonly type: 'ARTICLE' | 'LIBRARY_RESOURCE';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
     };
-    readonly Payment: {
+    readonly payment: {
       readonly amount: CodecTypes['pg/numeric@1']['input'];
       readonly caseId: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
@@ -770,7 +770,7 @@ export type StorageColumnInputTypes = {
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly userId: CodecTypes['pg/text@1']['input'];
     };
-    readonly User: {
+    readonly user: {
       readonly authUserId: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly email: CodecTypes['pg/text@1']['input'];
@@ -1005,7 +1005,7 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Agreement: {
+            readonly agreement: {
               columns: {
                 readonly accountNumber: {
                   readonly dataType: 'pg/text';
@@ -1076,14 +1076,14 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['caseId', 'accountNumber'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Agreement_caseId_idx_f7093793';
-                  readonly prefix: 'Agreement_caseId_idx';
+                  readonly name: 'agreement_caseId_idx_f7093793';
+                  readonly prefix: 'agreement_caseId_idx';
                   readonly columns: readonly ['caseId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Agreement_creditorId_idx_cd0f9f23';
-                  readonly prefix: 'Agreement_creditorId_idx';
+                  readonly name: 'agreement_creditorId_idx_cd0f9f23';
+                  readonly prefix: 'agreement_creditorId_idx';
                   readonly columns: readonly ['creditorId'];
                   readonly unique: false;
                 },
@@ -1092,30 +1092,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Agreement';
+                    readonly tableName: 'agreement';
                     readonly columns: readonly ['caseId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Case';
+                    readonly tableName: 'case';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Agreement';
+                    readonly tableName: 'agreement';
                     readonly columns: readonly ['creditorId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Creditor';
+                    readonly tableName: 'creditor';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly AuditLog: {
+            readonly auditLog: {
               columns: {
                 readonly action: {
                   readonly dataType: 'pg/text';
@@ -1164,8 +1164,8 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'AuditLog_actorId_idx_a58f6b4b';
-                  readonly prefix: 'AuditLog_actorId_idx';
+                  readonly name: 'auditLog_actorId_idx_a58f6b4b';
+                  readonly prefix: 'auditLog_actorId_idx';
                   readonly columns: readonly ['actorId'];
                   readonly unique: false;
                 },
@@ -1174,18 +1174,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'AuditLog';
+                    readonly tableName: 'auditLog';
                     readonly columns: readonly ['actorId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Case: {
+            readonly case: {
               columns: {
                 readonly consumerId: {
                   readonly dataType: 'pg/text';
@@ -1238,14 +1238,14 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Case_consumerId_idx_48e25188';
-                  readonly prefix: 'Case_consumerId_idx';
+                  readonly name: 'case_consumerId_idx_48e25188';
+                  readonly prefix: 'case_consumerId_idx';
                   readonly columns: readonly ['consumerId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Case_counsellorId_idx_2ec1773a';
-                  readonly prefix: 'Case_counsellorId_idx';
+                  readonly name: 'case_counsellorId_idx_2ec1773a';
+                  readonly prefix: 'case_counsellorId_idx';
                   readonly columns: readonly ['counsellorId'];
                   readonly unique: false;
                 },
@@ -1254,30 +1254,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Case';
+                    readonly tableName: 'case';
                     readonly columns: readonly ['consumerId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Case';
+                    readonly tableName: 'case';
                     readonly columns: readonly ['counsellorId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Creditor: {
+            readonly creditor: {
               columns: {
                 readonly contactEmail: {
                   readonly dataType: 'pg/text';
@@ -1327,7 +1327,7 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
-            readonly Document: {
+            readonly document: {
               columns: {
                 readonly caseId: {
                   readonly dataType: 'pg/text';
@@ -1388,14 +1388,14 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['s3Key'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Document_caseId_idx_f7093793';
-                  readonly prefix: 'Document_caseId_idx';
+                  readonly name: 'document_caseId_idx_f7093793';
+                  readonly prefix: 'document_caseId_idx';
                   readonly columns: readonly ['caseId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Document_ownerId_idx_e2d0c1ef';
-                  readonly prefix: 'Document_ownerId_idx';
+                  readonly name: 'document_ownerId_idx_e2d0c1ef';
+                  readonly prefix: 'document_ownerId_idx';
                   readonly columns: readonly ['ownerId'];
                   readonly unique: false;
                 },
@@ -1404,30 +1404,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Document';
+                    readonly tableName: 'document';
                     readonly columns: readonly ['ownerId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Document';
+                    readonly tableName: 'document';
                     readonly columns: readonly ['caseId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Case';
+                    readonly tableName: 'case';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly EditorialAuditEvent: {
+            readonly editorialAuditEvent: {
               columns: {
                 readonly action: {
                   readonly dataType: 'pg/text';
@@ -1470,20 +1470,20 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'EditorialAuditEvent_actorId_idx_a58f6b4b';
-                  readonly prefix: 'EditorialAuditEvent_actorId_idx';
+                  readonly name: 'editorialAuditEvent_actorId_idx_a58f6b4b';
+                  readonly prefix: 'editorialAuditEvent_actorId_idx';
                   readonly columns: readonly ['actorId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'EditorialAuditEvent_submissionId_createdAt_idx_0c213691';
-                  readonly prefix: 'EditorialAuditEvent_submissionId_createdAt_idx';
+                  readonly name: 'editorialAuditEvent_submissionId_createdAt_idx_0c213691';
+                  readonly prefix: 'editorialAuditEvent_submissionId_createdAt_idx';
                   readonly columns: readonly ['submissionId', 'createdAt'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'EditorialAuditEvent_submissionId_idx_89cd3f4e';
-                  readonly prefix: 'EditorialAuditEvent_submissionId_idx';
+                  readonly name: 'editorialAuditEvent_submissionId_idx_89cd3f4e';
+                  readonly prefix: 'editorialAuditEvent_submissionId_idx';
                   readonly columns: readonly ['submissionId'];
                   readonly unique: false;
                 },
@@ -1492,30 +1492,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'EditorialAuditEvent';
+                    readonly tableName: 'editorialAuditEvent';
                     readonly columns: readonly ['submissionId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'EditorialSubmission';
+                    readonly tableName: 'editorialSubmission';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'EditorialAuditEvent';
+                    readonly tableName: 'editorialAuditEvent';
                     readonly columns: readonly ['actorId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly EditorialReview: {
+            readonly editorialReview: {
               columns: {
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
@@ -1558,26 +1558,26 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'EditorialReview_reviewerId_createdAt_idx_448c968e';
-                  readonly prefix: 'EditorialReview_reviewerId_createdAt_idx';
+                  readonly name: 'editorialReview_reviewerId_createdAt_idx_448c968e';
+                  readonly prefix: 'editorialReview_reviewerId_createdAt_idx';
                   readonly columns: readonly ['reviewerId', 'createdAt'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'EditorialReview_reviewerId_idx_25a27b4e';
-                  readonly prefix: 'EditorialReview_reviewerId_idx';
+                  readonly name: 'editorialReview_reviewerId_idx_25a27b4e';
+                  readonly prefix: 'editorialReview_reviewerId_idx';
                   readonly columns: readonly ['reviewerId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'EditorialReview_submissionId_createdAt_idx_0c213691';
-                  readonly prefix: 'EditorialReview_submissionId_createdAt_idx';
+                  readonly name: 'editorialReview_submissionId_createdAt_idx_0c213691';
+                  readonly prefix: 'editorialReview_submissionId_createdAt_idx';
                   readonly columns: readonly ['submissionId', 'createdAt'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'EditorialReview_submissionId_idx_89cd3f4e';
-                  readonly prefix: 'EditorialReview_submissionId_idx';
+                  readonly name: 'editorialReview_submissionId_idx_89cd3f4e';
+                  readonly prefix: 'editorialReview_submissionId_idx';
                   readonly columns: readonly ['submissionId'];
                   readonly unique: false;
                 },
@@ -1586,30 +1586,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'EditorialReview';
+                    readonly tableName: 'editorialReview';
                     readonly columns: readonly ['submissionId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'EditorialSubmission';
+                    readonly tableName: 'editorialSubmission';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'EditorialReview';
+                    readonly tableName: 'editorialReview';
                     readonly columns: readonly ['reviewerId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly EditorialSubmission: {
+            readonly editorialSubmission: {
               columns: {
                 readonly approvedAt: {
                   readonly dataType: 'pg/timestamptz';
@@ -1766,20 +1766,20 @@ type ContractBase = Omit<
               ];
               indexes: readonly [
                 {
-                  readonly name: 'EditorialSubmission_authorId_idx_e47547ed';
-                  readonly prefix: 'EditorialSubmission_authorId_idx';
+                  readonly name: 'editorialSubmission_authorId_idx_e47547ed';
+                  readonly prefix: 'editorialSubmission_authorId_idx';
                   readonly columns: readonly ['authorId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'EditorialSubmission_authorId_status_idx_31c98439';
-                  readonly prefix: 'EditorialSubmission_authorId_status_idx';
+                  readonly name: 'editorialSubmission_authorId_status_idx_31c98439';
+                  readonly prefix: 'editorialSubmission_authorId_status_idx';
                   readonly columns: readonly ['authorId', 'status'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'EditorialSubmission_type_status_publishedAt_idx_53dfcb7f';
-                  readonly prefix: 'EditorialSubmission_type_status_publishedAt_idx';
+                  readonly name: 'editorialSubmission_type_status_publishedAt_idx_53dfcb7f';
+                  readonly prefix: 'editorialSubmission_type_status_publishedAt_idx';
                   readonly columns: readonly ['type', 'status', 'publishedAt'];
                   readonly unique: false;
                 },
@@ -1788,18 +1788,18 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'EditorialSubmission';
+                    readonly tableName: 'editorialSubmission';
                     readonly columns: readonly ['authorId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly Payment: {
+            readonly payment: {
               columns: {
                 readonly amount: {
                   readonly dataType: 'pg/numeric';
@@ -1875,14 +1875,14 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['reference'] }];
               indexes: readonly [
                 {
-                  readonly name: 'Payment_caseId_idx_f7093793';
-                  readonly prefix: 'Payment_caseId_idx';
+                  readonly name: 'payment_caseId_idx_f7093793';
+                  readonly prefix: 'payment_caseId_idx';
                   readonly columns: readonly ['caseId'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'Payment_userId_idx_a489d58a';
-                  readonly prefix: 'Payment_userId_idx';
+                  readonly name: 'payment_userId_idx_a489d58a';
+                  readonly prefix: 'payment_userId_idx';
                   readonly columns: readonly ['userId'];
                   readonly unique: false;
                 },
@@ -1891,30 +1891,30 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Payment';
+                    readonly tableName: 'payment';
                     readonly columns: readonly ['userId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
+                    readonly tableName: 'user';
                     readonly columns: readonly ['id'];
                   };
                 },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Payment';
+                    readonly tableName: 'payment';
                     readonly columns: readonly ['caseId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Case';
+                    readonly tableName: 'case';
                     readonly columns: readonly ['id'];
                   };
                 },
               ];
             };
-            readonly User: {
+            readonly user: {
               columns: {
                 readonly authUserId: {
                   readonly dataType: 'pg/text';
@@ -2094,25 +2094,25 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Agreement: { readonly namespace: 'public' & NamespaceId; readonly model: 'Agreement' };
-    readonly AuditLog: { readonly namespace: 'public' & NamespaceId; readonly model: 'AuditLog' };
-    readonly Case: { readonly namespace: 'public' & NamespaceId; readonly model: 'Case' };
-    readonly Creditor: { readonly namespace: 'public' & NamespaceId; readonly model: 'Creditor' };
-    readonly Document: { readonly namespace: 'public' & NamespaceId; readonly model: 'Document' };
-    readonly EditorialAuditEvent: {
+    readonly agreement: { readonly namespace: 'public' & NamespaceId; readonly model: 'Agreement' };
+    readonly auditLog: { readonly namespace: 'public' & NamespaceId; readonly model: 'AuditLog' };
+    readonly case: { readonly namespace: 'public' & NamespaceId; readonly model: 'Case' };
+    readonly creditor: { readonly namespace: 'public' & NamespaceId; readonly model: 'Creditor' };
+    readonly document: { readonly namespace: 'public' & NamespaceId; readonly model: 'Document' };
+    readonly editorialAuditEvent: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'EditorialAuditEvent';
     };
-    readonly EditorialReview: {
+    readonly editorialReview: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'EditorialReview';
     };
-    readonly EditorialSubmission: {
+    readonly editorialSubmission: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'EditorialSubmission';
     };
-    readonly Payment: { readonly namespace: 'public' & NamespaceId; readonly model: 'Payment' };
-    readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+    readonly payment: { readonly namespace: 'public' & NamespaceId; readonly model: 'Payment' };
+    readonly user: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
@@ -2207,7 +2207,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Agreement';
+              readonly table: 'agreement';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly accountNumber: { readonly column: 'accountNumber' };
@@ -2269,7 +2269,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'AuditLog';
+              readonly table: 'auditLog';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly action: { readonly column: 'action' };
@@ -2373,7 +2373,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Case';
+              readonly table: 'case';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly consumerId: { readonly column: 'consumerId' };
@@ -2437,7 +2437,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Creditor';
+              readonly table: 'creditor';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly contactEmail: { readonly column: 'contactEmail' };
@@ -2513,7 +2513,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Document';
+              readonly table: 'document';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly caseId: { readonly column: 'caseId' };
@@ -2582,7 +2582,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'EditorialAuditEvent';
+              readonly table: 'editorialAuditEvent';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly action: { readonly column: 'action' };
@@ -2648,7 +2648,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'EditorialReview';
+              readonly table: 'editorialReview';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
@@ -2807,7 +2807,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'EditorialSubmission';
+              readonly table: 'editorialSubmission';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly approvedAt: { readonly column: 'approvedAt' };
@@ -2910,7 +2910,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Payment';
+              readonly table: 'payment';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly amount: { readonly column: 'amount' };
@@ -3072,7 +3072,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'User';
+              readonly table: 'user';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly authUserId: { readonly column: 'authUserId' };
@@ -3285,7 +3285,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Agreement';
+            readonly entry: 'agreement';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3293,7 +3293,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Agreement';
+            readonly entry: 'agreement';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3302,7 +3302,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Agreement';
+            readonly entry: 'agreement';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
@@ -3310,7 +3310,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'AuditLog';
+            readonly entry: 'auditLog';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3318,7 +3318,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'AuditLog';
+            readonly entry: 'auditLog';
             readonly field: 'timestamp';
             readonly namespace: 'public';
           };
@@ -3326,7 +3326,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Case';
+            readonly entry: 'case';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3334,7 +3334,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Case';
+            readonly entry: 'case';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3343,7 +3343,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Case';
+            readonly entry: 'case';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
@@ -3351,7 +3351,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Creditor';
+            readonly entry: 'creditor';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3359,7 +3359,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Creditor';
+            readonly entry: 'creditor';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3368,7 +3368,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Creditor';
+            readonly entry: 'creditor';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
@@ -3376,7 +3376,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Document';
+            readonly entry: 'document';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3384,7 +3384,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Document';
+            readonly entry: 'document';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3392,7 +3392,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'EditorialAuditEvent';
+            readonly entry: 'editorialAuditEvent';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3400,7 +3400,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'EditorialAuditEvent';
+            readonly entry: 'editorialAuditEvent';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3408,7 +3408,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'EditorialReview';
+            readonly entry: 'editorialReview';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3416,7 +3416,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'EditorialReview';
+            readonly entry: 'editorialReview';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3424,7 +3424,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'EditorialSubmission';
+            readonly entry: 'editorialSubmission';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3432,7 +3432,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'EditorialSubmission';
+            readonly entry: 'editorialSubmission';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3441,7 +3441,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'EditorialSubmission';
+            readonly entry: 'editorialSubmission';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
@@ -3449,7 +3449,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Payment';
+            readonly entry: 'payment';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3457,7 +3457,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Payment';
+            readonly entry: 'payment';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3466,7 +3466,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Payment';
+            readonly entry: 'payment';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
@@ -3474,7 +3474,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'User';
+            readonly entry: 'user';
             readonly field: 'createdAt';
             readonly namespace: 'public';
           };
@@ -3482,7 +3482,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'User';
+            readonly entry: 'user';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3491,7 +3491,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'instantNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'User';
+            readonly entry: 'user';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
