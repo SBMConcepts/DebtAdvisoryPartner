@@ -1,0 +1,90 @@
+name: Fintech Automated Testing Agent Suite
+
+on:
+  pull_request:
+    paths:
+      - "client/**"
+      - "server/**"
+      - "packages/**"
+      - "tests/**"
+      - "infra/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
+
+  push:
+    branches:
+      - master
+    paths:
+      - "client/**"
+      - "server/**"
+      - "packages/**"
+      - "tests/**"
+      - "infra/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/debt_advisory_test
+      REDIS_URL: redis://localhost:6379
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: debt_advisory_test
+          POSTGRES_PASSWORD: test
+          POSTGRES_USER: test
+        options: >-
+          --health-cmd "pg_isready -U test -d debt_advisory_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint and typecheck workspaces
+        run: npm run lint && npm run typecheck
+
+      - name: Test decimal financial domain
+        run: npm run test:financial
+
+      - name: Test NestJS API
+        run: npm run test:server:e2e
+
+      - name: Test client
+        run: npm run test:client
+
+      - name: Build workspaces
+        run: npm run build
