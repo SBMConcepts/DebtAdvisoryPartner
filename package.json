@@ -23,5 +23,10 @@
 		"esbuild@0.27.7": true,
 		"sharp@0.34.5": true,
 		"unrs-resolver@1.11.1": true
+	},
+	"devDependencies": {
+		"@prisma/composer": "^0.29.1",
+		"@prisma/composer-prisma-cloud": "^0.29.1",
+		"prisma": "^8.0.0-rc.22"
 	}
 }

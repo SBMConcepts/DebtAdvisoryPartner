@@ -30,12 +30,12 @@ export function SiteFooter() {
 							<li className="site-footer__section-title">Product</li>
 							<li className="site-footer__section-item">
 								<Link href="/tools" className="site-footer__section-link">
-									Debt Tool
+									Dawn Debt Tool
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
 								<Link href="/library" className="site-footer__section-link">
-									Resource Library
+									Library
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
@@ -56,7 +56,41 @@ export function SiteFooter() {
 								<a
 									href="mailto:admin@dawn-analytics.com"
 									className="site-footer__section-link">
-									Contact
+									Contact Us
+								</a>
+							</li>
+							<li className="site-footer__section-item">
+								<a href="/support" className="site-footer__section-link">
+									Support
+								</a>
+							</li>
+						</ul>
+						<ul className="site-footer__section-list">
+							<li className="site-footer__section-title">Legal</li>
+							<li className="site-footer__section-item">
+								<a href="/privacy-policy" className="site-footer__section-link">
+									Privacy Policy
+								</a>
+							</li>
+							<li className="site-footer__section-item">
+								<a
+									href="/terms-and-conditions"
+									className="site-footer__section-link">
+									Terms & Conditions
+								</a>
+							</li>
+							<li className="site-footer__section-item">
+								<a
+									href="/terms-of-service"
+									className="site-footer__section-link">
+									Terms of Service
+								</a>
+							</li>
+							<li className="site-footer__section-item">
+								<a
+									href="/ai-governance-policy"
+									className="site-footer__section-link">
+									AI Governance Policy
 								</a>
 							</li>
 						</ul>

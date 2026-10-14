@@ -1,17 +1,18 @@
 // use prisma-8
 
 enum Role {
-  CONSUMER
-  COUNSELLOR
-  PDA
   ADMIN
+  EDITOR
+  CONTRIBUTOR
 }
 
 enum KycStatus {
-  PENDING
-  VERIFIED
-  REJECTED
   NOT_APPLICABLE
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  PENDING
 }
 
 enum CaseStatus {
@@ -33,11 +34,50 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum ResourceType {
+  PDF
+  Excel
+  Template
+  Worksheet
+}
+
+enum EditorialSubmissionType {
+  ARTICLE
+  LIBRARY_RESOURCE
+}
+
+enum EditorialStatus {
+  DRAFT
+  SUBMITTED
+  CHANGES_REQUESTED
+  APPROVED
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+enum EditorialReviewDecision {
+  APPROVED
+  CHANGES_REQUESTED
+  REJECTED
+}
+
+enum EditorialAuditAction {
+  CREATED
+  UPDATED
+  SUBMITTED
+  REVIEWED
+  PUBLISHED
+  ARCHIVED
+}
+
+
 model User {
   id              String    @id @default(uuid())
+  authUserId      String?   @unique
   email           String    @unique
   passwordHash    String
-  role            Role      @default(CONSUMER)
+  role            Role      @default(EDITOR)
   firstName       String
   lastName        String
   phone           String?
@@ -51,6 +91,9 @@ model User {
   documents       Document[]
   payments        Payment[]
   auditLogs       AuditLog[]
+  editorialSubmissions EditorialSubmission[] @relation("EditorialAuthor")
+  editorialReviews     EditorialReview[]     @relation("EditorialReviewer")
+  editorialAuditEvents EditorialAuditEvent[] @relation("EditorialAuditActor")
 }
 
 model Case {
@@ -134,4 +177,63 @@ model AuditLog {
   metadata  Json?
   timestamp temporal.createdAt()
   actor     User?    @relation(fields: [actorId], references: [id])
+}
+
+model EditorialSubmission {
+  id                  String                  @id @default(uuid())
+  authorId            String
+  type                EditorialSubmissionType
+  status              EditorialStatus         @default(DRAFT)
+  title               String
+  slug                String                  @unique
+  summary             String
+  category            String
+  articleBody         Json?
+  readTimeMinutes     Int?
+  resourceType        ResourceType?
+  stagingStorageKey   String?                 @unique
+  publishedStorageKey String?                 @unique
+  originalFileName    String?
+  mimeType            String?
+  sizeBytes           Int?
+  submittedAt         DateTime?
+  approvedAt          DateTime?
+  publishedAt         DateTime?
+  archivedAt          DateTime?
+  revision            Int                     @default(1)
+  createdAt           temporal.createdAt()
+  updatedAt           temporal.updatedAt()
+  author              User                    @relation("EditorialAuthor", fields: [authorId], references: [id])
+  reviews             EditorialReview[]
+  auditEvents         EditorialAuditEvent[]
+
+  @@index([authorId, status])
+  @@index([type, status, publishedAt])
+}
+
+model EditorialReview {
+  id           String                  @id @default(uuid())
+  submissionId String
+  reviewerId   String
+  decision     EditorialReviewDecision
+  notes        String?
+  createdAt    temporal.createdAt()
+  submission   EditorialSubmission     @relation(fields: [submissionId], references: [id])
+  reviewer     User                    @relation("EditorialReviewer", fields: [reviewerId], references: [id])
+
+  @@index([submissionId, createdAt])
+  @@index([reviewerId, createdAt])
+}
+
+model EditorialAuditEvent {
+  id           String                @id @default(uuid())
+  submissionId String
+  actorId      String?
+  action       EditorialAuditAction
+  metadata     Json?
+  createdAt    temporal.createdAt()
+  submission   EditorialSubmission   @relation(fields: [submissionId], references: [id])
+  actor        User?                 @relation("EditorialAuditActor", fields: [actorId], references: [id])
+
+  @@index([submissionId, createdAt])
 }
