@@ -103,10 +103,10 @@ export function SiteFooter() {
 			<div className="site-footer__bottom">
 				<div className="site-footer__bottom-content">
 					<p className="site-footer__bottom-text">
-						© {new Date().getFullYear()} Dawn Analytics SA. Information only and
-						Educational Tool — not financial advice.
+						© {new Date().getFullYear()} Dawn Analytics Pty Ltd. Information
+						only and Educational Tool — not financial advice.
 					</p>
-					<p className="site-footer__bottom-text">Made for South Africa 🇿🇦</p>
+					<p className="site-footer__bottom-text">Made for South Africa</p>
 				</div>
 			</div>
 		</footer>
