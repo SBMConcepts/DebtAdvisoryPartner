@@ -220,6 +220,10 @@
 }
 
 .contributor-auth__submit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
 	height: 48px;
 	border: 1px solid var(--colour-primary-500);
 	border-radius: 6px;

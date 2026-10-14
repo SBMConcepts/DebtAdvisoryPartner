@@ -39,6 +39,33 @@ export interface CreateEditorialDraftInput {
 
 @Injectable()
 export class EditorialService {
+  async listOwn(actor: EditorialActor) {
+    return db.orm.public.EditorialSubmission.where({
+      authorId: actor.id,
+    }).all();
+  }
+
+  async reviewQueue() {
+    return db.orm.public.EditorialSubmission.where({
+      status: 'SUBMITTED',
+    }).all();
+  }
+
+  async read(actor: EditorialActor, submissionId: string) {
+    const submission = await db.orm.public.EditorialSubmission.where({
+      id: submissionId,
+    }).first();
+    if (!submission)
+      throw new NotFoundException('Editorial submission not found');
+    if (
+      actor.id !== submission.authorId &&
+      !canReviewEditorialContent(actor.role)
+    ) {
+      throw new ForbiddenException('This submission belongs to another author');
+    }
+    return submission;
+  }
+
   async createDraft(actor: EditorialActor, input: CreateEditorialDraftInput) {
     if (!canAuthorEditorialContent(actor.role)) {
       throw new ForbiddenException(
@@ -207,7 +234,10 @@ export class EditorialService {
     }
   }
 
-  private async lockSubmission(transaction: typeof db, submissionId: string) {
+  private async lockSubmission(
+    transaction: Pick<typeof db, 'orm'>,
+    submissionId: string,
+  ) {
     const submission = await transaction.orm.public.EditorialSubmission.where({
       id: submissionId,
     })

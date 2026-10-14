@@ -11,6 +11,11 @@ export const metadata: Metadata = {
 	},
 }
 
-export default function AuthPage() {
-	return <ContributorAuthForm />
+export default async function AuthPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ error?: string }>
+}) {
+	const params = await searchParams
+	return <ContributorAuthForm signInFailed={params.error === "signin_failed"} />
 }

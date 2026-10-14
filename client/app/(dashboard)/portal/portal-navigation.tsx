@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import type { PortalRole } from "@/lib/auth"
 
 const items = [
 	{ href: "/portal", label: "My submissions", exact: true },
@@ -10,25 +11,29 @@ const items = [
 	{ href: "/portal/review", label: "Review queue" },
 ]
 
-export function PortalNavigation() {
+export function PortalNavigation({ role }: { role: PortalRole }) {
 	const pathname = usePathname()
 
 	return (
 		<nav className="portal-navigation" aria-label="Contributor portal">
-			{items.map((item) => {
-				const active =
-					item.exact ? pathname === item.href : pathname.startsWith(item.href)
-
-				return (
-					<Link
-						key={item.href}
-						href={item.href}
-						aria-current={active ? "page" : undefined}
-						className={`portal-navigation__link${active ? " is-active" : ""}`}>
-						{item.label}
-					</Link>
+			{items
+				.filter(
+					(item) => item.href !== "/portal/review" || role !== "CONTRIBUTOR",
 				)
-			})}
+				.map((item) => {
+					const active =
+						item.exact ? pathname === item.href : pathname.startsWith(item.href)
+
+					return (
+						<Link
+							key={item.href}
+							href={item.href}
+							aria-current={active ? "page" : undefined}
+							className={`portal-navigation__link${active ? " is-active" : ""}`}>
+							{item.label}
+						</Link>
+					)
+				})}
 		</nav>
 	)
 }

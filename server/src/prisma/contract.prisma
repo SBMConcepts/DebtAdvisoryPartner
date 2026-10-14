@@ -76,8 +76,9 @@ model User {
   id              String    @id @default(uuid())
   authUserId      String?   @unique
   email           String    @unique
-  passwordHash    String
-  role            Role      @default(EDITOR)
+  passwordHash    String?
+  role            Role      @default(CONTRIBUTOR)
+  disabledAt      DateTime?
   firstName       String
   lastName        String
   phone           String?
@@ -91,10 +92,36 @@ model User {
   documents       Document[]
   payments        Payment[]
   auditLogs       AuditLog[]
+  sessions        AuthSession[]
   editorialSubmissions EditorialSubmission[] @relation("EditorialAuthor")
   editorialReviews     EditorialReview[]     @relation("EditorialReviewer")
   editorialAuditEvents EditorialAuditEvent[] @relation("EditorialAuditActor")
   @@map("user")
+}
+
+model AuthSession {
+  id          String   @id @default(uuid())
+  tokenHash   String   @unique
+  userId      String
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   temporal.createdAt()
+  user        User     @relation(fields: [userId], references: [id])
+  @@index([userId])
+  @@map("authSession")
+}
+
+model OAuthLogin {
+  id          String   @id @default(uuid())
+  state       String   @unique
+  browserHash String
+  nonce       String
+  verifier    String
+  returnTo    String
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  createdAt   temporal.createdAt()
+  @@map("oauthLogin")
 }
 
 model Case {

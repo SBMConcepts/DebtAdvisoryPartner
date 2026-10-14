@@ -4,6 +4,8 @@
 
 This directory contains the backend REST API for Dawn Analytics Platform, built with **NestJS**, **Prisma**, and **PostgreSQL**.
 
+For Workspace sign-in configuration, endpoint contracts, verification, and the migration prerequisite, see [Workspace Authentication](authentication.md).
+
 ## ✨ Features
 
 - **Robust Architecture:** Modular NestJS design pattern ensuring high cohesion and loose coupling.

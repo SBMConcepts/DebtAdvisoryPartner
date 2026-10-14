@@ -8,6 +8,7 @@ const createJestConfig = nextJest({
 const config: Config = {
 	coverageProvider: "v8",
 	testEnvironment: "jsdom",
+	moduleNameMapper: { "^@/(.*)$": "<rootDir>/$1" },
 	setupFilesAfterEnv: ["<rootDir>/test/setup.ts"],
 }
 

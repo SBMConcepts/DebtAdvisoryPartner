@@ -1,4 +1,7 @@
-export default function ReviewQueuePage() {
+import { requirePortalUser } from "@/lib/auth"
+
+export default async function ReviewQueuePage() {
+	await requirePortalUser(["ADMIN", "EDITOR"])
 	return (
 		<>
 			<div className="portal-page-heading">

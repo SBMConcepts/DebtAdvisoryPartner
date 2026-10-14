@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { PortalNavigation } from "./portal-navigation"
+import { requirePortalUser } from "@/lib/auth"
+import { LogoutButton } from "./logout-button"
 import "./portal.css"
 
 export const metadata: Metadata = {
@@ -13,9 +15,10 @@ export const metadata: Metadata = {
 	},
 }
 
-export default function PortalLayout({
+export default async function PortalLayout({
 	children,
 }: Readonly<{ children: ReactNode }>) {
+	const user = await requirePortalUser()
 	return (
 		<section className="portal-shell">
 			<header className="portal-shell__header">
@@ -24,10 +27,11 @@ export default function PortalLayout({
 					<h1>Contributor portal</h1>
 				</div>
 				<p className="portal-shell__access-state" role="status">
-					Editorial workspace
+					{user.email} | {user.role.toLowerCase()}
 				</p>
+				<LogoutButton />
 			</header>
-			<PortalNavigation />
+			<PortalNavigation role={user.role} />
 			<div className="portal-shell__content">{children}</div>
 		</section>
 	)
