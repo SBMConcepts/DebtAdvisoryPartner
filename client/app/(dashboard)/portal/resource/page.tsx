@@ -61,7 +61,7 @@ export default function ResourceUploadPage() {
 		}
 
 		setNotice(
-			"Resource uploads will be enabled when contributor access and private staging storage are connected.",
+			"Resource metadata is valid. Upload the file to private staging storage before creating the library-resource draft.",
 		)
 	}
 
@@ -70,7 +70,10 @@ export default function ResourceUploadPage() {
 			<div className="portal-page-heading">
 				<div>
 					<h2>Upload a library resource</h2>
-					<p>Files remain private until editorial review is complete.</p>
+					<p>
+						Files are staged privately before a resource draft can enter
+						editorial review.
+					</p>
 				</div>
 			</div>
 
@@ -85,14 +88,14 @@ export default function ResourceUploadPage() {
 			</label>
 
 			<label className="portal-form__field">
-				Description
+				Summary
 				<textarea
 					rows={3}
 					value={description}
 					onChange={(event) => setDescription(event.target.value)}
-					maxLength={400}
+					maxLength={300}
 				/>
-				<span>{description.length}/400</span>
+				<span>{description.length}/300</span>
 			</label>
 
 			<div className="portal-form__row">
@@ -122,7 +125,7 @@ export default function ResourceUploadPage() {
 				<strong>{file ? file.name : "Choose a file"}</strong>
 				<span>
 					{file ?
-						formatBytes(file.size)
+						`${formatBytes(file.size)} | ${file.type || "File type will be recorded during staging"}`
 					:	"PDF, Excel, CSV, or Word up to 20 MB"}
 				</span>
 				<input

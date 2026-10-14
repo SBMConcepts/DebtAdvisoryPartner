@@ -6,7 +6,9 @@ export default function MySubmissionsPage() {
 			<div className="portal-page-heading">
 				<div>
 					<h2>My submissions</h2>
-					<p>Track your editorial drafts, reviews, and published work.</p>
+					<p>
+						Track article and library-resource drafts through editorial review.
+					</p>
 				</div>
 			</div>
 
@@ -15,8 +17,9 @@ export default function MySubmissionsPage() {
 				aria-labelledby="submissions-empty-title">
 				<h3 id="submissions-empty-title">No submissions to display</h3>
 				<p>
-					Your drafts and reviewed submissions will appear after contributor
-					access is configured.
+					Submission history will include drafts, items submitted for review,
+					requested changes, approvals, and published content once the editorial
+					API is connected.
 				</p>
 				<div className="portal-empty-state__actions">
 					<Link className="portal-button" href="/portal/article">

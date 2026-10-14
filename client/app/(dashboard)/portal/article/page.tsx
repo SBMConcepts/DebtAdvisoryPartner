@@ -12,6 +12,14 @@ const categories = [
 
 type EditorTab = "write" | "preview"
 
+function slugFor(title: string) {
+	return title
+		.trim()
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "")
+}
+
 function readTimeFor(body: string) {
 	const words = body.trim().split(/\s+/).filter(Boolean).length
 	return `${Math.max(1, Math.ceil(words / 200))} min read`
@@ -24,6 +32,12 @@ export default function ArticleEditorPage() {
 	const [body, setBody] = useState("")
 	const [tab, setTab] = useState<EditorTab>("write")
 	const [notice, setNotice] = useState("")
+	const slug = slugFor(title)
+	const words = body.trim().split(/\s+/).filter(Boolean).length
+	const paragraphs = body
+		.split(/\n\s*\n/)
+		.map((paragraph) => paragraph.trim())
+		.filter(Boolean)
 
 	function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault()
@@ -41,13 +55,15 @@ export default function ArticleEditorPage() {
 			setNotice("Add at least 200 characters before submitting for review.")
 			return
 		}
+		if (!slug) {
+			setNotice("Use a title that can create a URL-friendly slug.")
+			return
+		}
 
 		setNotice(
-			"Article submission will be enabled when authenticated contributor access is connected.",
+			`Draft ready: ${paragraphs.length} paragraphs, ${Math.max(1, Math.ceil(words / 200))} minute read, slug ${slug}. Saving and submission require the editorial API.`,
 		)
 	}
-
-	const words = body.trim().split(/\s+/).filter(Boolean).length
 
 	return (
 		<div className="portal-editor-layout">
@@ -68,6 +84,14 @@ export default function ArticleEditorPage() {
 						aria-describedby="article-title-limit"
 					/>
 					<span id="article-title-limit">{title.length}/140</span>
+				</label>
+
+				<label className="portal-form__field">
+					Slug
+					<input value={slug} readOnly aria-describedby="article-slug-hint" />
+					<span id="article-slug-hint">
+						Generated from the title and stored as the article URL identifier.
+					</span>
 				</label>
 
 				<label className="portal-form__field">
@@ -145,7 +169,9 @@ export default function ArticleEditorPage() {
 						className="portal-button portal-button--secondary"
 						type="button"
 						onClick={() =>
-							setNotice("Draft saving will be enabled with contributor access.")
+							setNotice(
+								"Draft saving requires an authenticated editorial API connection.",
+							)
 						}>
 						Save draft
 					</button>

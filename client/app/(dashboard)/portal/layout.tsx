@@ -24,7 +24,7 @@ export default function PortalLayout({
 					<h1>Contributor portal</h1>
 				</div>
 				<p className="portal-shell__access-state" role="status">
-					Access setup in progress
+					Editorial workspace
 				</p>
 			</header>
 			<PortalNavigation />
