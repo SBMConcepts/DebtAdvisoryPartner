@@ -46,7 +46,7 @@ export function workspaceIdentity(
 
 export function assertSessionActive(
   session: { expiresAt: Date; revokedAt: Date | null },
-  disabledAt: Date | null,
+  disabledAt: Date,
 ) {
   if (
     session.revokedAt ||
