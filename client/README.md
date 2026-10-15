@@ -37,26 +37,5 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
    npm install
    ```
 
-## Cloudflare Workers Deployment
-
-The public client deploys as the `dawn-analytics-platform-web` Cloudflare Worker
-through OpenNext. It does not connect to an API, database, payment gateway, or
-private document storage.
-
-1. Run `npm run lint` and `npm run build` before a release.
-2. Run `npm run preview` to test the Cloudflare Worker runtime locally.
-3. Create a protected GitHub `production` environment and add these secrets:
-   - `CLOUDFLARE_ACCOUNT_ID`
-   - `CLOUDFLARE_API_TOKEN`
-4. Give the API token only the Cloudflare Worker permissions needed to deploy
-   this Worker. Do not put Cloudflare, payment, or future database secrets in
-   `NEXT_PUBLIC_*` variables.
-5. Merge to `master` to run the production deployment workflow, or trigger it
-   manually from GitHub Actions. The workflow is at
-   `.github/workflows/client-cloudflare.yml`.
-6. In Cloudflare, bind the production Worker to the approved custom domain only
-   after the Squarespace DNS records and Google Workspace email records have
-   been migrated and verified.
-
 `npm run deploy` deploys the Worker immediately. `npm run upload` uploads a new
 Worker version without serving it, for use with Cloudflare gradual deployments.
