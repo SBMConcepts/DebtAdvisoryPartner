@@ -15,9 +15,6 @@ const nextConfig: NextConfig = {
 	},
 	turbopack: {
 		root: path.resolve(__dirname, ".."),
-		resolveAlias: {
-			"@shared": path.resolve(__dirname, "shared"),
-		},
 	},
 }
 

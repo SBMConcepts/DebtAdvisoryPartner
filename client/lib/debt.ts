@@ -1,4 +1,5 @@
 // lib/debt-engine.ts
+import { toZarString } from "@dawn/financial-domain"
 
 export type DebtType =
 	| "credit_card"
@@ -364,12 +365,15 @@ export function formatZAR(n: number): string {
 }
 
 export function formatZAR2(n: number): string {
+	const safe = Number.isFinite(n) ? n : 0
+	// Round half-even via the shared domain before Intl, which rounds half-up.
+	const magnitude = Number(toZarString(Math.abs(safe)))
 	return new Intl.NumberFormat("en-ZA", {
 		style: "currency",
 		currency: "ZAR",
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2,
-	}).format(Number.isFinite(n) ? n : 0)
+	}).format(safe < 0 ? -magnitude : magnitude)
 }
 
 export function formatMonths(m: number): string {

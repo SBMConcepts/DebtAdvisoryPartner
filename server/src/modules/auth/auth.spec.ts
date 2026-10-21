@@ -103,12 +103,10 @@ describe('Workspace authentication', () => {
       .mocked(db.transaction)
       .mockImplementation(async (callback) => callback({ orm } as never));
     service = new AuthService();
-    jest
-      .spyOn(service as never, 'oidc')
-      .mockResolvedValue({
-        client: { authorizationCodeGrant: grant },
-        configuration: {},
-      } as never);
+    jest.spyOn(service as never, 'oidc').mockResolvedValue({
+      client: { authorizationCodeGrant: grant },
+      configuration: {},
+    } as never);
   });
 
   it('accepts managed identities and rejects unmanaged or unverified accounts', () => {

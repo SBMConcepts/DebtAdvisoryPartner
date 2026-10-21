@@ -2,40 +2,93 @@
 
 ## Dawn Analytics Platform - Client
 
-This directory contains the frontend application for Dawn Analytics Platform, built with **Next.js (App Router)** and **Tailwind CSS v4**.
+This directory contains the frontend application for Dawn Analytics Platform, built with **Next.js 16 (App Router)**, **React 19** and **Tailwind CSS v4**, and deployed to **Cloudflare Workers** via OpenNext.
 
 ## ✨ Features
 
-- **Public Marketing & Content:** SEO-friendly pages, blog articles, and resource libraries built with Next.js Server Components.
-- **Interactive Debt Tools:** Client-side React components utilizing `recharts` to simulate and visualize Avalanche vs. Snowball payoff strategies.
-- **Modern UI/UX:** Styled using Tailwind CSS v4 with a custom-built light theme and semantic color mapping (Primary, Accent, Surface).
+- **Public Marketing & Content:** SEO-friendly pages (metadata, JSON-LD, `robots.ts`, `sitemap.ts`), blog articles, policy pages, and a resource library built with Next.js Server Components.
+- **Interactive Debt Tool:** Client-side React components under `/tools` that model Avalanche, Snowball and Consolidation payoff strategies month by month, with `recharts` visualisations, an amortisation table, affordability panel and progress timeline. All calculations run on-device.
+- **Contributor Portal:** Protected `/portal` routes (article editor, resource upload, review queue) gated by a server-only auth check (`lib/auth.ts`) that verifies the session cookie against the NestJS `/auth/me` endpoint and enforces `ADMIN` / `EDITOR` / `CONTRIBUTOR` roles.
+- **Modern UI/UX:** Styled using Tailwind CSS v4 with a custom-built light theme and semantic colour mapping (Primary, Accent, Surface), plus per-route CSS files.
 - **Responsive Design:** Fully responsive layouts tailored for mobile-first users in South Africa.
 
 ## 📂 Folder Structure
 
+There is no `src/` directory; the `@/` alias maps to the `client/` root.
+
 ```bash
 client/
-├── public/                # Static assets (images, fonts)
-├── src/
-│   ├── app/               # Next.js App Router (pages, layouts, globals.css)
-│   │   ├── (auth)/        # Authentication routes
-│   │   ├── (dashboard)/   # Protected application routes
-│   │   └── (public)/      # Public marketing, tools, and blog routes
-│   ├── components/        # Reusable React components (UI, Charts, Forms)
-│   ├── lib/               # Utilities, static content data, and debt calculation logic
+├── app/                   # Next.js App Router (layouts, pages, globals.css, robots.ts, sitemap.ts)
+│   ├── (auth)/            # login/ and register/ routes
+│   ├── (dashboard)/       # Protected routes
+│   │   ├── portal/        # Contributor portal (article/, resource/, review/, layout, nav, logout)
+│   │   ├── consumer/      # Reserved
+│   │   └── counsellor/    # Reserved
+│   └── (public)/          # Home sections, about, auth, blog, calculators, faq, library, policy, tools…
+├── components/            # Site header/footer and tool/ (debt-input-table, strategy-cards, charts…)
+├── hooks/                 # use-debt-simulation.ts
+├── lib/                   # api.ts (portal fetch wrapper), auth.ts (server-only session check),
+│                          # content.ts, article-images.ts, debt.ts (payoff engine), utils.ts (cn)
+├── shared/                # Framework-agnostic debt engine shared with the server
+│                          # (types, validation, engine, optimisation, formatZAR)
+├── store/                 # Reserved for client state
+├── types/                 # Reserved for shared TS types
+├── test/                  # Jest + Testing Library specs and setup.ts
+├── public/                # Static assets and Cloudflare _headers
+├── next.config.ts         # Dev-only /api/* rewrite to AUTH_API_ORIGIN; turbopack @shared alias
+├── open-next.config.ts    # OpenNext Cloudflare adapter config
+├── wrangler.jsonc         # Cloudflare Worker config (dawn-analytics-platform-web)
+└── jest.config.ts         # next/jest, jsdom, @/ module mapper
 ```
 
 ## 🎨 Theming
 
-We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analytics Platform brand. All custom colors (Primary, Accent) and system mappings (Background, Surface, Border) are defined directly within `src/app/globals.css` using the `@theme inline` block.
+We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analytics Platform brand. All custom colours (Primary, Accent) and system mappings (Background, Surface, Border) are defined directly within `app/globals.css` using the `@theme inline` block. Route-specific styles live in co-located `.css` files that import `globals.css`.
+
+## 🔐 Authentication
+
+- Portal pages call `requirePortalUser(roles?)` from `lib/auth.ts` on the server. It reads the `__Host-dawn-session` cookie (or `dawn-dev-session` in development), forwards it to `${AUTH_API_ORIGIN}/auth/me`, and redirects to `/auth` when unauthenticated or to `/portal` when the role is insufficient.
+- `AUTH_API_ORIGIN` must use HTTPS except for `localhost` in development.
+- Client components call the API through `portalApi()` in `lib/api.ts`, which only allows `/api/*` paths, sends same-origin credentials and raises `SessionExpiredError` on 401.
+- In development, `next.config.ts` rewrites `/api/:path*` to the NestJS server at `AUTH_API_ORIGIN`.
 
 ## 🚀 Development Setup
 
-1. **Install Dependencies:**
+1. **Install dependencies** (from the repository root, since `@dawn/financial-domain` is a workspace package):
 
    ```bash
    npm install
    ```
 
-`npm run deploy` deploys the Worker immediately. `npm run upload` uploads a new
-Worker version without serving it, for use with Cloudflare gradual deployments.
+2. **Configure environment:**
+
+   ```bash
+   AUTH_API_ORIGIN=http://localhost:3000   # NestJS server, dev only
+   ```
+
+3. **Run the dev server:**
+
+   ```bash
+   npm run dev
+   ```
+
+## 🧪 Scripts
+
+| Script                  | Purpose                                                          |
+| ----------------------- | ---------------------------------------------------------------- |
+| `npm run dev`           | Start Next.js dev server                                         |
+| `npm run build`         | Production build                                                 |
+| `npm run start`         | Serve the production build                                       |
+| `npm run lint`          | ESLint                                                           |
+| `npm run typecheck`     | `tsc --noEmit`                                                   |
+| `npm test`              | Jest (builds `@dawn/financial-domain` first via `pretest`)       |
+| `npm run test:watch`    | Jest in watch mode                                               |
+| `npm run test:coverage` | Jest with coverage                                               |
+| `npm run preview`       | Build with OpenNext and preview the Worker locally               |
+| `npm run deploy`        | Build with OpenNext and deploy the Worker immediately            |
+| `npm run upload`        | Upload a new Worker version without serving it (gradual rollout) |
+| `npm run cf-typegen`    | Generate `CloudflareEnv` types from `wrangler.jsonc`             |
+
+## ☁️ Deployment
+
+The app is deployed to Cloudflare Workers using `@opennextjs/cloudflare`. `wrangler.jsonc` defines the Worker (`dawn-analytics-platform-web`), the `ASSETS` binding, a `WORKER_SELF_REFERENCE` service binding for caching, and the `API_ORIGIN` var. Static `_next/static/*` assets are served with immutable cache headers via `public/_headers`.

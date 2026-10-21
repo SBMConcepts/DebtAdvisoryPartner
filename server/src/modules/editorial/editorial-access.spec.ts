@@ -17,12 +17,10 @@ describe('Editorial ownership', () => {
     status: 'DRAFT',
   };
   beforeEach(() => {
-    jest
-      .mocked(db.orm.public.EditorialSubmission.where)
-      .mockReturnValue({
-        first: async () => submission,
-        forNoKeyUpdate: () => ({ first: async () => submission }),
-      } as never);
+    jest.mocked(db.orm.public.EditorialSubmission.where).mockReturnValue({
+      first: async () => submission,
+      forNoKeyUpdate: () => ({ first: async () => submission }),
+    } as never);
     jest
       .mocked(db.transaction)
       .mockImplementation(async (callback) => callback(db as never));

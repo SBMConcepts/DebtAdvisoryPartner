@@ -404,12 +404,9 @@ describe("known debt engine financial defects", () => {
 		},
 	)
 
-	test.failing(
-		"QA-DEBT-010: uses the repository's half-even ZAR rounding policy",
-		() => {
-			expect(displayDigits(formatZAR2(2.685))).toBe(
-				toZarString("2.685").replace(".", ""),
-			)
-		},
-	)
+	test("QA-DEBT-010: uses the repository's half-even ZAR rounding policy", () => {
+		expect(displayDigits(formatZAR2(2.685))).toBe(
+			toZarString("2.685").replace(".", ""),
+		)
+	})
 })

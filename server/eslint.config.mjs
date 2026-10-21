@@ -29,9 +29,7 @@ export default tseslint.config(
       },
       sourceType: 'commonjs',
       parserOptions: {
-        projectService: {
-          allowDefaultProject: ['src/*.spec.ts', 'test/*.ts'],
-        },
+        project: ['./tsconfig.json', './tsconfig.spec.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -42,6 +40,15 @@ export default tseslint.config(
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',
       'prettier/prettier': ['error', { endOfLine: 'auto' }],
+    },
+  },
+  {
+    files: ['src/**/*.spec.ts', 'test/**/*.ts'],
+    rules: {
+      // Test doubles declare async methods to match the real interface shape.
+      '@typescript-eslint/require-await': 'off',
+      // jest.mocked(obj.method) passes jest.fn() references, not real bound methods.
+      '@typescript-eslint/unbound-method': 'off',
     },
   },
 );

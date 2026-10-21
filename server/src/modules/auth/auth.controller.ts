@@ -44,7 +44,8 @@ export class AuthController {
     try {
       const url = new URL(settings.redirect);
       url.search = new URL(request.originalUrl, settings.origin).search;
-      const previousSession: unknown = request.cookies?.[settings.sessionCookie];
+      const previousSession: unknown =
+        request.cookies?.[settings.sessionCookie];
       const session = await this.auth.callback(
         url,
         request.cookies?.[settings.loginCookie],
