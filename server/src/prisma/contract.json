@@ -1669,10 +1669,24 @@
                   "kind": "scalar"
                 }
               },
+              "channel": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/timestamptz-temporal@1",
+                  "kind": "scalar"
+                }
+              },
+              "currency": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1694,6 +1708,27 @@
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "idempotencyKey": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "itemName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "paidAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-temporal@1",
                   "kind": "scalar"
                 }
               },
@@ -1774,8 +1809,14 @@
                 "caseId": {
                   "column": "caseId"
                 },
+                "channel": {
+                  "column": "channel"
+                },
                 "createdAt": {
                   "column": "createdAt"
+                },
+                "currency": {
+                  "column": "currency"
                 },
                 "gateway": {
                   "column": "gateway"
@@ -1785,6 +1826,15 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "idempotencyKey": {
+                  "column": "idempotencyKey"
+                },
+                "itemName": {
+                  "column": "itemName"
+                },
+                "paidAt": {
+                  "column": "paidAt"
                 },
                 "reference": {
                   "column": "reference"
@@ -3260,9 +3310,23 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "channel": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-temporal@1",
                   "dataType": "pg/timestamptz",
+                  "nullable": false
+                },
+                "currency": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "ZAR"
+                  },
                   "nullable": false
                 },
                 "gateway": {
@@ -3270,7 +3334,7 @@
                   "dataType": "pg/text",
                   "default": {
                     "kind": "literal",
-                    "value": "PAYFAST"
+                    "value": "PAYSTACK"
                   },
                   "nullable": false
                 },
@@ -3283,6 +3347,21 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "idempotencyKey": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "itemName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "paidAt": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true
                 },
                 "reference": {
                   "codecId": "pg/text@1",
@@ -3366,6 +3445,15 @@
                 },
                 {
                   "columns": [
+                    "userId",
+                    "createdAt"
+                  ],
+                  "name": "payment_userId_createdAt_idx_f726f04a",
+                  "prefix": "payment_userId_createdAt_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
                     "userId"
                   ],
                   "name": "payment_userId_idx_a489d58a",
@@ -3382,6 +3470,11 @@
                 {
                   "columns": [
                     "reference"
+                  ]
+                },
+                {
+                  "columns": [
+                    "idempotencyKey"
                   ]
                 }
               ]
@@ -3618,7 +3711,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "0958cd67420e9ff762cddd94f10119f8dae0448e98a1a2b8e36d62a38beaef93"
+    "storageHash": "a38b73fa47e8959ce14430076c9f0e65fbc4345d4ce424ef2db4becd7c3ea8c1"
   },
   "execution": {
     "executionHash": "fda90be2b4b3021065b664041f643add036e6a10fd888ad75e6e86096fc85d79",

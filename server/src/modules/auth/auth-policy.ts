@@ -1,5 +1,6 @@
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { createHash, randomBytes } from 'node:crypto';
+import type { Temporal } from 'temporal-polyfill';
 
 export type AuthRole = 'ADMIN' | 'EDITOR' | 'CONTRIBUTOR';
 export interface AuthActor {
@@ -45,13 +46,16 @@ export function workspaceIdentity(
 }
 
 export function assertSessionActive(
-  session: { expiresAt: Date; revokedAt: Date | null },
-  disabledAt: Date,
+  session: {
+    expiresAt: Temporal.Instant;
+    revokedAt: Temporal.Instant | null;
+  },
+  disabledAt: Temporal.Instant | null,
 ) {
   if (
     session.revokedAt ||
     disabledAt ||
-    session.expiresAt.getTime() <= Date.now()
+    session.expiresAt.epochMilliseconds <= Date.now()
   ) {
     throw new UnauthorizedException('Session has expired or been revoked');
   }

@@ -21,7 +21,7 @@ GOOGLE_CLIENT_SECRET=your-private-client-secret
 GOOGLE_REDIRECT_URI=https://www.dawn-analytics.com/api/auth/google/callback
 GOOGLE_WORKSPACE_DOMAIN=dawn-analytics.com
 PUBLIC_ORIGIN=https://www.dawn-analytics.com
-PORT=3002
+PORT=3000
 DATABASE_URL=your-postgresql-connection
 ```
 

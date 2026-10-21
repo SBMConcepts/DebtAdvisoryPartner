@@ -3,6 +3,7 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { Temporal } from 'temporal-polyfill';
 import { db } from '../../prisma/db';
 import {
   assertSessionActive,
@@ -52,7 +53,7 @@ export class AuthService {
       nonce,
       verifier,
       returnTo: portalReturnPath(returnTo),
-      expiresAt: new Date(Date.now() + 10 * 60 * 1000),
+      expiresAt: Temporal.Now.instant().add({ minutes: 10 }),
     });
     const url = client.buildAuthorizationUrl(configuration, {
       redirect_uri: settings.redirect,
@@ -79,13 +80,13 @@ export class AuthService {
       if (
         !record ||
         record.consumedAt ||
-        record.expiresAt <= new Date() ||
+        record.expiresAt.epochMilliseconds <= Date.now() ||
         record.browserHash !== hashToken(browser)
       ) {
         throw new UnauthorizedException('Invalid login transaction');
       }
       await transaction.orm.public.OAuthLogin.where({ id: record.id }).update({
-        consumedAt: new Date(),
+        consumedAt: Temporal.Now.instant(),
       });
       return record;
     });
@@ -100,7 +101,7 @@ export class AuthService {
     if (!claims) throw new UnauthorizedException('Missing identity token');
     const identity = workspaceIdentity(claims, authSettings().domain);
     const token = randomToken();
-    const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    const expiresAt = Temporal.Now.instant().add({ hours: 8 });
     await db.transaction(async (transaction) => {
       let user = await transaction.orm.public.User.where({
         authUserId: identity.authUserId,
@@ -125,7 +126,7 @@ export class AuthService {
       if (previousSession) {
         await transaction.orm.public.AuthSession.where({
           tokenHash: hashToken(previousSession),
-        }).update({ revokedAt: new Date() });
+        }).update({ revokedAt: Temporal.Now.instant() });
       }
       await transaction.orm.public.AuthSession.create({
         tokenHash: hashToken(token),
@@ -139,7 +140,11 @@ export class AuthService {
         entityId: user.id,
       });
     });
-    return { token, expiresAt, returnTo: login.returnTo };
+    return {
+      token,
+      expiresAt: new Date(expiresAt.epochMilliseconds),
+      returnTo: login.returnTo,
+    };
   }
 
   async actor(token: unknown) {
@@ -164,7 +169,7 @@ export class AuthService {
         .first();
       if (!session || session.revokedAt) return;
       await transaction.orm.public.AuthSession.where({ id: session.id }).update(
-        { revokedAt: new Date() },
+        { revokedAt: Temporal.Now.instant() },
       );
       await transaction.orm.public.AuditLog.create({
         actorId: session.userId,

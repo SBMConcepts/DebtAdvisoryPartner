@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'0958cd67420e9ff762cddd94f10119f8dae0448e98a1a2b8e36d62a38beaef93'>;
+  StorageHashBase<'a38b73fa47e8959ce14430076c9f0e65fbc4345d4ce424ef2db4becd7c3ea8c1'>;
 export type ExecutionHash =
   ExecutionHashBase<'fda90be2b4b3021065b664041f643add036e6a10fd888ad75e6e86096fc85d79'>;
 export type ProfileHash =
@@ -363,10 +363,15 @@ export type FieldOutputTypes = {
     readonly Payment: {
       readonly amount: Numeric<10, 2>;
       readonly caseId: CodecTypes['pg/text@1']['output'] | null;
+      readonly channel: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly currency: CodecTypes['pg/text@1']['output'];
       readonly gateway: CodecTypes['pg/text@1']['output'];
       readonly gatewayRef: CodecTypes['pg/text@1']['output'] | null;
       readonly id: CodecTypes['pg/text@1']['output'];
+      readonly idempotencyKey: CodecTypes['pg/text@1']['output'];
+      readonly itemName: CodecTypes['pg/text@1']['output'];
+      readonly paidAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
       readonly reference: CodecTypes['pg/text@1']['output'];
       readonly status: 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -522,10 +527,15 @@ export type FieldInputTypes = {
     readonly Payment: {
       readonly amount: CodecTypes['pg/numeric@1']['input'];
       readonly caseId: CodecTypes['pg/text@1']['input'] | null;
+      readonly channel: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly currency: CodecTypes['pg/text@1']['input'];
       readonly gateway: CodecTypes['pg/text@1']['input'];
       readonly gatewayRef: CodecTypes['pg/text@1']['input'] | null;
       readonly id: CodecTypes['pg/text@1']['input'];
+      readonly idempotencyKey: CodecTypes['pg/text@1']['input'];
+      readonly itemName: CodecTypes['pg/text@1']['input'];
+      readonly paidAt: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
       readonly reference: CodecTypes['pg/text@1']['input'];
       readonly status: 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
@@ -681,10 +691,15 @@ export type StorageColumnTypes = {
     readonly payment: {
       readonly amount: Numeric<10, 2>;
       readonly caseId: CodecTypes['pg/text@1']['output'] | null;
+      readonly channel: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly currency: CodecTypes['pg/text@1']['output'];
       readonly gateway: CodecTypes['pg/text@1']['output'];
       readonly gatewayRef: CodecTypes['pg/text@1']['output'] | null;
       readonly id: CodecTypes['pg/text@1']['output'];
+      readonly idempotencyKey: CodecTypes['pg/text@1']['output'];
+      readonly itemName: CodecTypes['pg/text@1']['output'];
+      readonly paidAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
       readonly reference: CodecTypes['pg/text@1']['output'];
       readonly status: 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -840,10 +855,15 @@ export type StorageColumnInputTypes = {
     readonly payment: {
       readonly amount: CodecTypes['pg/numeric@1']['input'];
       readonly caseId: CodecTypes['pg/text@1']['input'] | null;
+      readonly channel: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly currency: CodecTypes['pg/text@1']['input'];
       readonly gateway: CodecTypes['pg/text@1']['input'];
       readonly gatewayRef: CodecTypes['pg/text@1']['input'] | null;
       readonly id: CodecTypes['pg/text@1']['input'];
+      readonly idempotencyKey: CodecTypes['pg/text@1']['input'];
+      readonly itemName: CodecTypes['pg/text@1']['input'];
+      readonly paidAt: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
       readonly reference: CodecTypes['pg/text@1']['input'];
       readonly status: 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
       readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
@@ -1028,10 +1048,15 @@ export namespace Models {
   export type public_Payment = {
     amount: Numeric<10, 2>;
     caseId: CodecTypes['pg/text@1']['output'] | null;
+    channel: CodecTypes['pg/text@1']['output'] | null;
     createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+    currency: CodecTypes['pg/text@1']['output'];
     gateway: CodecTypes['pg/text@1']['output'];
     gatewayRef: CodecTypes['pg/text@1']['output'] | null;
     id: CodecTypes['pg/text@1']['output'];
+    idempotencyKey: CodecTypes['pg/text@1']['output'];
+    itemName: CodecTypes['pg/text@1']['output'];
+    paidAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
     reference: CodecTypes['pg/text@1']['output'];
     status: 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED';
     updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -2047,10 +2072,26 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly channel: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-temporal@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly currency: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'ZAR'>;
+                  };
                   readonly many: false;
                 };
                 readonly gateway: {
@@ -2059,7 +2100,7 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly default: {
                     readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/text@1', 'PAYFAST'>;
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'PAYSTACK'>;
                   };
                   readonly many: false;
                 };
@@ -2073,6 +2114,24 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly idempotencyKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly itemName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly paidAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly reference: {
@@ -2105,12 +2164,21 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['reference'] }];
+              uniques: readonly [
+                { readonly columns: readonly ['reference'] },
+                { readonly columns: readonly ['idempotencyKey'] },
+              ];
               indexes: readonly [
                 {
                   readonly name: 'payment_caseId_idx_f7093793';
                   readonly prefix: 'payment_caseId_idx';
                   readonly columns: readonly ['caseId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'payment_userId_createdAt_idx_f726f04a';
+                  readonly prefix: 'payment_userId_createdAt_idx';
+                  readonly columns: readonly ['userId', 'createdAt'];
                   readonly unique: false;
                 },
                 {
@@ -3222,12 +3290,20 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly channel: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
                   readonly codecId: 'pg/timestamptz-temporal@1';
                 };
+              };
+              readonly currency: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly gateway: {
                 readonly nullable: false;
@@ -3240,6 +3316,21 @@ type ContractBase = Omit<
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly idempotencyKey: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly itemName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly paidAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                };
               };
               readonly reference: {
                 readonly nullable: false;
@@ -3287,10 +3378,15 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly amount: { readonly column: 'amount' };
                 readonly caseId: { readonly column: 'caseId' };
+                readonly channel: { readonly column: 'channel' };
                 readonly createdAt: { readonly column: 'createdAt' };
+                readonly currency: { readonly column: 'currency' };
                 readonly gateway: { readonly column: 'gateway' };
                 readonly gatewayRef: { readonly column: 'gatewayRef' };
                 readonly id: { readonly column: 'id' };
+                readonly idempotencyKey: { readonly column: 'idempotencyKey' };
+                readonly itemName: { readonly column: 'itemName' };
+                readonly paidAt: { readonly column: 'paidAt' };
                 readonly reference: { readonly column: 'reference' };
                 readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updatedAt' };

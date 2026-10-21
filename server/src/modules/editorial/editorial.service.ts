@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Temporal } from 'temporal-polyfill';
 import { db } from '../../prisma/db';
 import {
   canAuthorEditorialContent,
@@ -114,7 +115,10 @@ export class EditorialService {
 
       const updated = await transaction.orm.public.EditorialSubmission.where({
         id: submissionId,
-      }).update({ status: 'SUBMITTED', submittedAt: new Date() });
+      }).update({
+        status: 'SUBMITTED',
+        submittedAt: Temporal.Now.instant(),
+      });
 
       await transaction.orm.public.EditorialAuditEvent.create({
         submissionId,
@@ -148,7 +152,7 @@ export class EditorialService {
         id: submissionId,
       }).update({
         status,
-        approvedAt: decision === 'APPROVED' ? new Date() : null,
+        approvedAt: decision === 'APPROVED' ? Temporal.Now.instant() : null,
       });
 
       await transaction.orm.public.EditorialReview.create({
@@ -197,7 +201,7 @@ export class EditorialService {
         id: submissionId,
       }).update({
         status: 'PUBLISHED',
-        publishedAt: new Date(),
+        publishedAt: Temporal.Now.instant(),
         publishedStorageKey,
       });
 

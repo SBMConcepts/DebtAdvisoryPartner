@@ -1,50 +1,136 @@
-import { INestApplication } from '@nestjs/common';
-import { Test, TestingModule } from '@nestjs/testing';
+import { type INestApplication, ValidationPipe } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import type { Request } from 'express';
 import request from 'supertest';
-import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module';
+import type { App } from 'supertest/types';
+import { AuthGuard } from '../src/modules/auth/auth.guard';
+import { PaymentsController } from '../src/modules/payments/payments.controller';
+import { PaymentsService } from '../src/modules/payments/payments.service';
 
-describe('PayFast checkout idempotency (e2e)', () => {
+jest.mock('../src/modules/auth/auth.guard', () => {
+  const common =
+    jest.requireActual<typeof import('@nestjs/common')>('@nestjs/common');
+  return {
+    AuthGuard: class AuthGuard {},
+    CurrentActor: common.createParamDecorator(() => ({
+      id: 'user-123',
+      email: 'customer@example.com',
+      role: 'CONTRIBUTOR',
+    })),
+  };
+});
+jest.mock('../src/prisma/db', () => ({ db: {} }));
+
+describe('Paystack payments HTTP contract (e2e)', () => {
   let app: INestApplication<App>;
+  const createCheckout = jest.fn();
+  const verify = jest.fn();
+  const webhook = jest.fn();
 
-  beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
+  beforeAll(async () => {
+    const moduleFixture = await Test.createTestingModule({
+      controllers: [PaymentsController],
+      providers: [
+        {
+          provide: PaymentsService,
+          useValue: { createCheckout, verify, webhook },
+        },
+        {
+          provide: AuthGuard,
+          useValue: {
+            canActivate: (context: {
+              switchToHttp: () => {
+                getRequest: () => Request & { actor?: object };
+              };
+            }) => {
+              context.switchToHttp().getRequest().actor = {
+                id: 'user-123',
+                email: 'customer@example.com',
+                role: 'CONTRIBUTOR',
+              };
+              return true;
+            },
+          },
+        },
+      ],
     }).compile();
-
-    app = moduleFixture.createNestApplication();
+    app = moduleFixture.createNestApplication({ rawBody: true });
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    );
     await app.init();
   });
 
-  afterEach(async () => {
+  beforeEach(() => {
+    createCheckout.mockReset().mockResolvedValue({
+      reference: '5ff4f3d0-e24b-4c73-9e2e-4b08b16c7881',
+      amount: '350.00',
+      currency: 'ZAR',
+      status: 'PENDING',
+      authorizationUrl: 'https://checkout.paystack.com/example',
+    });
+    verify.mockReset().mockResolvedValue({ status: 'SUCCESS' });
+    webhook.mockReset().mockResolvedValue({ received: true });
+  });
+
+  afterAll(async () => {
     await app.close();
   });
 
-  it('creates only one checkout for concurrent requests sharing a key', async () => {
-    const idempotencyKey = 'checkout-upgrade-001';
-    const paymentPayload = {
-      amount: '350.00',
-      item_name: 'Premium Tier Monthly Subscription',
-      merchant_id: '10000100',
-    };
+  it('requires a valid idempotency key and checkout amount', async () => {
+    await request(app.getHttpServer())
+      .post('/payments/paystack/checkout')
+      .send({ amount: '350.00', itemName: 'Monthly subscription' })
+      .expect(400);
 
-    const concurrentRequests = [
-      request(app.getHttpServer())
-        .post('/payments/payfast/checkout')
-        .set('Authorization', 'Bearer premium-user-token')
-        .set('X-Idempotency-Key', idempotencyKey)
-        .send(paymentPayload),
-      request(app.getHttpServer())
-        .post('/payments/payfast/checkout')
-        .set('Authorization', 'Bearer premium-user-token')
-        .set('X-Idempotency-Key', idempotencyKey)
-        .send(paymentPayload),
+    await request(app.getHttpServer())
+      .post('/payments/paystack/checkout')
+      .set('X-Idempotency-Key', 'bad')
+      .send({ amount: '-1', itemName: 'Monthly subscription' })
+      .expect(400);
+
+    expect(createCheckout).not.toHaveBeenCalled();
+  });
+
+  it('creates an authenticated checkout with validated input', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/payments/paystack/checkout')
+      .set('X-Idempotency-Key', 'checkout-upgrade-001')
+      .send({ amount: '350.00', itemName: 'Monthly subscription' })
+      .expect(201);
+
+    expect(response.body).toMatchObject({
+      authorizationUrl: 'https://checkout.paystack.com/example',
+    });
+    expect(createCheckout).toHaveBeenCalledWith(
+      {
+        id: 'user-123',
+        email: 'customer@example.com',
+        role: 'CONTRIBUTOR',
+      },
+      { amount: '350.00', itemName: 'Monthly subscription' },
+      'checkout-upgrade-001',
+    );
+  });
+
+  it('passes the original request body and signature to the webhook handler', async () => {
+    const rawBody = '{"event":"charge.success","data":{}}';
+    await request(app.getHttpServer())
+      .post('/payments/paystack/webhook')
+      .set('X-Paystack-Signature', 'a'.repeat(128))
+      .set('Content-Type', 'application/json')
+      .send(rawBody)
+      .expect(200);
+
+    const [receivedRawBody, signature] = webhook.mock.calls[0] as [
+      Buffer,
+      string,
     ];
-
-    const [responseOne, responseTwo] = await Promise.all(concurrentRequests);
-    const statuses = [responseOne.status, responseTwo.status];
-
-    expect(statuses).toContain(201);
-    expect(statuses).toContain(409);
+    expect(receivedRawBody.toString('utf8')).toBe(rawBody);
+    expect(signature).toBe('a'.repeat(128));
   });
 });

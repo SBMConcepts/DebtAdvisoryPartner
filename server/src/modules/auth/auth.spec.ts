@@ -4,6 +4,7 @@ import {
   type ExecutionContext,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { Temporal } from 'temporal-polyfill';
 import { db } from '../../prisma/db';
 import { AuthService } from './auth.service';
 import { AuthGuard } from './auth.guard';
@@ -59,7 +60,7 @@ describe('Workspace authentication', () => {
       nonce: 'fictional-nonce',
       verifier: 'fictional-verifier',
       returnTo: '/portal',
-      expiresAt: new Date(Date.now() + 60000),
+      expiresAt: Temporal.Now.instant().add({ seconds: 60 }),
       consumedAt: null,
     };
     storedUser = null;
@@ -179,7 +180,7 @@ describe('Workspace authentication', () => {
   });
 
   it('rejects expired login transactions', async () => {
-    login.expiresAt = new Date(0);
+    login.expiresAt = Temporal.Instant.fromEpochMilliseconds(0);
     await expect(service.callback(url, browser)).rejects.toThrow(
       UnauthorizedException,
     );
@@ -206,12 +207,21 @@ describe('Workspace authentication', () => {
 
   it('rejects expired sessions and disabled accounts', () => {
     expect(() =>
-      assertSessionActive({ expiresAt: new Date(0), revokedAt: null }, null),
+      assertSessionActive(
+        {
+          expiresAt: Temporal.Instant.fromEpochMilliseconds(0),
+          revokedAt: null,
+        },
+        null,
+      ),
     ).toThrow(UnauthorizedException);
     expect(() =>
       assertSessionActive(
-        { expiresAt: new Date(Date.now() + 60000), revokedAt: null },
-        new Date(),
+        {
+          expiresAt: Temporal.Now.instant().add({ seconds: 60 }),
+          revokedAt: null,
+        },
+        Temporal.Now.instant(),
       ),
     ).toThrow(UnauthorizedException);
     expect(hashToken(randomToken())).toHaveLength(64);

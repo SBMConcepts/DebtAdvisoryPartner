@@ -1,3 +1,5 @@
+// The runtime global import ships no types; this exposes the global Temporal namespace.
+/// <reference types="temporal-polyfill/types/global" />
 import { config } from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +13,7 @@ const environmentDirectory = resolve(
   '../..',
 );
 
+config({ path: resolve(environmentDirectory, '.env.prod') });
 config({ path: resolve(environmentDirectory, '.env.local') });
 config({ path: resolve(environmentDirectory, '.env') });
 
