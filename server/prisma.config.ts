@@ -21,12 +21,12 @@ export default definePrismaConfig({
     state: prismaState(),
   }),
   orm: defineConfig({
-    contract: 'src/prisma/contract.prisma',
+    contract: '/server/src/prisma/contract.prisma',
     db: {
       connection: process.env['DATABASE_URL'],
     },
     migrations: {
-      dir: 'src/prisma/migrations',
+      dir: '/server/src/prisma/migrations',
     },
   }),
 });

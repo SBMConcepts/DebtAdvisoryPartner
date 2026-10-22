@@ -21,29 +21,53 @@ export default class M extends Migration<never, End> {
         schema: 'public',
         table: 'agreement',
         columns: [
-          col('accountNumber', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('arrearsAmount', 'numeric(12,2)', {
-            codecRef: { codecId: 'pg/numeric@1', typeParams: { precision: 12, scale: 2 } },
+          col('accountNumber', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
           }),
-          col('caseId', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('arrearsAmount', 'numeric(12,2)', {
+            codecRef: {
+              codecId: 'pg/numeric@1',
+              typeParams: { precision: 12, scale: 2 },
+            },
+          }),
+          col('caseId', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('createdAt', 'timestamptz', {
             notNull: true,
             default: fn('now()'),
             codecRef: { codecId: 'pg/timestamptz-temporal@1' },
           }),
-          col('creditorId', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('creditorId', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('currentBalance', 'numeric(12,2)', {
             notNull: true,
-            codecRef: { codecId: 'pg/numeric@1', typeParams: { precision: 12, scale: 2 } },
+            codecRef: {
+              codecId: 'pg/numeric@1',
+              typeParams: { precision: 12, scale: 2 },
+            },
           }),
-          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('id', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('interestRate', 'numeric(5,2)', {
             notNull: true,
-            codecRef: { codecId: 'pg/numeric@1', typeParams: { precision: 5, scale: 2 } },
+            codecRef: {
+              codecId: 'pg/numeric@1',
+              typeParams: { precision: 5, scale: 2 },
+            },
           }),
           col('monthlyInstallment', 'numeric(12,2)', {
             notNull: true,
-            codecRef: { codecId: 'pg/numeric@1', typeParams: { precision: 12, scale: 2 } },
+            codecRef: {
+              codecId: 'pg/numeric@1',
+              typeParams: { precision: 12, scale: 2 },
+            },
           }),
           col('updatedAt', 'timestamptz', {
             notNull: true,
@@ -56,11 +80,23 @@ export default class M extends Migration<never, End> {
         schema: 'public',
         table: 'auditLog',
         columns: [
-          col('action', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('action', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('actorId', 'text', { codecRef: { codecId: 'pg/text@1' } }),
-          col('entity', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('entityId', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('entity', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('entityId', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('id', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('metadata', 'json', { codecRef: { codecId: 'pg/json@1' } }),
           col('timestamp', 'timestamptz', {
             notNull: true,
@@ -74,14 +110,20 @@ export default class M extends Migration<never, End> {
         schema: 'public',
         table: 'case',
         columns: [
-          col('consumerId', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('consumerId', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('counsellorId', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('createdAt', 'timestamptz', {
             notNull: true,
             default: fn('now()'),
             codecRef: { codecId: 'pg/timestamptz-temporal@1' },
           }),
-          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('id', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('intakeData', 'json', { codecRef: { codecId: 'pg/json@1' } }),
           col('status', 'text', {
             notNull: true,
@@ -105,15 +147,24 @@ export default class M extends Migration<never, End> {
         schema: 'public',
         table: 'creditor',
         columns: [
-          col('contactEmail', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('contactEmail', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('createdAt', 'timestamptz', {
             notNull: true,
             default: fn('now()'),
             codecRef: { codecId: 'pg/timestamptz-temporal@1' },
           }),
           col('department', 'text', { codecRef: { codecId: 'pg/text@1' } }),
-          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('name', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('id', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('name', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('ncrRegNo', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('updatedAt', 'timestamptz', {
             notNull: true,
@@ -127,18 +178,39 @@ export default class M extends Migration<never, End> {
         table: 'document',
         columns: [
           col('caseId', 'text', { codecRef: { codecId: 'pg/text@1' } }),
-          col('checksum', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('checksum', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('createdAt', 'timestamptz', {
             notNull: true,
             default: fn('now()'),
             codecRef: { codecId: 'pg/timestamptz-temporal@1' },
           }),
-          col('docType', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('fileName', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('mimeType', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('ownerId', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('s3Key', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('docType', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('fileName', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('id', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('mimeType', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('ownerId', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('s3Key', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
         ],
         constraints: [primaryKey(['id'])],
       }),
@@ -148,7 +220,10 @@ export default class M extends Migration<never, End> {
         columns: [
           col('amount', 'numeric(10,2)', {
             notNull: true,
-            codecRef: { codecId: 'pg/numeric@1', typeParams: { precision: 10, scale: 2 } },
+            codecRef: {
+              codecId: 'pg/numeric@1',
+              typeParams: { precision: 10, scale: 2 },
+            },
           }),
           col('caseId', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('createdAt', 'timestamptz', {
@@ -162,8 +237,14 @@ export default class M extends Migration<never, End> {
             codecRef: { codecId: 'pg/text@1' },
           }),
           col('gatewayRef', 'text', { codecRef: { codecId: 'pg/text@1' } }),
-          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('reference', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('id', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('reference', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('status', 'text', {
             notNull: true,
             default: lit('PENDING'),
@@ -173,7 +254,10 @@ export default class M extends Migration<never, End> {
             notNull: true,
             codecRef: { codecId: 'pg/timestamptz-temporal@1' },
           }),
-          col('userId', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('userId', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
         ],
         constraints: [
           primaryKey(['id']),
@@ -192,18 +276,33 @@ export default class M extends Migration<never, End> {
             default: fn('now()'),
             codecRef: { codecId: 'pg/timestamptz-temporal@1' },
           }),
-          col('email', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('firstName', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('email', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('firstName', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
+          col('id', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('idNumber', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('kycStatus', 'text', {
             notNull: true,
             default: lit('NOT_APPLICABLE'),
             codecRef: { codecId: 'pg/text@1' },
           }),
-          col('lastName', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('lastName', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('ncrRegNo', 'text', { codecRef: { codecId: 'pg/text@1' } }),
-          col('passwordHash', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('passwordHash', 'text', {
+            notNull: true,
+            codecRef: { codecId: 'pg/text@1' },
+          }),
           col('phone', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('role', 'text', {
             notNull: true,
