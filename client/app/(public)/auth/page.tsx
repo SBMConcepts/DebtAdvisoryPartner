@@ -5,6 +5,7 @@ export const metadata: Metadata = {
 	title: "Contributor sign in",
 	description:
 		"Access the Dawn Analytics contributor portal to submit articles and library resources.",
+	referrer: "no-referrer",
 	robots: {
 		index: false,
 		follow: false,

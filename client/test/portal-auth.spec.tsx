@@ -4,6 +4,7 @@ import { PortalNavigation } from "@/app/(dashboard)/portal/portal-navigation"
 import { LogoutButton } from "@/app/(dashboard)/portal/logout-button"
 import { requirePortalUser } from "@/lib/auth"
 import { portalApi } from "@/lib/api"
+import InvitationsPage from "@/app/(dashboard)/portal/invitations/page"
 
 jest.mock("server-only", () => ({}), { virtual: true })
 jest.mock("@/lib/api", () => ({
@@ -25,7 +26,7 @@ describe("Portal sign-in and access", () => {
 	const fetchSession = jest.fn()
 	beforeEach(() => {
 		jest.clearAllMocks()
-		process.env.AUTH_API_ORIGIN = "https://backend.example.com"
+		process.env.AUTH_API_ORIGIN = "https://dawn-analytics.com"
 		mockCookies.mockResolvedValue({
 			has: () => true,
 			get: () => ({ value: "fictional-session" }),
@@ -56,6 +57,38 @@ describe("Portal sign-in and access", () => {
 		)
 	})
 
+	it("removes invitation tokens from the URL and sends them only in a JSON POST", async () => {
+		window.history.replaceState(
+			null,
+			"",
+			"/auth#invite=fictional-invitation-token",
+		)
+		fetchSession.mockResolvedValue({ ok: false })
+		render(<ContributorAuthForm />)
+		expect(window.location.hash).toBe("")
+		expect(
+			screen.getByRole("heading", { name: "Accept invitation" }),
+		).toBeInTheDocument()
+		fireEvent.click(
+			screen.getByRole("button", { name: "Continue with Google" }),
+		)
+		await waitFor(() =>
+			expect(fetchSession).toHaveBeenCalledWith(
+				"/api/auth/google/start-invited",
+				expect.objectContaining({
+					method: "POST",
+					body: JSON.stringify({ token: "fictional-invitation-token" }),
+				}),
+			),
+		)
+		expect(await screen.findByRole("alert")).toHaveTextContent(
+			"Invitation could not be accepted",
+		)
+		expect(
+			screen.getByRole("button", { name: "Continue with Google" }),
+		).not.toBeDisabled()
+	})
+
 	it("hides review navigation from contributors", () => {
 		render(<PortalNavigation role="CONTRIBUTOR" />)
 		expect(
@@ -64,6 +97,36 @@ describe("Portal sign-in and access", () => {
 		expect(
 			screen.getByRole("link", { name: "Write article" }),
 		).toBeInTheDocument()
+	})
+
+	it.each(["CONTRIBUTOR", "EDITOR"])(
+		"blocks %s direct access to invitation management",
+		async (role) => {
+			fetchSession.mockResolvedValue({
+				status: 200,
+				ok: true,
+				json: async () => ({ id: "user-id", email: "user@example.com", role }),
+			})
+			await expect(InvitationsPage()).rejects.toThrow("redirect:/portal")
+		},
+	)
+
+	it.each(["CONTRIBUTOR", "EDITOR"] as const)(
+		"hides invitation navigation from %s",
+		(role) => {
+			render(<PortalNavigation role={role} />)
+			expect(
+				screen.queryByRole("link", { name: "Invitations" }),
+			).not.toBeInTheDocument()
+		},
+	)
+
+	it("shows invitation navigation for admins", () => {
+		render(<PortalNavigation role="ADMIN" />)
+		expect(screen.getByRole("link", { name: "Invitations" })).toHaveAttribute(
+			"href",
+			"/portal/invitations",
+		)
 	})
 
 	it.each(["EDITOR", "ADMIN"] as const)(
@@ -86,7 +149,7 @@ describe("Portal sign-in and access", () => {
 		fetchSession.mockResolvedValue({ status: 401 })
 		await expect(requirePortalUser()).rejects.toThrow("redirect:/auth")
 		expect(fetchSession).toHaveBeenCalledWith(
-			new URL("https://backend.example.com/auth/me"),
+			new URL("https://dawn-analytics.com/auth/me"),
 			expect.objectContaining({
 				cache: "no-store",
 				headers: { Cookie: "__Host-dawn-session=fictional-session" },
@@ -100,7 +163,7 @@ describe("Portal sign-in and access", () => {
 			ok: true,
 			json: async () => ({
 				id: "fictional-writer",
-				email: "writer@example.com",
+				email: "writer@external.example",
 				role: "CONTRIBUTOR",
 			}),
 		})

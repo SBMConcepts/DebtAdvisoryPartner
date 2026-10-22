@@ -34,6 +34,7 @@ describe('Workspace authentication', () => {
     email: identity.email,
     role: 'CONTRIBUTOR' as const,
     disabledAt: null,
+    workspaceVerified: false,
   };
   const url = new URL(
     'https://portal.example.com/api/auth/google/callback?state=fictional-state&code=fictional-code',
@@ -46,6 +47,7 @@ describe('Workspace authentication', () => {
   let createUser: jest.Mock;
   let createSession: jest.Mock;
   let createAudit: jest.Mock;
+  let invitation: Record<string, unknown> | null;
 
   beforeEach(() => {
     process.env.PUBLIC_ORIGIN = 'https://portal.example.com';
@@ -64,6 +66,7 @@ describe('Workspace authentication', () => {
       consumedAt: null,
     };
     storedUser = null;
+    invitation = null;
     session = null;
     grant = jest.fn().mockResolvedValue({ claims: () => identity });
     createUser = jest.fn().mockImplementation((input: object) => {
@@ -97,6 +100,14 @@ describe('Workspace authentication', () => {
           }),
         },
         AuditLog: { create: createAudit },
+        ContributorInvitation: {
+          where: () => ({
+            first: async () => invitation,
+            forNoKeyUpdate: () => ({ first: async () => invitation }),
+            update: async (input: object) =>
+              invitation && Object.assign(invitation, input),
+          }),
+        },
       },
     };
     Object.assign(db, { orm });
@@ -177,6 +188,134 @@ describe('Workspace authentication', () => {
       UnauthorizedException,
     );
     expect(grant).toHaveBeenCalledTimes(1);
+  });
+
+  function inviteExternal() {
+    invitation = {
+      id: 'invite-id',
+      email: 'writer@external.example',
+      tokenHash: 'bound-hash',
+      acceptedAt: null,
+      acceptedUserId: null,
+      revokedAt: null,
+      expiresAt: Temporal.Now.instant().add({ hours: 1 }),
+    };
+    login.invitationId = 'invite-id';
+    login.invitationTokenHash = 'bound-hash';
+    grant.mockResolvedValue({
+      claims: () => ({
+        ...identity,
+        email: 'writer@external.example',
+        hd: undefined,
+      }),
+    });
+  }
+
+  it('accepts an invited external Google account as contributor and supports returning sign-in', async () => {
+    inviteExternal();
+    const result = await service.callback(url, browser);
+    expect(invitation).toMatchObject({
+      acceptedUserId: actor.id,
+    });
+    expect(invitation).toHaveProperty('acceptedAt', expect.anything());
+    expect(createUser).toHaveBeenCalledWith(
+      expect.objectContaining({ role: 'CONTRIBUTOR' }),
+    );
+    expect(createSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        workspaceVerified: false,
+        invitationId: 'invite-id',
+      }),
+    );
+    await expect(service.actor(result.token)).resolves.toMatchObject({
+      id: actor.id,
+    });
+    login.consumedAt = null;
+    login.invitationId = null;
+    await expect(service.callback(url, browser)).resolves.toHaveProperty(
+      'token',
+    );
+    expect(createUser).toHaveBeenCalledTimes(1);
+    invitation!.revokedAt = Temporal.Now.instant();
+    await expect(service.actor(result.token)).rejects.toThrow(
+      UnauthorizedException,
+    );
+    login.consumedAt = null;
+    await expect(service.callback(url, browser)).rejects.toThrow(
+      ForbiddenException,
+    );
+  });
+
+  it.each(['wrong-email', 'expired', 'revoked', 'reissued', 'accepted'])(
+    'rejects %s invitations before provisioning',
+    async (reason) => {
+      inviteExternal();
+      if (reason === 'wrong-email')
+        invitation!.email = 'other@external.example';
+      if (reason === 'expired')
+        invitation!.expiresAt = Temporal.Instant.fromEpochMilliseconds(0);
+      if (reason === 'revoked') invitation!.revokedAt = Temporal.Now.instant();
+      if (reason === 'reissued') invitation!.tokenHash = 'replacement-hash';
+      if (reason === 'accepted')
+        invitation!.acceptedAt = Temporal.Now.instant();
+      await expect(service.callback(url, browser)).rejects.toThrow(
+        ForbiddenException,
+      );
+      expect(createUser).not.toHaveBeenCalled();
+      expect(createSession).not.toHaveBeenCalled();
+    },
+  );
+
+  it('does not authorize an uninvited external identity', async () => {
+    grant.mockResolvedValue({ claims: () => ({ ...identity, hd: undefined }) });
+    await expect(service.callback(url, browser)).rejects.toThrow(
+      ForbiddenException,
+    );
+    expect(createUser).not.toHaveBeenCalled();
+  });
+
+  it('does not let a revoked external account become trusted through a later Workspace claim', async () => {
+    inviteExternal();
+    const result = await service.callback(url, browser);
+    invitation!.revokedAt = Temporal.Now.instant();
+    login.consumedAt = null;
+    login.invitationId = null;
+    login.invitationTokenHash = null;
+    grant.mockResolvedValue({
+      claims: () => ({
+        ...identity,
+        email: 'writer@external.example',
+        hd: domain,
+      }),
+    });
+    await expect(service.callback(url, browser)).rejects.toThrow(
+      ForbiddenException,
+    );
+    await expect(service.actor(result.token)).rejects.toThrow(
+      UnauthorizedException,
+    );
+  });
+
+  it('keeps an invitation-bound session revocable even when the Google identity has the Workspace hosted-domain claim', async () => {
+    inviteExternal();
+    grant.mockResolvedValue({
+      claims: () => ({
+        ...identity,
+        email: 'writer@external.example',
+        hd: domain,
+      }),
+    });
+    const result = await service.callback(url, browser);
+    expect(createSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        workspaceVerified: false,
+        invitationId: 'invite-id',
+      }),
+    );
+    invitation!.revokedAt = Temporal.Now.instant();
+    await expect(service.actor(result.token)).rejects.toThrow(
+      UnauthorizedException,
+    );
   });
 
   it('rejects expired login transactions', async () => {

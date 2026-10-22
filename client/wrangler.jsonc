@@ -16,7 +16,4 @@
 			"service": "dawn-analytics-platform-web",
 		},
 	],
-	"vars": {
-		"API_ORIGIN": "https://www.dawn-analytics.com",
-	},
 }

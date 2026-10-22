@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -7,11 +8,13 @@ import { Temporal } from 'temporal-polyfill';
 import { db } from '../../prisma/db';
 import {
   assertSessionActive,
+  assertPendingInvitation,
   authSettings,
   hashToken,
+  googleIdentity,
+  normalizedEmail,
   portalReturnPath,
   randomToken,
-  workspaceIdentity,
 } from './auth-policy';
 
 @Injectable()
@@ -40,7 +43,13 @@ export class AuthService {
     return { client, configuration: await this.configuration };
   }
 
-  async start(returnTo: unknown) {
+  async start(returnTo: unknown, invitationToken?: string) {
+    const invitation = invitationToken
+      ? await db.orm.public.ContributorInvitation.where({
+          tokenHash: hashToken(invitationToken),
+        }).first()
+      : null;
+    if (invitationToken) assertPendingInvitation(invitation);
     const { client, configuration } = await this.oidc();
     const settings = authSettings();
     const state = randomToken();
@@ -54,6 +63,8 @@ export class AuthService {
       verifier,
       returnTo: portalReturnPath(returnTo),
       expiresAt: Temporal.Now.instant().add({ minutes: 10 }),
+      invitationId: invitation?.id,
+      invitationTokenHash: invitation?.tokenHash,
     });
     const url = client.buildAuthorizationUrl(configuration, {
       redirect_uri: settings.redirect,
@@ -63,7 +74,6 @@ export class AuthService {
       nonce,
       code_challenge: await client.calculatePKCECodeChallenge(verifier),
       code_challenge_method: 'S256',
-      hd: settings.domain,
       prompt: 'select_account',
     });
     return { browser, url: url.href };
@@ -99,13 +109,72 @@ export class AuthService {
     });
     const claims = tokens.claims();
     if (!claims) throw new UnauthorizedException('Missing identity token');
-    const identity = workspaceIdentity(claims, authSettings().domain);
+    const identity = googleIdentity(claims);
+    const workspaceClaimVerified = claims.hd === authSettings().domain;
     const token = randomToken();
     const expiresAt = Temporal.Now.instant().add({ hours: 8 });
     await db.transaction(async (transaction) => {
       let user = await transaction.orm.public.User.where({
         authUserId: identity.authUserId,
       }).first();
+      const workspaceVerified =
+        workspaceClaimVerified &&
+        (!login.invitationId || Boolean(user?.workspaceVerified));
+      let invitationId: string | undefined;
+      let acceptedInvitation;
+      if (login.invitationId) {
+        const invitation =
+          await transaction.orm.public.ContributorInvitation.where({
+            id: login.invitationId,
+          })
+            .forNoKeyUpdate()
+            .first();
+        assertPendingInvitation(invitation);
+        if (
+          !invitation ||
+          invitation.tokenHash !== login.invitationTokenHash ||
+          invitation.email !== identity.email
+        ) {
+          throw new ForbiddenException('Invitation is unavailable');
+        }
+        invitationId = invitation.id;
+      } else if (user?.workspaceVerified && !workspaceVerified) {
+        throw new ForbiddenException('A managed Workspace account is required');
+      } else if (user && !user.workspaceVerified) {
+        acceptedInvitation =
+          await transaction.orm.public.ContributorInvitation.where({
+            acceptedUserId: user.id,
+          })
+            .forNoKeyUpdate()
+            .first();
+        if (
+          acceptedInvitation &&
+          (!acceptedInvitation.acceptedAt ||
+            acceptedInvitation.revokedAt ||
+            acceptedInvitation.email !== identity.email)
+        ) {
+          throw new ForbiddenException('Contributor access has been revoked');
+        }
+        if (acceptedInvitation) invitationId = acceptedInvitation.id;
+        else if (!workspaceVerified)
+          throw new ForbiddenException('An invitation is required');
+      } else if (!workspaceVerified && !user?.workspaceVerified) {
+        acceptedInvitation = user
+          ? await transaction.orm.public.ContributorInvitation.where({
+              acceptedUserId: user.id,
+            })
+              .forNoKeyUpdate()
+              .first()
+          : null;
+        if (
+          !acceptedInvitation?.acceptedAt ||
+          acceptedInvitation.revokedAt ||
+          acceptedInvitation.email !== identity.email
+        ) {
+          throw new ForbiddenException('An invitation is required');
+        }
+        invitationId = acceptedInvitation.id;
+      }
       if (!user) {
         if (
           await transaction.orm.public.User.where({
@@ -119,10 +188,30 @@ export class AuthService {
         user = await transaction.orm.public.User.create({
           ...identity,
           role: 'CONTRIBUTOR',
+          workspaceVerified: workspaceVerified && !login.invitationId,
         });
       }
       if (user.disabledAt)
         throw new UnauthorizedException('Account is disabled');
+      if (workspaceVerified && !user.workspaceVerified && !acceptedInvitation) {
+        await transaction.orm.public.User.where({ id: user.id }).update({
+          workspaceVerified: true,
+        });
+      }
+      if (login.invitationId) {
+        await transaction.orm.public.ContributorInvitation.where({
+          id: login.invitationId,
+        }).update({
+          acceptedAt: Temporal.Now.instant(),
+          acceptedUserId: user.id,
+        });
+        await transaction.orm.public.AuditLog.create({
+          actorId: user.id,
+          action: 'INVITATION_ACCEPTED',
+          entity: 'ContributorInvitation',
+          entityId: login.invitationId,
+        });
+      }
       if (previousSession) {
         await transaction.orm.public.AuthSession.where({
           tokenHash: hashToken(previousSession),
@@ -132,6 +221,8 @@ export class AuthService {
         tokenHash: hashToken(token),
         userId: user.id,
         expiresAt,
+        workspaceVerified,
+        invitationId: workspaceVerified ? null : invitationId,
       });
       await transaction.orm.public.AuditLog.create({
         actorId: user.id,
@@ -157,6 +248,21 @@ export class AuthService {
     const user = await db.orm.public.User.where({ id: session.userId }).first();
     if (!user) throw new UnauthorizedException('Sign in required');
     assertSessionActive(session, user.disabledAt);
+    if (!session.workspaceVerified) {
+      const invitation = session.invitationId
+        ? await db.orm.public.ContributorInvitation.where({
+            id: session.invitationId,
+          }).first()
+        : null;
+      if (
+        !invitation?.acceptedAt ||
+        invitation.revokedAt ||
+        invitation.acceptedUserId !== user.id ||
+        invitation.email !== normalizedEmail(user.email)
+      ) {
+        throw new UnauthorizedException('Contributor access has been revoked');
+      }
+    }
     return { id: user.id, email: user.email, role: user.role };
   }
 

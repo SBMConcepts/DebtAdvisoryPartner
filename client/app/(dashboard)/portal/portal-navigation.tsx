@@ -9,6 +9,7 @@ const items = [
 	{ href: "/portal/article", label: "Write article" },
 	{ href: "/portal/resource", label: "Upload resource" },
 	{ href: "/portal/review", label: "Review queue" },
+	{ href: "/portal/invitations", label: "Invitations" },
 ]
 
 export function PortalNavigation({ role }: { role: PortalRole }) {
@@ -18,7 +19,9 @@ export function PortalNavigation({ role }: { role: PortalRole }) {
 		<nav className="portal-navigation" aria-label="Contributor portal">
 			{items
 				.filter(
-					(item) => item.href !== "/portal/review" || role !== "CONTRIBUTOR",
+					(item) =>
+						(item.href !== "/portal/review" || role !== "CONTRIBUTOR") &&
+						(item.href !== "/portal/invitations" || role === "ADMIN"),
 				)
 				.map((item) => {
 					const active =

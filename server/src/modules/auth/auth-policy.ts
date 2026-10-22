@@ -45,6 +45,48 @@ export function workspaceIdentity(
   };
 }
 
+export function normalizedEmail(email: string) {
+  return email.trim().toLowerCase();
+}
+
+export function googleIdentity(claims: Record<string, unknown>) {
+  if (
+    claims.email_verified !== true ||
+    typeof claims.sub !== 'string' ||
+    !claims.sub ||
+    typeof claims.email !== 'string' ||
+    !claims.email.trim()
+  ) {
+    throw new ForbiddenException('A verified Google account is required');
+  }
+  return {
+    authUserId: claims.sub,
+    email: normalizedEmail(claims.email),
+    firstName: typeof claims.given_name === 'string' ? claims.given_name : '',
+    lastName: typeof claims.family_name === 'string' ? claims.family_name : '',
+  };
+}
+
+export function assertPendingInvitation(
+  invitation:
+    | {
+        expiresAt: Temporal.Instant;
+        acceptedAt: Temporal.Instant | null;
+        revokedAt: Temporal.Instant | null;
+      }
+    | null
+    | undefined,
+) {
+  if (
+    !invitation ||
+    invitation.revokedAt ||
+    invitation.acceptedAt ||
+    invitation.expiresAt.epochMilliseconds <= Date.now()
+  ) {
+    throw new ForbiddenException('Invitation is unavailable');
+  }
+}
+
 export function assertSessionActive(
   session: {
     expiresAt: Temporal.Instant;

@@ -51,6 +51,7 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 - `AUTH_API_ORIGIN` must use HTTPS except for `localhost` in development.
 - Client components call the API through `portalApi()` in `lib/api.ts`, which only allows `/api/*` paths, sends same-origin credentials and raises `SessionExpiredError` on 401.
 - In development, `next.config.ts` rewrites `/api/:path*` to the NestJS server at `AUTH_API_ORIGIN`.
+- In production, `app/api/[...path]/route.ts` forwards `/api/*` to that same backend setting, preserving OAuth redirects and session cookies without caching. Missing or unsafe backend origins are rejected.
 
 ## 🚀 Development Setup
 
@@ -91,4 +92,8 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 
 ## ☁️ Deployment
 
-The app is deployed to Cloudflare Workers using `@opennextjs/cloudflare`. `wrangler.jsonc` defines the Worker (`dawn-analytics-platform-web`), the `ASSETS` binding, a `WORKER_SELF_REFERENCE` service binding for caching, and the `API_ORIGIN` var. Static `_next/static/*` assets are served with immutable cache headers via `public/_headers`.
+The app is deployed to Cloudflare Workers using `@opennextjs/cloudflare`. `wrangler.jsonc` defines the Worker (`dawn-analytics-platform-web`), the `ASSETS` binding, and a `WORKER_SELF_REFERENCE` service binding for caching. Static `_next/static/*` assets are served with immutable cache headers via `public/_headers`.
+
+Set the server-only `AUTH_API_ORIGIN` deployment variable to the reachable HTTPS Nest origin, without `/api`. Never point it at the public website or frontend Worker. No separate proxy Worker or `API_ORIGIN` variable is needed. Both roles use `/auth` and `/portal`; editors and admins additionally access `/portal/review`.
+
+See [Workspace authentication setup](../server/authentication.md#google-workspace-and-cloudflare-setup) for Google Workspace verification, OAuth callback registration, Cloudflare configuration, and role provisioning. Deployment and external account configuration must be completed by an authorized operator.

@@ -1,6 +1,22 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react"
+import { useSearchParams } from "next/navigation"
+import Link from "next/link"
+import { Save, Send } from "lucide-react"
+import { portalApi, SessionExpiredError } from "@/lib/api"
+
+type Article = {
+	id: string
+	revision: number
+	status: string
+	type: string
+	title: string
+	slug: string
+	summary: string
+	category: string
+	articleBody: string[]
+}
 
 const categories = [
 	"Strategy",
@@ -26,12 +42,36 @@ function readTimeFor(body: string) {
 }
 
 export default function ArticleEditorPage() {
+	return (
+		<Suspense fallback={<p role="status">Loading article...</p>}>
+			<ArticleRoute />
+		</Suspense>
+	)
+}
+
+function ArticleRoute() {
+	const params = useSearchParams()
+	const id = params.get("id") ?? undefined
+	return <ArticleEditor key={id ?? "new"} submissionId={id} />
+}
+
+function ArticleEditor({ submissionId }: { submissionId?: string }) {
 	const [title, setTitle] = useState("")
 	const [summary, setSummary] = useState("")
 	const [category, setCategory] = useState(categories[0])
 	const [body, setBody] = useState("")
 	const [tab, setTab] = useState<EditorTab>("write")
 	const [notice, setNotice] = useState("")
+	const [draft, setDraft] = useState<Article | null>(null)
+	const [loading, setLoading] = useState(Boolean(submissionId))
+	const [loadFailed, setLoadFailed] = useState(false)
+	const [busy, setBusy] = useState(false)
+	const [expired, setExpired] = useState(false)
+	const [dirty, setDirty] = useState(false)
+	const pending = useRef(false)
+	const editable =
+		!draft || draft.status === "DRAFT" || draft.status === "CHANGES_REQUESTED"
+	const disabled = loading || loadFailed || busy || !editable
 	const slug = slugFor(title)
 	const words = body.trim().split(/\s+/).filter(Boolean).length
 	const paragraphs = body
@@ -39,8 +79,74 @@ export default function ArticleEditorPage() {
 		.map((paragraph) => paragraph.trim())
 		.filter(Boolean)
 
-	function handleSubmit(event: FormEvent<HTMLFormElement>) {
-		event.preventDefault()
+	useEffect(() => {
+		if (!submissionId) return
+		let active = true
+		portalApi<Article>(
+			`/api/editorial/submissions/${encodeURIComponent(submissionId)}`,
+		)
+			.then((article) => {
+				if (!active) return
+				if (article.type !== "ARTICLE")
+					throw new Error("This submission is not an article.")
+				setDraft(article)
+				setTitle(article.title)
+				setSummary(article.summary)
+				setCategory(article.category)
+				setBody(article.articleBody.join("\n\n"))
+			})
+			.catch((error: unknown) => {
+				if (active) {
+					report(error)
+					setLoadFailed(true)
+				}
+			})
+			.finally(() => {
+				if (active) setLoading(false)
+			})
+		return () => {
+			active = false
+		}
+	}, [submissionId])
+
+	useEffect(() => {
+		if (!dirty) return
+		function beforeUnload(event: BeforeUnloadEvent) {
+			event.preventDefault()
+			event.returnValue = ""
+		}
+		function beforeNavigate(event: MouseEvent) {
+			const anchor =
+				event.target instanceof Element ? event.target.closest("a") : null
+			if (
+				anchor &&
+				!anchor.target &&
+				anchor.href !== window.location.href &&
+				!window.confirm("Leave this article and discard unsaved changes?")
+			) {
+				event.preventDefault()
+				event.stopPropagation()
+			}
+		}
+		window.addEventListener("beforeunload", beforeUnload)
+		document.addEventListener("click", beforeNavigate, true)
+		return () => {
+			window.removeEventListener("beforeunload", beforeUnload)
+			document.removeEventListener("click", beforeNavigate, true)
+		}
+	}, [dirty])
+
+	function report(error: unknown) {
+		setExpired(error instanceof SessionExpiredError)
+		setNotice(
+			error instanceof Error ?
+				error.message
+			:	"Article could not be saved. Your edits have been kept.",
+		)
+	}
+
+	async function save(submit: boolean) {
+		if (pending.current || disabled) return
 		setNotice("")
 
 		if (title.trim().length < 8) {
@@ -51,7 +157,7 @@ export default function ArticleEditorPage() {
 			setNotice("Add a summary of at least 20 characters.")
 			return
 		}
-		if (body.trim().length < 200) {
+		if (submit && body.trim().length < 200) {
 			setNotice("Add at least 200 characters before submitting for review.")
 			return
 		}
@@ -59,21 +165,92 @@ export default function ArticleEditorPage() {
 			setNotice("Use a title that can create a URL-friendly slug.")
 			return
 		}
+		if (
+			!paragraphs.length ||
+			paragraphs.length > 500 ||
+			paragraphs.some((paragraph) => paragraph.length > 20000)
+		) {
+			setNotice(
+				"Add a body with 1 to 500 paragraphs, each no longer than 20,000 characters.",
+			)
+			return
+		}
+		pending.current = true
+		setBusy(true)
+		try {
+			const input = {
+				type: "ARTICLE",
+				title: title.trim(),
+				slug,
+				summary: summary.trim(),
+				category,
+				articleBody: paragraphs,
+			}
+			let saved = await portalApi<Article>(
+				draft ?
+					`/api/editorial/submissions/${encodeURIComponent(draft.id)}`
+				:	"/api/editorial/articles",
+				{
+					method: draft ? "PATCH" : "POST",
+					body: JSON.stringify(
+						draft ? { ...input, revision: draft.revision } : input,
+					),
+				},
+			)
+			setDraft(saved)
+			setDirty(false)
+			if (submit) {
+				saved = await portalApi<Article>(
+					`/api/editorial/submissions/${encodeURIComponent(saved.id)}/submit`,
+					{
+						method: "POST",
+						body: JSON.stringify({ revision: saved.revision }),
+					},
+				)
+				setDraft(saved)
+			}
+			setExpired(false)
+			setNotice(submit ? "Article submitted for review." : "Draft saved.")
+			if (!submissionId)
+				window.history.replaceState(
+					null,
+					"",
+					`/portal/article?id=${encodeURIComponent(saved.id)}`,
+				)
+		} catch (error) {
+			report(error)
+		} finally {
+			pending.current = false
+			setBusy(false)
+		}
+	}
 
-		setNotice(
-			`Draft ready: ${paragraphs.length} paragraphs, ${Math.max(1, Math.ceil(words / 200))} minute read, slug ${slug}. Saving and submission require the editorial API.`,
-		)
+	function handleSubmit(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault()
+		void save(true)
 	}
 
 	return (
 		<div className="portal-editor-layout">
-			<form className="portal-form" onSubmit={handleSubmit} noValidate>
+			<form
+				className="portal-form"
+				onSubmit={handleSubmit}
+				onChange={() => setDirty(true)}
+				noValidate
+				aria-busy={busy || loading}>
 				<div className="portal-page-heading">
 					<div>
 						<h2>Write an article</h2>
 						<p>Use plain language and practical South African context.</p>
 					</div>
 				</div>
+				{loading && <p role="status">Loading article...</p>}
+				{draft && (
+					<p>
+						Status: {draft.status.toLowerCase().replaceAll("_", " ")} | Revision{" "}
+						{draft.revision}
+					</p>
+				)}
 
 				<label className="portal-form__field">
 					Title
@@ -81,6 +258,7 @@ export default function ArticleEditorPage() {
 						value={title}
 						onChange={(event) => setTitle(event.target.value)}
 						maxLength={140}
+						disabled={disabled}
 						aria-describedby="article-title-limit"
 					/>
 					<span id="article-title-limit">{title.length}/140</span>
@@ -101,6 +279,7 @@ export default function ArticleEditorPage() {
 						value={summary}
 						onChange={(event) => setSummary(event.target.value)}
 						maxLength={300}
+						disabled={disabled}
 						aria-describedby="article-summary-limit"
 					/>
 					<span id="article-summary-limit">{summary.length}/300</span>
@@ -109,6 +288,7 @@ export default function ArticleEditorPage() {
 				<label className="portal-form__field">
 					Category
 					<select
+						disabled={disabled}
 						value={category}
 						onChange={(event) => setCategory(event.target.value)}>
 						{categories.map((item) => (
@@ -150,6 +330,7 @@ export default function ArticleEditorPage() {
 							aria-label="Article body"
 							placeholder="Start writing your article here."
 							value={body}
+							disabled={disabled}
 							onChange={(event) => setBody(event.target.value)}
 						/>
 					:	<div className="portal-form__preview" role="tabpanel">
@@ -163,20 +344,31 @@ export default function ArticleEditorPage() {
 						{notice}
 					</p>
 				)}
+				{expired && (
+					<Link
+						href="/auth"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="portal-button">
+						Sign in again (new tab)
+					</Link>
+				)}
+				{draft && (
+					<Link href={`/portal/article?id=${encodeURIComponent(draft.id)}`}>
+						Saved article
+					</Link>
+				)}
 
 				<div className="portal-form__actions">
 					<button
 						className="portal-button portal-button--secondary"
 						type="button"
-						onClick={() =>
-							setNotice(
-								"Draft saving requires an authenticated editorial API connection.",
-							)
-						}>
-						Save draft
+						disabled={disabled}
+						onClick={() => save(false)}>
+						<Save size={18} aria-hidden="true" /> Save draft
 					</button>
-					<button className="portal-button" type="submit">
-						Submit for review
+					<button className="portal-button" type="submit" disabled={disabled}>
+						<Send size={18} aria-hidden="true" /> Submit for review
 					</button>
 				</div>
 			</form>

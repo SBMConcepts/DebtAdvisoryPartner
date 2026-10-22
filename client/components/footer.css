@@ -234,6 +234,53 @@
 	color: var(--colour-accent);
 }
 
+.site-footer__portal-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	max-width: 100%;
+	margin-top: 0.75rem;
+	padding: 0.5rem;
+	border: 1px solid var(--colour-border);
+	border-radius: 4px;
+	color: var(--colour-foreground);
+	font-size: 0.875rem;
+	line-height: 1.4;
+	white-space: normal;
+	text-decoration: none;
+}
+
+.site-footer__portal-link svg {
+	flex-shrink: 0;
+}
+
+.site-footer__portal-link:hover {
+	border-color: var(--colour-accent);
+}
+
+.site-footer__portal-link:focus-visible {
+	outline: 2px solid var(--colour-accent);
+	outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+	.site-footer-container {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+		padding-inline: 1rem;
+	}
+
+	.site-footer__navigation {
+		flex-wrap: wrap;
+	}
+
+	.site-footer__section-list {
+		min-width: 0;
+		flex: 1 1 120px;
+	}
+}
+
 .site-footer__bottom {
 	border-top-width: 1px;
 	border-top-style: solid;

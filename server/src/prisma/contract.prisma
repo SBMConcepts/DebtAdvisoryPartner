@@ -79,6 +79,7 @@ model User {
   passwordHash    String?
   role            Role      @default(CONTRIBUTOR)
   disabledAt      DateTime?
+  workspaceVerified Boolean @default(false)
   firstName       String
   lastName        String
   phone           String?
@@ -93,6 +94,8 @@ model User {
   payments        Payment[]
   auditLogs       AuditLog[]
   sessions        AuthSession[]
+  invitationsCreated ContributorInvitation[] @relation("InvitationCreator")
+  invitationsAccepted ContributorInvitation[] @relation("InvitationRecipient")
   editorialSubmissions EditorialSubmission[] @relation("EditorialAuthor")
   editorialReviews     EditorialReview[]     @relation("EditorialReviewer")
   editorialAuditEvents EditorialAuditEvent[] @relation("EditorialAuditActor")
@@ -105,8 +108,11 @@ model AuthSession {
   userId      String
   expiresAt   DateTime
   revokedAt   DateTime?
+  workspaceVerified Boolean @default(false)
+  invitationId String?
   createdAt   temporal.createdAt()
   user        User     @relation(fields: [userId], references: [id])
+  invitation  ContributorInvitation? @relation(fields: [invitationId], references: [id])
   @@index([userId])
   @@map("authSession")
 }
@@ -120,8 +126,29 @@ model OAuthLogin {
   returnTo    String
   expiresAt   DateTime
   consumedAt  DateTime?
+  invitationId String?
+  invitationTokenHash String?
+  invitation ContributorInvitation? @relation(fields: [invitationId], references: [id])
   createdAt   temporal.createdAt()
   @@map("oauthLogin")
+}
+
+model ContributorInvitation {
+  id             String @id @default(uuid())
+  email          String @unique
+  tokenHash      String @unique
+  createdById    String
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  acceptedUserId String?
+  revokedAt      DateTime?
+  createdAt      temporal.createdAt()
+  createdBy      User @relation("InvitationCreator", fields: [createdById], references: [id])
+  acceptedUser   User? @relation("InvitationRecipient", fields: [acceptedUserId], references: [id])
+  logins         OAuthLogin[]
+  sessions       AuthSession[]
+  @@index([acceptedUserId])
+  @@map("contributorInvitation")
 }
 
 model Case {

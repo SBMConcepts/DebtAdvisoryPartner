@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { Temporal } from 'temporal-polyfill';
 import { db } from '../../prisma/db';
+import { isUniqueViolation } from '../../prisma/errors';
 import {
   canAuthorEditorialContent,
   canPublishEditorialContent,
@@ -76,35 +77,88 @@ export class EditorialService {
 
     this.assertDraftShape(input);
 
-    return db.transaction(async (transaction) => {
-      const submission =
-        await transaction.orm.public.EditorialSubmission.create({
-          authorId: actor.id,
-          type: input.type,
+    return db
+      .transaction(async (transaction) => {
+        const submission =
+          await transaction.orm.public.EditorialSubmission.create({
+            authorId: actor.id,
+            type: input.type,
+            title: input.title,
+            slug: input.slug,
+            summary: input.summary,
+            category: input.category,
+            articleBody: input.articleBody,
+            readTimeMinutes:
+              input.type === 'ARTICLE'
+                ? this.readTime(input.articleBody!)
+                : input.readTimeMinutes,
+            resourceType: input.resourceType,
+            stagingStorageKey: input.stagingStorageKey,
+            originalFileName: input.originalFileName,
+            mimeType: input.mimeType,
+            sizeBytes: input.sizeBytes,
+          });
+
+        await transaction.orm.public.EditorialAuditEvent.create({
+          submissionId: submission.id,
+          actorId: actor.id,
+          action: 'CREATED',
+        });
+
+        return submission;
+      })
+      .catch((error: unknown) => this.draftError(error));
+  }
+
+  async updateDraft(
+    actor: EditorialActor,
+    submissionId: string,
+    input: CreateEditorialDraftInput & { revision: number },
+  ) {
+    this.assertDraftShape(input);
+    return db
+      .transaction(async (transaction) => {
+        const submission = await this.lockSubmission(transaction, submissionId);
+        this.assertAuthor(actor, submission.authorId);
+        if (
+          submission.type !== 'ARTICLE' ||
+          input.type !== 'ARTICLE' ||
+          !canSubmitForReview(submission.status)
+        ) {
+          throw new ConflictException(
+            'Only editable article drafts can be changed',
+          );
+        }
+        if (submission.revision !== input.revision)
+          throw new ConflictException('Draft has changed');
+        await transaction.orm.public.EditorialSubmission.where({
+          id: submissionId,
+        }).update({
           title: input.title,
           slug: input.slug,
           summary: input.summary,
           category: input.category,
           articleBody: input.articleBody,
-          readTimeMinutes: input.readTimeMinutes,
-          resourceType: input.resourceType,
-          stagingStorageKey: input.stagingStorageKey,
-          originalFileName: input.originalFileName,
-          mimeType: input.mimeType,
-          sizeBytes: input.sizeBytes,
+          readTimeMinutes: this.readTime(input.articleBody!),
+          revision: submission.revision + 1,
         });
-
-      await transaction.orm.public.EditorialAuditEvent.create({
-        submissionId: submission.id,
-        actorId: actor.id,
-        action: 'CREATED',
-      });
-
-      return submission;
-    });
+        await transaction.orm.public.EditorialAuditEvent.create({
+          submissionId,
+          actorId: actor.id,
+          action: 'UPDATED',
+        });
+        return transaction.orm.public.EditorialSubmission.where({
+          id: submissionId,
+        }).first();
+      })
+      .catch((error: unknown) => this.draftError(error));
   }
 
-  async submitForReview(actor: EditorialActor, submissionId: string) {
+  async submitForReview(
+    actor: EditorialActor,
+    submissionId: string,
+    revision?: number,
+  ) {
     return db.transaction(async (transaction) => {
       const submission = await this.lockSubmission(transaction, submissionId);
       this.assertAuthor(actor, submission.authorId);
@@ -112,12 +166,28 @@ export class EditorialService {
       if (!canSubmitForReview(submission.status)) {
         throw new ConflictException('Only editable drafts can be submitted');
       }
+      if (revision !== undefined && revision !== submission.revision) {
+        throw new ConflictException('Draft has changed');
+      }
+      if (submission.type === 'ARTICLE') {
+        const paragraphs = submission.articleBody;
+        if (
+          !Array.isArray(paragraphs) ||
+          !paragraphs.every((item) => typeof item === 'string') ||
+          paragraphs.join('\n\n').trim().length < 200
+        ) {
+          throw new ConflictException(
+            'Articles require at least 200 characters before submission',
+          );
+        }
+      }
 
-      const updated = await transaction.orm.public.EditorialSubmission.where({
+      await transaction.orm.public.EditorialSubmission.where({
         id: submissionId,
       }).update({
         status: 'SUBMITTED',
         submittedAt: Temporal.Now.instant(),
+        revision: submission.revision + 1,
       });
 
       await transaction.orm.public.EditorialAuditEvent.create({
@@ -126,8 +196,25 @@ export class EditorialService {
         action: 'SUBMITTED',
       });
 
-      return updated;
+      return transaction.orm.public.EditorialSubmission.where({
+        id: submissionId,
+      }).first();
     });
+  }
+
+  private readTime(paragraphs: string[]) {
+    return Math.max(
+      1,
+      Math.ceil(
+        paragraphs.join(' ').trim().split(/\s+/).filter(Boolean).length / 200,
+      ),
+    );
+  }
+
+  private draftError(error: unknown): never {
+    if (isUniqueViolation(error))
+      throw new ConflictException('This article slug is already in use');
+    throw error;
   }
 
   async review(

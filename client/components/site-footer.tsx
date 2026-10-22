@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
+import { LogIn } from "lucide-react"
 import "./footer.css"
 
 import BrandFull from "../public/dawn_analytics_logo.png"
@@ -63,6 +64,12 @@ export function SiteFooter() {
 								<a href="/support" className="site-footer__section-link">
 									Support
 								</a>
+							</li>
+							<li className="site-footer__section-item">
+								<Link href="/auth" className="site-footer__portal-link">
+									<LogIn size={18} aria-hidden="true" />
+									<span>Editor / Contributor login</span>
+								</Link>
 							</li>
 						</ul>
 						<ul className="site-footer__section-list">

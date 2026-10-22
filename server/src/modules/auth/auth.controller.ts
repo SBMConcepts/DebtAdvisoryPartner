@@ -1,5 +1,7 @@
 import {
   Controller,
+  Body,
+  ForbiddenException,
   Get,
   Post,
   Query,
@@ -8,15 +10,23 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import { Matches } from 'class-validator';
+import { AuthRateLimitGuard } from './auth-rate-limit.guard';
 import { AuthService } from './auth.service';
 import { AuthGuard, CurrentActor } from './auth.guard';
 import { authSettings, type AuthActor } from './auth-policy';
+
+export class InvitedLoginDto {
+  @Matches(/^[a-zA-Z0-9_-]{43}$/)
+  token: string;
+}
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
   @Get('google/start')
+  @UseGuards(AuthRateLimitGuard)
   async start(@Query('returnTo') returnTo: unknown, @Res() response: Response) {
     response.setHeader('Cache-Control', 'no-store');
     const settings = authSettings();
@@ -31,7 +41,34 @@ export class AuthController {
     response.redirect(login.url);
   }
 
+  @Post('google/start-invited')
+  @UseGuards(AuthRateLimitGuard)
+  async invitedStart(
+    @Body() input: InvitedLoginDto,
+    @Req() request: Request,
+    @Res() response: Response,
+  ) {
+    const settings = authSettings();
+    if (
+      request.get('origin') !== settings.origin ||
+      !request.is('application/json')
+    ) {
+      throw new ForbiddenException('Invalid request origin or content type');
+    }
+    const login = await this.auth.start('/portal', input.token);
+    response.setHeader('Cache-Control', 'no-store');
+    response.cookie(settings.loginCookie, login.browser, {
+      httpOnly: true,
+      secure: settings.secure,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 10 * 60 * 1000,
+    });
+    response.json({ url: login.url });
+  }
+
   @Get('google/callback')
+  @UseGuards(AuthRateLimitGuard)
   async callback(@Req() request: Request, @Res() response: Response) {
     const settings = authSettings();
     response.setHeader('Cache-Control', 'no-store');

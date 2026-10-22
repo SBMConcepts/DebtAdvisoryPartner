@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import {
   IsArray,
   IsIn,
@@ -9,6 +17,8 @@ import {
   MaxLength,
   ArrayMinSize,
   ArrayMaxSize,
+  IsInt,
+  Min,
 } from 'class-validator';
 import { AuthGuard, CurrentActor, Roles } from '../auth/auth.guard';
 import type { AuthActor } from '../auth/auth-policy';
@@ -52,6 +62,19 @@ export class ReviewDto {
   notes?: string;
 }
 
+export class UpdateArticleDraftDto extends ArticleDraftDto {
+  @IsInt()
+  @Min(1)
+  revision: number;
+}
+
+export class SubmitArticleDto {
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  revision?: number;
+}
+
 @Controller('editorial')
 @UseGuards(AuthGuard)
 export class EditorialController {
@@ -79,8 +102,21 @@ export class EditorialController {
   }
 
   @Post('submissions/:id/submit')
-  submit(@CurrentActor() actor: AuthActor, @Param('id') id: string) {
-    return this.editorial.submitForReview(actor, id);
+  submit(
+    @CurrentActor() actor: AuthActor,
+    @Param('id') id: string,
+    @Body() input: SubmitArticleDto,
+  ) {
+    return this.editorial.submitForReview(actor, id, input.revision);
+  }
+
+  @Patch('submissions/:id')
+  update(
+    @CurrentActor() actor: AuthActor,
+    @Param('id') id: string,
+    @Body() input: UpdateArticleDraftDto,
+  ) {
+    return this.editorial.updateDraft(actor, id, input);
   }
 
   @Post('submissions/:id/review')

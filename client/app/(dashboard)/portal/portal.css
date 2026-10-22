@@ -131,6 +131,7 @@
 
 .portal-button {
 	display: inline-flex;
+	gap: 8px;
 	min-height: 42px;
 	align-items: center;
 	justify-content: center;
@@ -144,6 +145,46 @@
 	color: var(--colour-background-primary-500);
 	text-decoration: none;
 	cursor: pointer;
+}
+
+.portal-button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.portal-invitations {
+	margin-block: 24px;
+}
+
+.portal-invitations__link {
+	display: flex;
+	align-items: end;
+	gap: 8px;
+}
+
+.portal-invitations__link label {
+	flex: 1;
+	min-width: 0;
+}
+
+.portal-table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	margin-top: 24px;
+}
+
+.portal-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+	font-size: 14px;
+}
+
+.portal-table th,
+.portal-table td {
+	padding: 12px;
+	border-bottom: 1px solid var(--colour-line-500);
+	overflow-wrap: anywhere;
 }
 
 .portal-button:hover {
