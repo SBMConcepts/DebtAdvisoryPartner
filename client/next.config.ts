@@ -4,7 +4,7 @@ import path from "path"
 const nextConfig: NextConfig = {
 	async rewrites() {
 		const origin = process.env.AUTH_API_ORIGIN
-		if (process.env.NODE_ENV !== "development" || !origin) return []
+		if (process.env.NODE_ENV !== "production" || !origin) return []
 		const upstream = new URL(origin)
 		if (upstream.hostname === "www.dawn-analytics.com") {
 			throw new Error(
