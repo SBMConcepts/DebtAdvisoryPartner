@@ -51,7 +51,7 @@ npm run typecheck --workspace client
 
 Rotate any database or OAuth secrets previously shared in chat before deploying. Keep environment files out of Git. No credentials were copied into this document.
 
-Use [server/.env.example](.env.example) as the local, non-secret template. Set values on the Nest deployment through its secret/configuration manager; never commit a populated environment file:
+Use [server/.env.local](.env.local) as the local, non-secret template. Set values on the Nest deployment through its secret/configuration manager; never commit a populated environment file:
 
 ```dotenv
 GOOGLE_CLIENT_ID=<OAuth client ID from the Google Cloud project>
