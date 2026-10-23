@@ -26,7 +26,7 @@ export default function ArticlesPage() {
 			<section className="articles-page__articles">
 				{feature && (
 					<Link
-						href={`/articles/${feature.slug}`}
+						href={`/blog/${feature.slug}`}
 						className="articles-page__feature">
 						<img
 							src={articleImages[feature.slug].src}
@@ -68,7 +68,7 @@ export default function ArticlesPage() {
 					{rest.map((a) => (
 						<Link
 							key={a.slug}
-							href={`/articles/${a.slug}`}
+							href={`/blog/${a.slug}`}
 							className="articles-page__card">
 							<img
 								src={articleImages[a.slug].src}

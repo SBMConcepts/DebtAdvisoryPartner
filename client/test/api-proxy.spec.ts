@@ -7,7 +7,7 @@ describe("same-origin API proxy", () => {
 	const fetchMock = jest.fn()
 
 	beforeEach(() => {
-		process.env.AUTH_API_ORIGIN = "https://nest.example.com"
+		process.env.AUTH_API_ORIGIN = "https://api.example.test"
 		global.fetch = fetchMock
 		fetchMock.mockReset()
 	})
@@ -36,7 +36,7 @@ describe("same-origin API proxy", () => {
 		)
 		const [url, options] = fetchMock.mock.calls[0]
 		expect(url.href).toBe(
-			"https://nest.example.com/auth/google/callback?code=abc&state=xyz",
+			"https://api.example.test/auth/google/callback?code=abc&state=xyz",
 		)
 		expect(options.redirect).toBe("manual")
 		expect(options.headers.get("cookie")).toBe("login=browser")
@@ -66,10 +66,10 @@ describe("same-origin API proxy", () => {
 	})
 
 	it.each([
+		"https://api.example.test/path",
 		"https://www.dawn-analytics.com",
-		"https://dawn-analytics.com",
-		"https://nest.example.com/api",
-		"http://nest.example.com",
+		"https://www.dawn-analytics.com/api",
+		"http://www.dawn-analytics.com",
 		"not-a-url",
 	])("rejects unsafe or looping origin %s", async (origin) => {
 		process.env.AUTH_API_ORIGIN = origin

@@ -51,16 +51,16 @@ npm run typecheck --workspace client
 
 Rotate any database or OAuth secrets previously shared in chat before deploying. Keep environment files out of Git. No credentials were copied into this document.
 
-Set these on the Nest deployment (server `.env.local` takes precedence over `.env` for local development):
+Use [server/.env.example](.env.example) as the local, non-secret template. Set values on the Nest deployment through its secret/configuration manager; never commit a populated environment file:
 
 ```dotenv
-GOOGLE_CLIENT_ID=your-web-client-id
-GOOGLE_CLIENT_SECRET=your-private-client-secret
+GOOGLE_CLIENT_ID=<OAuth client ID from the Google Cloud project>
+GOOGLE_CLIENT_SECRET=<stored in the Nest host's secret manager>
 GOOGLE_REDIRECT_URI=https://www.dawn-analytics.com/api/auth/google/callback
 GOOGLE_WORKSPACE_DOMAIN=dawn-analytics.com
 PUBLIC_ORIGIN=https://www.dawn-analytics.com
 PORT=3000
-DATABASE_URL=your-postgresql-connection
+DATABASE_URL=<PostgreSQL connection string stored in the Nest host's secret manager>
 ```
 
 Set `AUTH_API_ORIGIN` on the Next.js deployment to the reachable HTTPS Nest origin, without `/api`. The portal server calls `/auth/me` there, forwarding only the session cookie. This setting is server-only: do not prefix it with `NEXT_PUBLIC_`. If the backend requires a gateway credential, integrate it in this server-only call before deployment.
@@ -71,11 +71,11 @@ The Next.js `app/api/[...path]/route.ts` handler proxies browser `/api/*` reques
 
 Use one public website origin for both contributors and editors. Separate role-specific domains are not required.
 
-1. In Google Workspace Admin, verify ownership of `dawn-analytics.com` using the DNS verification record Google supplies. Add that record in Cloudflare DNS. Preserve existing MX and other mail records. Create managed staff accounts; a personal Gmail account or alias alone is not a managed identity.
-2. In Google Cloud Console, configure Google Auth Platform for an **External** audience because invited contributors may use Google accounts outside the Workspace. During staging, restrict access to explicitly added test users; complete Google's production consent/verification requirements before broad use. Request only `openid`, `email`, and `profile`. Create a Web application OAuth client with the exact authorized redirect URI `https://www.dawn-analytics.com/api/auth/google/callback`. The app still requires the exact Workspace `hd` claim for staff authorization; External audience does not grant portal access by itself.
+1. In the [Google Workspace Admin Console](https://admin.google.com/), verify ownership of `dawn-analytics.com` using the DNS verification record Google supplies. Add that record in Cloudflare DNS. Preserve existing MX and other mail records. Create managed staff accounts; a personal Gmail account or alias alone is not a managed identity.
+2. In [Google Auth Platform](https://console.cloud.google.com/auth/overview), configure an **External** audience because invited contributors may use Google accounts outside the Workspace. During staging, use Testing status; basic identity scopes (`openid`, `email`, `profile`) may not require a test-user allowlist, but the app must still reject external users without an accepted invitation. Before general production use, move to In production and complete applicable consent/brand verification. Create a Web application OAuth client in [OAuth clients](https://console.cloud.google.com/auth/clients) with the exact callback `https://www.dawn-analytics.com/api/auth/google/callback`. Follow Google's [web-server OAuth guide](https://developers.google.com/identity/protocols/oauth2/web-server) and [production readiness guide](https://developers.google.com/identity/protocols/oauth2/production-readiness/overview). The app still requires the exact Workspace `hd` claim for staff authorization; External audience does not grant portal access by itself.
 3. Configure the Nest environment using the settings above. Store the Google client secret and database credentials only in the backend hosting provider's secret store. Confirm the auth database migration has been applied before attempting login; see the migration notes below.
-4. Attach `www.dawn-analytics.com` to the existing `dawn-analytics-platform-web` Cloudflare Worker using its Custom Domains settings, following Cloudflare's DNS conflict prompts. Do not replace working DNS or mail records blindly. Ensure `/api/*`, `/auth*`, and `/portal*` are excluded from any custom cache-everything rules.
-5. In the Worker's Variables and Secrets settings, set the server-only `AUTH_API_ORIGIN` to the reachable HTTPS Nest origin, such as `https://your-nest-host.example.com`, without `/api`, a query, credentials, or a fragment. This example is a placeholder, not a deployed host. Do not use `www.dawn-analytics.com`, `dawn-analytics.com`, or the frontend Worker's URL. Make this setting available to the deployment/build environment too if required by your build pipeline. Remove any obsolete `API_ORIGIN` setting.
+4. Attach `www.dawn-analytics.com` to the existing `dawn-analytics-platform-web` Worker using [Cloudflare custom-domain setup](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in the account-specific [Workers & Pages dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Coordinate DNS changes with the domain owner; do not replace working DNS or mail records blindly. Ensure `/api/*`, `/auth*`, and `/portal*` are excluded from any custom cache-everything rules.
+5. In the Worker's Variables and Secrets settings, set server-only `AUTH_API_ORIGIN` to the real reachable HTTPS Nest origin supplied by the API host owner, without `/api`, a path, query, credentials, or fragment. The production API hostname is not recorded in this repository. Do not use `www.dawn-analytics.com`, `dawn-analytics.com`, or the frontend Worker's URL. Follow [Cloudflare Worker secrets guidance](https://developers.cloudflare.com/workers/configuration/secrets/). Remove any obsolete `API_ORIGIN` setting.
 6. Deploy the API and updated frontend using the approved release process in [Production rollout](production-rollout.md). Open `https://www.dawn-analytics.com/auth` and sign in with a managed staff account. First login creates a `CONTRIBUTOR`. Have an authorized operator assign `EDITOR` to designated reviewers through the approved database administration process; there is no self-service role selector.
 7. Verify a contributor can open `/portal` but is redirected away from `/portal/review`. Verify an editor can open `/portal/review`. Test logout, expired sessions, an unmanaged Google account, and a disabled account. Never share callback codes, session cookies, or secrets in screenshots or logs.
 
@@ -95,11 +95,9 @@ Register this exact callback on a separate development Google OAuth client. Deve
 
 ## Database Migration Blocker
 
-The contract and generated artifacts include `AuthSession`, `OAuthLogin`, optional `passwordHash`, `User.disabledAt`, and the CONTRIBUTOR default. No database mutation has been performed.
+The current contract includes auth, editorial, and invitation schema. Generated contract artifacts were emitted locally; no database migration was applied.
 
-Offline planning failed with `MIGRATION.HASH_NOT_IN_GRAPH`: the existing `db` ref points at editorial snapshot `811b60434e66e94673734b0f1d5bcdd37370af8bc39e5814e7d346451fff86b5`, which is not a node in the migration graph. The repository currently contains only the initial migration package. Reconcile the editorial baseline/history with the database owner before planning this delta. Do not reset the database, move the ref arbitrarily, or apply a baseline on top of existing tables.
-
-After history is reconciled, generate and review a migration that adds the two auth tables, nullable `disabledAt`, relaxes the password column, and changes the default role without changing existing role values. Apply first to disposable PostgreSQL and verify rollback/locking behavior. Shared/production application of the reviewed migration requires explicit approval.
+The latest read-only Prisma status reports `MIGRATION.MARKER_NOT_IN_HISTORY`: the connected database marker starts with `a38b73fa47e8`, and a snapshot with that hash exists on disk. The checked-in initial migration, however, ends at `91e42b5...`; there is no migration edge to the database marker. A snapshot describes a contract but does not prove the live schema and ledger match. Have the database owner verify the actual database schema/ledger and restore the legitimate history, then plan all outstanding auth/editorial/invitation changes from the verified production state. Do not reset, sign a marker, update the database directly, or point refs arbitrarily. Review and test the migration against disposable PostgreSQL before separate approval for shared/production application. See the official [Prisma migration graph](https://www.prisma.io/docs/orm/migrations/the-migration-graph) and [apply workflow](https://www.prisma.io/docs/orm/migrations/applying-a-migration).
 
 ## Endpoint Contract
 
@@ -107,17 +105,19 @@ Public login endpoints: `GET /auth/google/start?returnTo=/portal`, `GET /auth/go
 
 Session endpoints: `GET /auth/me`, `POST /auth/logout`.
 
-Editorial endpoints: `GET /editorial/submissions`, `GET /editorial/submissions/:id`, `POST /editorial/articles`, `POST /editorial/submissions/:id/submit`, `GET /editorial/review-queue`, `POST /editorial/submissions/:id/review`, `POST /editorial/submissions/:id/publish`.
+Invitation endpoints: `GET /auth/invitations`, `POST /auth/invitations`, `POST /auth/invitations/:id/revoke` (ADMIN only), and `POST /auth/google/start-invited` (invitation token required).
+
+Editorial endpoints: `GET /editorial/submissions`, `GET /editorial/submissions/:id`, `POST /editorial/articles`, `PATCH /editorial/submissions/:id`, `POST /editorial/submissions/:id/submit`, `GET /editorial/review-queue`, `POST /editorial/submissions/:id/review`, `POST /editorial/submissions/:id/publish`.
 
 Browser paths include `/api` before these paths. Authenticated writes require an exact PUBLIC_ORIGIN Origin header and application/json. DTO validation rejects unknown actor/role fields. Controllers get identity only from the session guard. Expired/absent sessions return 401; unauthorized roles/ownership return 403.
 
 ## Verification And Remaining Work
 
-The initial 13 isolated auth tests passed. The expanded HTTP/ownership suite and client rerun were skipped at the user's request; do not treat them as verified. No live Google callback or database integration has been tested.
+On 22 October 2026, all 67 server tests and 58 client tests passed, along with both workspace typechecks and production builds. These are automated tests, not a live Google callback or real-database migration test. See [Production rollout](production-rollout.md) for the current release blockers and steps.
 
 ```powershell
-npm test --workspace server -- --runInBand auth editorial
-npm test --workspace client -- --runInBand portal-auth.spec.tsx
+npm test --workspace server -- --runInBand
+npm test --workspace client -- --runInBand
 npm run typecheck --workspace server
 npm run typecheck --workspace client
 ```

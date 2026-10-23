@@ -17,6 +17,26 @@ import {
   randomToken,
 } from './auth-policy';
 
+type InvitationAccess = {
+  id: string;
+  email: string;
+  acceptedAt: unknown;
+  revokedAt: unknown;
+};
+
+function isInvitationAccess(value: unknown): value is InvitationAccess {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value &&
+    typeof value.id === 'string' &&
+    'email' in value &&
+    typeof value.email === 'string' &&
+    'acceptedAt' in value &&
+    'revokedAt' in value
+  );
+}
+
 @Injectable()
 export class AuthService {
   private configuration?: Promise<import('openid-client').Configuration>;
@@ -121,7 +141,7 @@ export class AuthService {
         workspaceClaimVerified &&
         (!login.invitationId || Boolean(user?.workspaceVerified));
       let invitationId: string | undefined;
-      let acceptedInvitation;
+      let acceptedInvitation: InvitationAccess | null = null;
       if (login.invitationId) {
         const invitation =
           await transaction.orm.public.ContributorInvitation.where({
@@ -141,12 +161,19 @@ export class AuthService {
       } else if (user?.workspaceVerified && !workspaceVerified) {
         throw new ForbiddenException('A managed Workspace account is required');
       } else if (user && !user.workspaceVerified) {
-        acceptedInvitation =
+        const invitationResult: unknown =
           await transaction.orm.public.ContributorInvitation.where({
             acceptedUserId: user.id,
           })
             .forNoKeyUpdate()
             .first();
+        if (
+          invitationResult !== null &&
+          !isInvitationAccess(invitationResult)
+        ) {
+          throw new ForbiddenException('Contributor access is unavailable');
+        }
+        acceptedInvitation = invitationResult;
         if (
           acceptedInvitation &&
           (!acceptedInvitation.acceptedAt ||
@@ -158,23 +185,18 @@ export class AuthService {
         if (acceptedInvitation) invitationId = acceptedInvitation.id;
         else if (!workspaceVerified)
           throw new ForbiddenException('An invitation is required');
-      } else if (!workspaceVerified && !user?.workspaceVerified) {
-        acceptedInvitation = user
-          ? await transaction.orm.public.ContributorInvitation.where({
-              acceptedUserId: user.id,
-            })
-              .forNoKeyUpdate()
-              .first()
-          : null;
-        if (
-          !acceptedInvitation?.acceptedAt ||
-          acceptedInvitation.revokedAt ||
-          acceptedInvitation.email !== identity.email
-        ) {
-          throw new ForbiddenException('An invitation is required');
-        }
-        invitationId = acceptedInvitation.id;
+      } else if (!user && !workspaceVerified) {
+        throw new ForbiddenException('An invitation is required');
       }
+      if (
+        acceptedInvitation &&
+        (!acceptedInvitation.acceptedAt ||
+          acceptedInvitation.revokedAt ||
+          acceptedInvitation.email !== identity.email)
+      ) {
+        throw new ForbiddenException('An invitation is required');
+      }
+      if (acceptedInvitation) invitationId = acceptedInvitation.id;
       if (!user) {
         if (
           await transaction.orm.public.User.where({

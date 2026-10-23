@@ -48,6 +48,9 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 ## 🔐 Authentication
 
 - Portal pages call `requirePortalUser(roles?)` from `lib/auth.ts` on the server. It reads the `__Host-dawn-session` cookie (or `dawn-dev-session` in development), forwards it to `${AUTH_API_ORIGIN}/auth/me`, and redirects to `/auth` when unauthenticated or to `/portal` when the role is insufficient.
+- The public sign-in route is `/auth`. External Google accounts can register only through a one-time, admin-issued invitation. Invitation URLs place the token in a fragment; the page removes it from the address bar and posts it to the API without persisting it.
+- `/portal/invitations` is ADMIN-only. Invitations grant CONTRIBUTOR only. Editor/admin role assignments remain operator-managed.
+- Article drafts persist through the Nest editorial API, can be reopened at `/portal/article?id=<submission-id>`, and are revision checked. Submission saves current content before moving to review.
 - `AUTH_API_ORIGIN` must use HTTPS except for `localhost` in development.
 - Client components call the API through `portalApi()` in `lib/api.ts`, which only allows `/api/*` paths, sends same-origin credentials and raises `SessionExpiredError` on 401.
 - In development, `next.config.ts` rewrites `/api/:path*` to the NestJS server at `AUTH_API_ORIGIN`.
@@ -61,11 +64,14 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
    npm install
    ```
 
-2. **Configure environment:**
+2. **Configure local environment:** copy the non-secret templates to ignored `.env.local` files and fill Google/database values only in the server-local file. Do not commit secrets.
 
-   ```bash
-   AUTH_API_ORIGIN=http://localhost:3000   # NestJS server, dev only
+   ```powershell
+   Copy-Item server/.env.example server/.env.local
+   Copy-Item client/.env.example client/.env.local
    ```
+
+   These templates use Next.js on port 3001 and Nest on port 3002; register that exact callback on a separate development Google OAuth client and use a disposable/local database. Database schema setup is blocked until the Prisma migration history is reconciled; see [production rollout](../server/production-rollout.md).
 
 3. **Run the dev server:**
 
@@ -94,6 +100,6 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 
 The app is deployed to Cloudflare Workers using `@opennextjs/cloudflare`. `wrangler.jsonc` defines the Worker (`dawn-analytics-platform-web`), the `ASSETS` binding, and a `WORKER_SELF_REFERENCE` service binding for caching. Static `_next/static/*` assets are served with immutable cache headers via `public/_headers`.
 
-Set the server-only `AUTH_API_ORIGIN` deployment variable to the reachable HTTPS Nest origin, without `/api`. Never point it at the public website or frontend Worker. No separate proxy Worker or `API_ORIGIN` variable is needed. Both roles use `/auth` and `/portal`; editors and admins additionally access `/portal/review`.
+Set the server-only `AUTH_API_ORIGIN` deployment variable to the actual reachable HTTPS Nest origin, without `/api`. Obtain this host from the API operator; it is not defined in this repository. Never point it at the public website or frontend Worker. No separate proxy Worker or `API_ORIGIN` variable is needed. Contributors use `/auth` and `/portal`; editors/admins additionally access `/portal/review`; admins manage invitations at `/portal/invitations`.
 
-See [Workspace authentication setup](../server/authentication.md#google-workspace-and-cloudflare-setup) for Google Workspace verification, OAuth callback registration, Cloudflare configuration, and role provisioning. Deployment and external account configuration must be completed by an authorized operator.
+See [Workspace authentication setup](../server/authentication.md#google-workspace-and-cloudflare-setup) for Google Workspace verification, OAuth callback registration, Cloudflare configuration, and role provisioning. See the [production rollout runbook](../server/production-rollout.md) for stop-ship gates, Docker targets, staging acceptance and production/rollback steps. Deployment and external account configuration must be completed by an authorized operator.

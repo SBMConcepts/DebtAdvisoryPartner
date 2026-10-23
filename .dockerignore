@@ -1,0 +1,14 @@
+.git
+**/.env
+**/.env.*
+**/.dev.vars*
+**/node_modules
+**/dist
+**/.next
+**/.open-next
+**/.wrangler
+**/coverage
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+**/.DS_Store

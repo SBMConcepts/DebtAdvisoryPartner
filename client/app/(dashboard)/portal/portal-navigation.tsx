@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import type { PortalRole } from "@/lib/auth"
 
 const items = [
-	{ href: "/portal", label: "My submissions", exact: true },
+	{ href: "/portal/submissions", label: "My submissions", exact: true },
 	{ href: "/portal/article", label: "Write article" },
 	{ href: "/portal/resource", label: "Upload resource" },
 	{ href: "/portal/review", label: "Review queue" },

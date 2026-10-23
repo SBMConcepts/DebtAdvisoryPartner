@@ -61,9 +61,9 @@ export function SiteFooter() {
 								</a>
 							</li>
 							<li className="site-footer__section-item">
-								<a href="/support" className="site-footer__section-link">
-									Support
-								</a>
+								<Link href="/faq" className="site-footer__section-link">
+									Help & FAQs
+								</Link>
 							</li>
 							<li className="site-footer__section-item">
 								<Link href="/auth" className="site-footer__portal-link">
