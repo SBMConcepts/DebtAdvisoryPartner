@@ -1,5 +1,7 @@
 .git
 **/.env
+.env.example
+
 **/.env.*
 **/.dev.vars*
 **/node_modules
