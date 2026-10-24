@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const publicPages = [
 		"",
 		"/about",
-		"/blog",
+		"/articles",
 		"/faq",
 		"/howitworks",
 		"/library",
@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		"/policy/ai-governance",
 		"/strategies",
 		"/tools",
+		"/portal",
 	]
 
 	return [
@@ -28,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: path === "" || path === "/tools" ? 1 : 0.7,
 		})),
 		...articles.map((article) => ({
-			url: `${siteUrl}/blog/${article.slug}`,
+			url: `${siteUrl}/articles/${article.slug}`,
 			lastModified: new Date(article.date),
 			changeFrequency: "monthly" as const,
 			priority: 0.8,

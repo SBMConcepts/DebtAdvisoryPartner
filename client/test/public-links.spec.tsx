@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react"
-import ArticlesPage from "@/app/(public)/blog/page"
-import ArticlePage, { generateMetadata } from "@/app/(public)/blog/[slug]/page"
+import ArticlesPage from "@/app/(public)/articles/page"
+import ArticlePage, {
+	generateMetadata,
+} from "@/app/(public)/articles/[slug]/page"
 import { articles } from "@/lib/content"
 
 describe("Public article links", () => {

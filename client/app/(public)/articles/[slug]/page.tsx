@@ -17,13 +17,13 @@ export function generateMetadata({ params }: Props): Metadata {
 		title: `${article.title} —  Dawn Analytics SA - Educational debt-analysis tools and financial literacy resources for South Africans.`,
 		description: article.excerpt,
 		alternates: {
-			canonical: `/blog/${article.slug}`,
+			canonical: `/articles/${article.slug}`,
 		},
 		openGraph: {
 			title: article.title,
 			description: article.excerpt,
 			type: "article",
-			url: `/blog/${article.slug}`,
+			url: `/articles/${article.slug}`,
 			publishedTime: article.date,
 			images: [
 				{
@@ -44,7 +44,7 @@ export default function ArticlePage({ params }: Props) {
 
 	const image = articleImages[article.slug]
 	const siteUrl = "https://www.dawn-analytics.com"
-	const articleUrl = `${siteUrl}/blog/${article.slug}`
+	const articleUrl = `${siteUrl}/articles/${article.slug}`
 
 	const articleStructuredData = {
 		"@context": "https://schema.org",
@@ -80,7 +80,7 @@ export default function ArticlePage({ params }: Props) {
 				}}
 			/>
 			<Link
-				href="/blog"
+				href="/articles"
 				className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-8">
 				<ArrowLeft className="h-4 w-4" /> Back to articles
 			</Link>

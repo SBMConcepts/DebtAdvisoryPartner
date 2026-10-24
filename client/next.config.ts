@@ -2,6 +2,7 @@ import type { NextConfig } from "next"
 import path from "path"
 
 const nextConfig: NextConfig = {
+	output: "standalone",
 	async rewrites() {
 		const origin = process.env.AUTH_API_ORIGIN
 		if (process.env.NODE_ENV !== "production" || !origin) return []

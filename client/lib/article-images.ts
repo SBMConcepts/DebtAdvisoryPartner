@@ -4,7 +4,7 @@ import consolidation from "../public/article-consolidation.jpg"
 import emergencyFund from "../public/article-emergency-fund.jpg"
 import creditScore from "../public/article-credit-score.jpg"
 
-export const articleImages: Record<string, { src: string; alt: string }> = {
+const baseArticleImages: Record<string, { src: string; alt: string }> = {
 	"avalanche-vs-snowball": {
 		src: avalanche.src,
 		alt: "South African woman making notes beside her laptop at home",
@@ -26,3 +26,16 @@ export const articleImages: Record<string, { src: string; alt: string }> = {
 		alt: "South African entrepreneur checking information on her phone",
 	},
 }
+
+export const articleImages: Record<string, { src: string; alt: string }> =
+	new Proxy(baseArticleImages, {
+		get(target, prop: string) {
+			if (typeof prop === "string" && prop in target) {
+				return target[prop]
+			}
+			return {
+				src: avalanche.src,
+				alt: "Dawn Analytics financial literacy and debt education platform",
+			}
+		},
+	})

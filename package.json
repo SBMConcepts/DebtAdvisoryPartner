@@ -10,7 +10,9 @@
 		"packages/*"
 	],
 	"scripts": {
-		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client && npm run build --workspace server",
+		"predev": "npm run build --workspace @dawn/financial-domain",
+		"dev": "npm run dev --workspace=client",
+		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client",
 		"lint": "npm run lint --workspace client && npm run lint --workspace server",
 		"typecheck": "npm run typecheck --workspace client && npm run typecheck --workspace server",
 		"test": "npm run test:financial && npm run test:client && npm run test --workspace server",

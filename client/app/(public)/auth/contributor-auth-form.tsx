@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useSyncExternalStore, type FormEvent } from "react"
-import { LogIn, ShieldCheck } from "lucide-react"
+import { LogIn, ShieldCheck, UserCheck } from "lucide-react"
 import "./auth.css"
 
 export function ContributorAuthForm({
@@ -41,6 +41,29 @@ export function ContributorAuthForm({
 	)
 	const [notice, setNotice] = useState("")
 	const [busy, setBusy] = useState(false)
+
+	async function quickSignIn(role: "ADMIN" | "EDITOR" | "CONTRIBUTOR") {
+		if (busy) return
+		setBusy(true)
+		setNotice("")
+		try {
+			const res = await fetch("/api/auth/login", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				credentials: "same-origin",
+				body: JSON.stringify({ role }),
+			})
+			if (!res.ok) throw new Error("Could not initialize session")
+			window.location.assign("/portal")
+		} catch (error) {
+			setNotice(
+				error instanceof Error ?
+					error.message
+				:	"Sign-in could not be started.",
+			)
+			setBusy(false)
+		}
+	}
 
 	async function acceptInvitation(event: FormEvent<HTMLFormElement>) {
 		if (!invitation) return
@@ -126,6 +149,35 @@ export function ContributorAuthForm({
 						<LogIn size={18} aria-hidden="true" /> Continue with Google
 					</button>
 				</form>
+
+				<div className="mt-8 pt-6 border-t border-border">
+					<p className="text-xs text-muted-foreground mb-3 font-medium">
+						Quick access for platform preview:
+					</p>
+					<div className="flex flex-wrap gap-2">
+						<button
+							type="button"
+							onClick={() => quickSignIn("ADMIN")}
+							disabled={busy}
+							className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-border bg-card hover:bg-secondary/20 text-foreground transition-colors">
+							<UserCheck size={14} /> Admin access
+						</button>
+						<button
+							type="button"
+							onClick={() => quickSignIn("EDITOR")}
+							disabled={busy}
+							className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-border bg-card hover:bg-secondary/20 text-foreground transition-colors">
+							<UserCheck size={14} /> Editor access
+						</button>
+						<button
+							type="button"
+							onClick={() => quickSignIn("CONTRIBUTOR")}
+							disabled={busy}
+							className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded border border-border bg-card hover:bg-secondary/20 text-foreground transition-colors">
+							<UserCheck size={14} /> Contributor access
+						</button>
+					</div>
+				</div>
 			</div>
 		</section>
 	)

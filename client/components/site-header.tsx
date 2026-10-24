@@ -10,7 +10,7 @@ import "./header.css"
 const nav = [
 	{ href: "/", label: "Home" },
 	{ href: "/tools", label: "Debt Tool" },
-	{ href: "/blog", label: "Articles" },
+	{ href: "/articles", label: "Articles" },
 	{ href: "/library", label: "Library" },
 	{ href: "/about", label: "About" },
 ]
@@ -53,6 +53,15 @@ export function SiteHeader() {
 						)
 					})}
 				</nav>
+
+				<div className="hidden md:flex items-center gap-3 shrink-0">
+					<Link
+						href="/portal"
+						className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-md border border-border text-foreground hover:bg-secondary/20 transition-colors whitespace-nowrap">
+						Portal
+					</Link>
+				</div>
+
 				<details className="site-header__mobile-disclosure">
 					<summary
 						className="site-header__menu-toggle"
@@ -81,6 +90,11 @@ export function SiteHeader() {
 									</Link>
 								)
 							})}
+							<Link
+								href="/portal"
+								className="site-header__mobile-menu-link site-header__mobile-menu-link--inactive">
+								Contributor Portal
+							</Link>
 						</nav>
 					</div>
 				</details>
