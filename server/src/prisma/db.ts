@@ -17,7 +17,11 @@ config({ path: resolve(environmentDirectory, '.env.prod') });
 config({ path: resolve(environmentDirectory, '.env.local') });
 config({ path: resolve(environmentDirectory, '.env') });
 
+const connectionUrl =
+  process.env['DATABASE_URL'] ||
+  'postgresql://postgres:postgres@localhost:5432/debt_advisory';
+
 export const db = postgres<Contract>({
   contractJson,
-  url: process.env['DATABASE_URL']!,
+  url: connectionUrl,
 });
