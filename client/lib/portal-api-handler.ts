@@ -58,7 +58,7 @@ export const DEFAULT_USERS: Record<PortalRole, PortalUser[]> = {
 	CONTRIBUTOR: [
 		{
 			id: "usr_contrib_dawn",
-			email: "smthethwa@dawn-analytics.com",
+			email: "contributor@dawn-analytics.com",
 			role: "CONTRIBUTOR",
 		},
 	],
@@ -97,7 +97,7 @@ if (!globalThis.__dawnInvitations) {
 			"inv_sample_1",
 			{
 				id: "inv_sample_1",
-				email: "analyst@dawn-analytics.com",
+				email: "admin@dawn-analytics.com",
 				expiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
 				acceptedAt: null,
 				revokedAt: null,
@@ -127,7 +127,7 @@ export function decodeSessionToken(token: string): PortalUser | null {
 		// Fallback for string-based dev tokens
 		if (token.includes("admin")) return DEFAULT_USERS.ADMIN[0]
 		if (token.includes("editor")) return DEFAULT_USERS.EDITOR[0]
-		if (token.includes("contrib")) return DEFAULT_USERS.CONTRIBUTOR[0]
+		if (token.includes("contributor")) return DEFAULT_USERS.CONTRIBUTOR[0]
 	}
 	return null
 }
@@ -180,7 +180,9 @@ export async function handlePortalApiRequest(
 			const email =
 				body.email ||
 				DEFAULT_USERS[role]?.[0]?.email ||
-				"smthethwa@dawn-analytics.com"
+				"smthethwa@dawn-analytics.com" ||
+				"nkhumalo@dawn-analytics.com" ||
+				"admin@dawn-analytics.com"
 			const user: PortalUser = {
 				id: `usr_${role.toLowerCase()}_${Date.now()}`,
 				email,
