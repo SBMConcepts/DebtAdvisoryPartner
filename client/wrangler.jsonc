@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "dawn-analytics-platform-web",
-	"compatibility_date": "2026-10-01",
+	"compatibility_date": "2026-10-13",
 	"compatibility_flags": ["nodejs_compat"],
 	"pages_build_output_dir": ".open-next/assets",
 	"assets": {
@@ -34,6 +34,7 @@
 	"vars": {
 		"vars": {
 			"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
+			"NODE_VERSION": "22 (or >= 20.0.0)",
 		},
 	},
 }
