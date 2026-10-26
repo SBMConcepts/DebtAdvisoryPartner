@@ -42,43 +42,8 @@ export default function ArticlePage({ params }: Props) {
 		notFound()
 	}
 
-	const image = articleImages[article.slug]
-	const siteUrl = "https://www.dawn-analytics.com"
-	const articleUrl = `${siteUrl}/articles/${article.slug}`
-
-	const articleStructuredData = {
-		"@context": "https://schema.org",
-		"@type": "Article",
-		headline: article.title,
-		description: article.excerpt,
-		datePublished: article.date,
-		dateModified: article.date,
-		articleSection: article.category,
-		mainEntityOfPage: {
-			"@type": "WebPage",
-			"@id": articleUrl,
-		},
-		author: {
-			"@type": "Organization",
-			name: "Dawn Analytics SA",
-		},
-		publisher: {
-			"@type": "Organization",
-			name: "Dawn Analytics SA",
-		},
-		image: new URL(image.src, siteUrl).toString(),
-	}
 	return (
 		<article className="mx-auto max-w-3xl px-6 py-24">
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(articleStructuredData).replace(
-						/</g,
-						"\\u003c",
-					),
-				}}
-			/>
 			<Link
 				href="/articles"
 				prefetch={false}

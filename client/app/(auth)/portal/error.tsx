@@ -1,5 +1,4 @@
 "use client"
-import "./portal.css"
 
 export default function PortalError({ reset }: { reset: () => void }) {
 	return (

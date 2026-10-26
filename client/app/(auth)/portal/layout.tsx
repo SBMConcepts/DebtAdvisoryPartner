@@ -3,7 +3,6 @@ import type { ReactNode } from "react"
 import { PortalNavigation } from "./portal-navigation"
 import { requirePortalUser } from "@/lib/auth"
 import { LogoutButton } from "./logout-button"
-import "./portal.css"
 
 export const metadata: Metadata = {
 	title: "Contributor portal",

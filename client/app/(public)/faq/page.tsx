@@ -23,28 +23,9 @@ const faqs = [
 	},
 ]
 
-const faqStructuredData = {
-	"@context": "https://schema.org",
-	"@type": "FAQPage",
-	mainEntity: faqs.map((item) => ({
-		"@type": "Question",
-		name: item.q,
-		acceptedAnswer: {
-			"@type": "Answer",
-			text: item.a,
-		},
-	})),
-}
-
 export default function FaqPage() {
 	return (
 		<section className="faq-section">
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(faqStructuredData).replace(/</g, "\\u003c"),
-				}}
-			/>
 			<div className="faq-heading">
 				<p className="faq-heading-subtitle">Common questions</p>
 				<h2 className="faq-heading-title">Things people ask us first.</h2>
