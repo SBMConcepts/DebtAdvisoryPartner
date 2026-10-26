@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { ChunkErrorHandler } from "@/components/chunk-error-handler"
 import "./globals.css"
 
 const siteUrl = "https://www.dawn-analytics.com"
@@ -58,8 +59,7 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="en-ZA">
-			<head></head>
+		<html lang="en">
 			<body>
 				<script
 					type="application/ld+json"
@@ -68,6 +68,7 @@ export default function RootLayout({
 					}}
 				/>
 				<div className="flex flex-col min-h-screen">
+					<ChunkErrorHandler />
 					<SiteHeader />
 					<main className="flex-1">{children}</main>
 					<SiteFooter />
