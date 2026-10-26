@@ -1,7 +1,6 @@
 "use client"
 
 /* eslint-disable @next/next/no-img-element */
-
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
@@ -13,9 +12,8 @@ const nav = [
 	{ href: "/articles", label: "Articles" },
 	{ href: "/library", label: "Library" },
 	{ href: "/about", label: "About" },
+	{ href: "/portal", label: "Contributor Portal" },
 ]
-
-import BrandFull from "@/public/dawn_analytics_logo.png"
 
 export function SiteHeader() {
 	const pathname = usePathname()
@@ -27,7 +25,7 @@ export function SiteHeader() {
 					<Link href="/" className="site-header__logo">
 						<img
 							className="site-header__image"
-							src={BrandFull.src}
+							src="../../public/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
 							width="846"
 							height="240"
@@ -57,7 +55,7 @@ export function SiteHeader() {
 				<div className="hidden md:flex items-center gap-3 shrink-0">
 					<Link
 						href="/portal"
-						className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-md border border-border text-foreground hover:bg-secondary/20 transition-colors whitespace-nowrap">
+						className={`site-header__nav-link site-header__nav-link--${pathname === "/portal" ? "active" : "inactive"}`}>
 						Portal
 					</Link>
 				</div>
@@ -92,7 +90,7 @@ export function SiteHeader() {
 							})}
 							<Link
 								href="/portal"
-								className="site-header__mobile-menu-link site-header__mobile-menu-link--inactive">
+								className={`site-header__mobile-menu-link site-header__mobile-menu-link--${pathname === "/portal" ? "active" : "inactive"}`}>
 								Contributor Portal
 							</Link>
 						</nav>

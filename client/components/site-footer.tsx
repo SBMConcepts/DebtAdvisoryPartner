@@ -3,8 +3,6 @@ import Link from "next/link"
 import { LogIn } from "lucide-react"
 import "./footer.css"
 
-import BrandFull from "../public/dawn_analytics_logo.png"
-
 export function SiteFooter() {
 	return (
 		<footer className="site-footer">
@@ -13,7 +11,7 @@ export function SiteFooter() {
 					<Link href="/" className="site-footer__logo">
 						<img
 							className="site-footer__image"
-							src={BrandFull.src}
+							src="../../public/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
 							width={846}
 							height={240}
@@ -66,7 +64,7 @@ export function SiteFooter() {
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/auth" className="site-footer__portal-link">
+								<Link href="/portal" className="site-footer__portal-link">
 									<LogIn size={18} aria-hidden="true" />
 									<span>Editor / Contributor login</span>
 								</Link>
