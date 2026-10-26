@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
+import Link from "next/link"
 import { ArrowRight, ShieldCheck } from "lucide-react"
 
 export default function HeroSection() {
@@ -20,10 +21,13 @@ export default function HeroSection() {
 							sharing sensitive bank logins.
 						</p>
 						<div className="hero-section-actions">
-							<a href="/tools" className="hero-section-action-btn">
+							<Link
+								href="/tools"
+								className="hero-section-action-btn"
+								prefetch={false}>
 								Launch Dawns-Debt Tool
 								<ArrowRight className="hero-section-action-btn-icon" />
-							</a>
+							</Link>
 							<div className="hero-section-action-info">
 								<ShieldCheck className="hero-section-action-info-icon" />
 								Local device calculations

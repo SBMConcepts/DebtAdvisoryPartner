@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 export default function ClosingCTA() {
@@ -13,10 +14,13 @@ export default function ClosingCTA() {
 						Free, private, and built specifically for South African borrowers.
 						No sign-up, no bank connection, no upsell.
 					</p>
-					<a href="/tools" className="closingcta-section-content-inner-cta ">
+					<Link
+						href="/tools"
+						className="closingcta-section-content-inner-cta "
+						prefetch={false}>
 						Launch the Dawn-Debt Tool
 						<ArrowRight className="closingcta-section-content-inner-cta-icon" />
-					</a>
+					</Link>
 				</div>
 			</div>
 		</section>

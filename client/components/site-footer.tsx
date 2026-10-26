@@ -63,11 +63,12 @@ export function SiteFooter() {
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<a
+								<Link
 									href="mailto:admin@dawn-analytics.com"
-									className="site-footer__section-link">
+									className="site-footer__section-link"
+									prefetch={false}>
 									Contact Us
-								</a>
+								</Link>
 							</li>
 							<li className="site-footer__section-item">
 								<Link
