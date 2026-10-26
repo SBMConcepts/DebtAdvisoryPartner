@@ -1,8 +1,8 @@
 import { Metadata } from "next"
-import "./about.css"
+
 import { BookOpen, Heart, ShieldCheck, Users } from "lucide-react"
 import Image from "next/image"
-
+import "./about.css"
 export const metadata: Metadata = {
 	title:
 		"Dawn Analytics SA — About Us - Educational debt-analysis tools and financial literacy resources for South Africans.",

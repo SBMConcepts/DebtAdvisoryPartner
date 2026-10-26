@@ -5,6 +5,7 @@ import { requirePortalUser } from "@/lib/auth"
 import type { Submission } from "@/lib/portal-api-handler"
 import { RefreshSubmissionsButton } from "./refresh-button"
 export const metadata = { title: "Submissions | Dawn Analytics" }
+import "./portal.css"
 
 const statusLabels: Record<string, string> = {
 	DRAFT: "Draft",

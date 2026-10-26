@@ -1,4 +1,5 @@
 import { requirePortalUser } from "@/lib/auth"
+import "../portal.css"
 
 export default async function ReviewQueuePage() {
 	await requirePortalUser(["ADMIN", "EDITOR"])

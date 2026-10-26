@@ -4,6 +4,7 @@ import { useState } from "react"
 import { LogOut } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { portalApi, SessionExpiredError } from "@/lib/api"
+import "./portal.css"
 
 export function LogoutButton() {
 	const router = useRouter()

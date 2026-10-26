@@ -21,7 +21,7 @@ jest.mock('../../prisma/db', () => ({
 }));
 
 describe('Workspace authentication', () => {
-  const domain = 'example.com';
+  const domain = 'dawn-analytics.com';
   const identity = {
     sub: 'fictional-google-subject',
     email: 'writer@example.com',

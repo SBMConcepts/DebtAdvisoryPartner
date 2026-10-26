@@ -6,10 +6,6 @@ export const metadata: Metadata = {
 	description:
 		"Access the Dawn Analytics contributor portal to submit articles and library resources.",
 	referrer: "no-referrer",
-	robots: {
-		index: false,
-		follow: false,
-	},
 }
 
 export default async function AuthPage({
