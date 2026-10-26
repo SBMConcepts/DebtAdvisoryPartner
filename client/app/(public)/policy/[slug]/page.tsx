@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { ArrowLeft } from "lucide-react"
 import { notFound } from "next/navigation"
 import { getPolicy, policies } from "../policy-content"
@@ -44,7 +44,7 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
 		<article className="policy-document">
 			<div className="policy-container policy-document__layout">
 				<div className="policy-document__heading">
-					<Link href="/policy" className="policy-document__back-link">
+					<Link to="/policy" className="policy-document__back-link">
 						<ArrowLeft aria-hidden="true" />
 						All policies
 					</Link>

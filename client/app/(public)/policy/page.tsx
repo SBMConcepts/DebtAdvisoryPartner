@@ -1,5 +1,5 @@
 "use client"
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { ArrowRight, FileText } from "lucide-react"
 import { policies } from "./policy-content"
 import "./policy.css"
@@ -23,7 +23,7 @@ export default function PolicyIndexPage() {
 					{policies.map((policy) => (
 						<Link
 							key={policy.slug}
-							href={`/policy/${policy.slug}`}
+							to={`/policy/${policy.slug}`}
 							className="policy-index__item">
 							<FileText aria-hidden="true" />
 							<div>

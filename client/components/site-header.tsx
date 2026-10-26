@@ -1,7 +1,7 @@
 "use client"
 
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import "./header.css"
@@ -22,7 +22,7 @@ export function SiteHeader() {
 		<header className="site-header">
 			<div className="site-header__container">
 				<div className="site-header__brand">
-					<Link href="/" className="site-header__logo">
+					<Link to="/" className="site-header__logo">
 						<img
 							className="site-header__image"
 							src="/dawn_analytics_logo.png"
@@ -43,7 +43,7 @@ export function SiteHeader() {
 						return (
 							<Link
 								key={item.href}
-								href={item.href}
+								to={item.href}
 								aria-current={isActive ? "page" : undefined}
 								className={`site-header__nav-link site-header__nav-link--${isActive ? "active" : "inactive"}`}>
 								{item.label}
@@ -54,7 +54,7 @@ export function SiteHeader() {
 
 				<div className="hidden md:flex items-center gap-3 shrink-0">
 					<Link
-						href="/portal"
+						to="/portal"
 						className={`site-header__nav-link site-header__nav-link--${pathname === "/portal" ? "active" : "inactive"}`}>
 						Portal
 					</Link>
@@ -81,7 +81,7 @@ export function SiteHeader() {
 								return (
 									<Link
 										key={item.href}
-										href={item.href}
+										to={item.href}
 										aria-current={isActive ? "page" : undefined}
 										className={`site-header__mobile-menu-link site-header__mobile-menu-link--${isActive ? "active" : "inactive"}`}>
 										{item.label}
@@ -89,7 +89,7 @@ export function SiteHeader() {
 								)
 							})}
 							<Link
-								href="/portal"
+								to="/portal"
 								className={`site-header__mobile-menu-link site-header__mobile-menu-link--${pathname === "/portal" ? "active" : "inactive"}`}>
 								Contributor Portal
 							</Link>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, type FormEvent } from "react"
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { Copy, RefreshCw, UserPlus, X } from "lucide-react"
 import { portalApi, SessionExpiredError } from "@/lib/api"
 
@@ -174,7 +174,7 @@ export function InvitationsManager() {
 				</p>
 			)}
 			{expired && (
-				<Link href="/auth" className="portal-button">
+				<Link to="/auth" className="portal-button">
 					Sign in again
 				</Link>
 			)}

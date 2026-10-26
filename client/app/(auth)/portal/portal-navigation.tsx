@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { usePathname } from "next/navigation"
 import {
 	FileText,
@@ -35,7 +35,7 @@ export function PortalNavigation() {
 				return (
 					<Link
 						key={item.href}
-						href={item.href}
+						to={item.href}
 						aria-current={active ? "page" : undefined}
 						className={`portal-navigation__link${active ? " is-active" : ""}`}
 						style={{

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { articles } from "@/lib/content"
 import { ArrowRight } from "lucide-react"
 import "./articlespage.css"
@@ -26,7 +26,7 @@ export default function ArticlesPage() {
 			<section className="articles-page__articles">
 				{feature && (
 					<Link
-						href={`/articles/${feature.slug}`}
+						to={`/articles/${feature.slug}`}
 						className="articles-page__feature">
 						<img
 							src={articleImages[feature.slug].src}
@@ -68,7 +68,7 @@ export default function ArticlesPage() {
 					{rest.map((a) => (
 						<Link
 							key={a.slug}
-							href={`/articles/${a.slug}`}
+							to={`/articles/${a.slug}`}
 							className="articles-page__card">
 							<img
 								src={articleImages[a.slug].src}

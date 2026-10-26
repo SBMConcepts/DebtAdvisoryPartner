@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link"
+import { Link } from "@tanstack/react-router"
 import { LogIn } from "lucide-react"
 import "./footer.css"
 
@@ -8,7 +8,7 @@ export function SiteFooter() {
 		<footer className="site-footer">
 			<div className="site-footer-container">
 				<div className="site-footer__brand">
-					<Link href="/" className="site-footer__logo">
+					<Link to="/" className="site-footer__logo">
 						<img
 							className="site-footer__image"
 							src="/dawn_analytics_logo.png"
@@ -28,17 +28,17 @@ export function SiteFooter() {
 						<ul className="site-footer__section-list">
 							<li className="site-footer__section-title">Product</li>
 							<li className="site-footer__section-item">
-								<Link href="/tools" className="site-footer__section-link">
+								<Link to="/tools" className="site-footer__section-link">
 									Dawn Debt Tool
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/library" className="site-footer__section-link">
+								<Link to="/library" className="site-footer__section-link">
 									Library
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/blog" className="site-footer__section-link">
+								<Link to="/blog" className="site-footer__section-link">
 									Articles
 								</Link>
 							</li>
@@ -47,7 +47,7 @@ export function SiteFooter() {
 						<ul className="site-footer__section-list">
 							<li className="site-footer__section-title">Company</li>
 							<li className="site-footer__section-item">
-								<Link href="/about" className="site-footer__section-link">
+								<Link to="/about" className="site-footer__section-link">
 									About Us
 								</Link>
 							</li>
@@ -59,12 +59,12 @@ export function SiteFooter() {
 								</a>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/portal" className="site-footer__section-link">
+								<Link to="/portal" className="site-footer__section-link">
 									Contributor Workspace
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/portal" className="site-footer__portal-link">
+								<Link to="/portal" className="site-footer__portal-link">
 									<LogIn size={18} aria-hidden="true" />
 									<span>Editor / Contributor login</span>
 								</Link>
@@ -74,28 +74,28 @@ export function SiteFooter() {
 							<li className="site-footer__section-title">Legal</li>
 							<li className="site-footer__section-item">
 								<Link
-									href="/policy/privacy"
+									to="/policy/privacy"
 									className="site-footer__section-link">
 									Privacy Policy
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
 								<Link
-									href="/policy/terms-and-conditions"
+									to="/policy/terms-and-conditions"
 									className="site-footer__section-link">
 									Terms & Conditions
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
 								<Link
-									href="/policy/terms-of-service"
+									to="/policy/terms-of-service"
 									className="site-footer__section-link">
 									Terms of Service
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
 								<Link
-									href="/policy/ai-governance"
+									to="/policy/ai-governance"
 									className="site-footer__section-link">
 									AI Governance Policy
 								</Link>
