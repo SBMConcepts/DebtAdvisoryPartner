@@ -1,3 +1,4 @@
+"use client"
 import { ListChecks, Compass, LineChart } from "lucide-react"
 import "./howitworks.css"
 
