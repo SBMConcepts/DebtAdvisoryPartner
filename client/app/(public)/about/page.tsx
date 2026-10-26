@@ -38,7 +38,7 @@ export default function AboutPage() {
 						</p>
 					</div>
 					<img
-						src="/about-entrepreneurs.jpg"
+						src="../../../public/about-entrepreneurs.jpg"
 						alt="South African professionals and a small business owner planning together"
 						width={1536}
 						height={1024}

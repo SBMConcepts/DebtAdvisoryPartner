@@ -113,7 +113,7 @@ export default function ToolPage() {
 						</p>
 					</div>
 					<img
-						src="../../public/tool-reassurance.jpg"
+						src="../../../public/tool-reassurance.jpg"
 						alt="South African customer reviewing a clear debt plan at home"
 						width={1536}
 						height={1024}

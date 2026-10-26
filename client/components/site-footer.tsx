@@ -11,7 +11,7 @@ export function SiteFooter() {
 					<Link to="/" className="site-footer__logo">
 						<img
 							className="site-footer__image"
-							src="/dawn_analytics_logo.png"
+							src="../../../public/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
 							width={846}
 							height={240}

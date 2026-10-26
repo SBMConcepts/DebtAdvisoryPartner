@@ -25,7 +25,7 @@ export function SiteHeader() {
 					<Link to="/" className="site-header__logo">
 						<img
 							className="site-header__image"
-							src="/dawn_analytics_logo.png"
+							src="../../../public/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
 							width="846"
 							height="240"

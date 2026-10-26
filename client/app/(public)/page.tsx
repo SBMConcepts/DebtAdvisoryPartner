@@ -36,7 +36,7 @@ export default function HeroSection() {
 					<div className="hero-section-right">
 						<div className="hero-section-mockup">
 							<img
-								src="../../public/home-family-planning.jpg"
+								src="../../../public/home-family-planning.jpg"
 								alt="South African couple calmly planning their household finances together"
 								width={1536}
 								height={1024}
