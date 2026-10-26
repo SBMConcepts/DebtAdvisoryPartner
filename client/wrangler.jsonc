@@ -3,7 +3,8 @@
 	"main": ".open-next/worker.js",
 	"name": "dawn-analytics-platform-web",
 	"compatibility_date": "2026-10-01",
-	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"compatibility_flags": ["nodejs_compat"],
+	"pages_build_output_dir": ".open-next/assets",
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS",
@@ -31,6 +32,8 @@
 
 	// 2. Add the environment variable
 	"vars": {
-		"API_ORIGIN": "https://www.dawn-analytics.com",
+		"vars": {
+			"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
+		},
 	},
 }
