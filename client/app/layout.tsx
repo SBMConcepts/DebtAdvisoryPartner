@@ -50,24 +50,6 @@ const structuredData = [
 		description:
 			"Educational debt-analysis tools and financial literacy resources for South Africans.",
 	},
-	{
-		"@context": "https://schema.org",
-		"@type": "WebSite",
-		name: "Dawn Analytics SA",
-		url: siteUrl,
-		description:
-			"Educational debt-analysis tools and financial literacy resources for South Africans.",
-	},
-	{
-		"@context": "https://schema.org",
-		"@type": "Organization",
-		name: "Dawn Analytics SA",
-		legalName: "Dawn Analytics Pty Ltd",
-		url: siteUrl,
-		description:
-			"Educational debt-analysis tools and financial literacy resources for South Africans.",
-		sameAs: ["https://www.linkedin.com/company/dawn-analytics-sa/"],
-	},
 ]
 
 export default function RootLayout({

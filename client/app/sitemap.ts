@@ -26,13 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			url: `${siteUrl}${path}`,
 			changeFrequency: (path === "" ? "weekly" : "monthly") as
 				"weekly" | "monthly",
-			priority: path === "" || path === "/tools" ? 1 : 0.7,
 		})),
 		...articles.map((article) => ({
 			url: `${siteUrl}/articles/${article.slug}`,
 			lastModified: new Date(article.date),
 			changeFrequency: "monthly" as const,
-			priority: 0.8,
 		})),
 	]
 }
