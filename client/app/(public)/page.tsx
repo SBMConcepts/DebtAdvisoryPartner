@@ -40,7 +40,6 @@ export default function HeroSection() {
 								alt="South African couple calmly planning their household finances together"
 								width={1536}
 								height={1024}
-								fetchPriority="high"
 								className=" aspect-4/3 w-full object-cover"
 							/>
 						</div>
