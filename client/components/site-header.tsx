@@ -1,10 +1,9 @@
 "use client"
-
-/* eslint-disable @next/next/no-img-element */
 import { Link } from "@tanstack/react-router"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import "./header.css"
+import Image from "next/image"
 
 const nav = [
 	{ href: "/", label: "Home" },
@@ -23,12 +22,12 @@ export function SiteHeader() {
 			<div className="site-header__container">
 				<div className="site-header__brand">
 					<Link to="/" className="site-header__logo">
-						<img
+						<Image
 							className="site-header__image"
 							src="../../../public/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
-							width="846"
-							height="240"
+							width={846}
+							height={240}
 						/>
 					</Link>
 				</div>

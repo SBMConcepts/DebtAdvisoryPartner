@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 import { Metadata } from "next"
 import "./about.css"
 import { BookOpen, Heart, ShieldCheck, Users } from "lucide-react"
+import Image from "next/image"
 
 export const metadata: Metadata = {
 	title:
@@ -37,11 +37,11 @@ export default function AboutPage() {
 							</em>
 						</p>
 					</div>
-					<img
-						src="../../../public/about-entrepreneurs.jpg"
+					<Image
+						src="/about-entrepreneurs.jpg"
 						alt="South African professionals and a small business owner planning together"
-						width={1536}
-						height={1024}
+						width={1024}
+						height={683}
 						className="about-page__section-image "
 					/>
 				</div>

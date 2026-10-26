@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import { Link } from "@tanstack/react-router"
 import { LogIn } from "lucide-react"
+import Image from "next/image"
 import "./footer.css"
 
 export function SiteFooter() {
@@ -9,7 +9,7 @@ export function SiteFooter() {
 			<div className="site-footer-container">
 				<div className="site-footer__brand">
 					<Link to="/" className="site-footer__logo">
-						<img
+						<Image
 							className="site-footer__image"
 							src="../../../public/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"

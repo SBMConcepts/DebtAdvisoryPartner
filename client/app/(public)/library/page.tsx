@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 "use client"
 import { useState, useMemo } from "react"
 import { resources } from "@/lib/content"
@@ -11,6 +10,7 @@ import {
 } from "lucide-react"
 
 import "./library.css"
+import Image from "next/image"
 
 const iconFor = (t: string) =>
 	t === "Excel" ? FileSpreadsheet
@@ -45,7 +45,7 @@ export default function LibraryPage() {
 							track debt and build long-term wealth.
 						</p>
 					</div>
-					<img
+					<Image
 						src={"../../../public/library-resources.jpg"}
 						alt="South African small business owner organising her finances"
 						width={1536}
