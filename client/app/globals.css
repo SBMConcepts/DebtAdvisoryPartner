@@ -13,6 +13,8 @@
 @import "../app/(public)/testimonial/testimonial.css";
 @import "../app/(public)/tools/tools.css";
 @import "../app/(public)/tools/strategycard.css";
+@import "../app/(public)/site-header/header.css";
+@import "../app/(public)/site-footer/footer.css";
 @theme inline {
 	/*Typography Scale*/
 	--page-title: 40px; /* 40px - Display, H1 fw-700*/

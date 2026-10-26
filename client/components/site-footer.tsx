@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { LogIn } from "lucide-react"
 import Image from "next/image"
-import "./footer.css"
 
 export function SiteFooter() {
 	return (
@@ -11,7 +10,7 @@ export function SiteFooter() {
 					<Link href="/" className="site-footer__logo">
 						<Image
 							className="site-footer__image"
-							src={"../../../public/dawn_analytics_logo.png"}
+							src="/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
 							width={846}
 							height={240}
@@ -28,17 +27,26 @@ export function SiteFooter() {
 						<ul className="site-footer__section-list">
 							<li className="site-footer__section-title">Product</li>
 							<li className="site-footer__section-item">
-								<Link href="/tools" className="site-footer__section-link">
+								<Link
+									href="/tools"
+									prefetch={false}
+									className="site-footer__section-link">
 									Dawn Debt Tool
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/library" className="site-footer__section-link">
+								<Link
+									href="/library"
+									prefetch={false}
+									className="site-footer__section-link">
 									Library
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/articles" className="site-footer__section-link">
+								<Link
+									href="/articles"
+									prefetch={false}
+									className="site-footer__section-link">
 									Articles
 								</Link>
 							</li>
@@ -47,7 +55,10 @@ export function SiteFooter() {
 						<ul className="site-footer__section-list">
 							<li className="site-footer__section-title">Company</li>
 							<li className="site-footer__section-item">
-								<Link href="/about" className="site-footer__section-link">
+								<Link
+									href="/about"
+									prefetch={false}
+									className="site-footer__section-link">
 									About Us
 								</Link>
 							</li>
@@ -59,12 +70,18 @@ export function SiteFooter() {
 								</a>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/portal" className="site-footer__section-link">
+								<Link
+									href="/portal"
+									prefetch={false}
+									className="site-footer__section-link">
 									Contributor Workspace
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/portal" className="site-footer__portal-link">
+								<Link
+									href="/portal"
+									prefetch={false}
+									className="site-footer__portal-link">
 									<LogIn size={18} aria-hidden="true" />
 									<span>Editor / Contributor login</span>
 								</Link>
@@ -75,6 +92,7 @@ export function SiteFooter() {
 							<li className="site-footer__section-item">
 								<Link
 									href="/policy/privacy"
+									prefetch={false}
 									className="site-footer__section-link">
 									Privacy Policy
 								</Link>
@@ -82,6 +100,7 @@ export function SiteFooter() {
 							<li className="site-footer__section-item">
 								<Link
 									href="/policy/terms-and-conditions"
+									prefetch={false}
 									className="site-footer__section-link">
 									Terms & Conditions
 								</Link>
@@ -89,6 +108,7 @@ export function SiteFooter() {
 							<li className="site-footer__section-item">
 								<Link
 									href="/policy/terms-of-service"
+									prefetch={false}
 									className="site-footer__section-link">
 									Terms of Service
 								</Link>
@@ -96,6 +116,7 @@ export function SiteFooter() {
 							<li className="site-footer__section-item">
 								<Link
 									href="/policy/ai-governance"
+									prefetch={false}
 									className="site-footer__section-link">
 									AI Governance Policy
 								</Link>

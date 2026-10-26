@@ -45,7 +45,7 @@ export default function LibraryPage() {
 						</p>
 					</div>
 					<Image
-						src={"../../../public/library-resources.jpg"}
+						src="/library-resources.jpg"
 						alt="South African small business owner organising her finances"
 						width={1536}
 						height={1024}
