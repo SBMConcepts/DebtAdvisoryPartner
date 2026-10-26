@@ -5,7 +5,6 @@ import {
 	monthLabel,
 	type StrategyResult,
 } from "@/lib/debt"
-import "../../app/(public)/tools/tools.css"
 
 type Props = { result: StrategyResult; comparison: StrategyResult }
 

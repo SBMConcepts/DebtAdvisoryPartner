@@ -1,6 +1,5 @@
 import { formatZAR, type Debt } from "@/lib/debt"
 import { Field, Row } from "./ui-bits"
-import "../../app/(public)/tools/tools.css"
 
 type Props = {
 	debts: Debt[]

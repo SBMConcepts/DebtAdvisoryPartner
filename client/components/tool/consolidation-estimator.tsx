@@ -6,7 +6,6 @@ import {
 	type StrategyResult,
 } from "@/lib/debt"
 import { Field, Stat } from "./ui-bits"
-import "../../app/(public)/tools/tools.css"
 
 type ConsolidationResult = StrategyResult & {
 	instalment: number

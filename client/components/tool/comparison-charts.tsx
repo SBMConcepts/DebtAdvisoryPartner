@@ -19,7 +19,6 @@ import {
 	type StrategyResult,
 } from "@/lib/debt"
 import { STRATEGY_COLORS } from "./strategy-cards"
-import "../../app/(public)/tools/tools.css"
 
 const GRID = "oklch(0.92 0.01 250)"
 const AXIS = "oklch(0.50 0.025 250)"
@@ -139,7 +138,7 @@ export function ComparisonCharts({ results, selected, debts }: Props) {
 			</div>
 
 			<div className="comparison-charts__chart">
-				<ResponsiveContainer>
+				<ResponsiveContainer width="100%" height="100%">
 					{view === "composition" ?
 						<AreaChart
 							data={compositionData}

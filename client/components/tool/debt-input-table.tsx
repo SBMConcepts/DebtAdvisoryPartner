@@ -6,7 +6,6 @@ import {
 	type Debt,
 	type DebtType,
 } from "@/lib/debt"
-import "../../app/(public)/tools/tools.css"
 
 type Props = {
 	debts: Debt[]

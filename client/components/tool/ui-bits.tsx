@@ -1,4 +1,3 @@
-import "../../app/(public)/tools/tools.css"
 export function Stat({
 	label,
 	value,
