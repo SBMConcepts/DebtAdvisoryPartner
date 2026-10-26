@@ -1,18 +1,8 @@
 "use client"
-import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, FileText } from "lucide-react"
 import { policies } from "./policy-content"
 import "./policy.css"
-
-export const metadata: Metadata = {
-	title: "Policies",
-	description:
-		"Read Dawn Analytics SA's privacy, service, and AI governance policies.",
-	alternates: {
-		canonical: "/policy",
-	},
-}
 
 export default function PolicyIndexPage() {
 	return (
