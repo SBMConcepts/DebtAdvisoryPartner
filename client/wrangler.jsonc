@@ -14,6 +14,23 @@
 			// see https://opennext.js.org/cloudflare/caching
 			"binding": "WORKER_SELF_REFERENCE",
 			"service": "dawn-analytics-platform-web",
+			"environment": "production",
 		},
 	],
+	// 1. Add the matching routes and custom domain
+	"routes": [
+		{
+			"pattern": "www.dawn-analytics.com/*",
+			"zone_name": "dawn-analytics.com",
+		},
+		{
+			"pattern": "www.dawn-analytics.com",
+			"custom_domain": true,
+		},
+	],
+
+	// 2. Add the environment variable
+	"vars": {
+		"API_ORIGIN": "https://www.dawn-analytics.com",
+	},
 }
