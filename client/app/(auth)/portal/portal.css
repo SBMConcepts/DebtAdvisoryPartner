@@ -1,11 +1,9 @@
 @import "../../globals.css";
-
 .portal-shell {
 	width: min(100% - 32px, 1120px);
 	margin: 0 auto;
 	padding: 56px 0 80px;
 }
-
 .portal-shell__header {
 	display: flex;
 	gap: 24px;
@@ -14,7 +12,6 @@
 	border-bottom: 1px solid var(--colour-line-500);
 	padding-bottom: 24px;
 }
-
 .portal-shell__eyebrow {
 	margin: 0 0 8px;
 	font-size: 13px;
@@ -23,30 +20,25 @@
 	text-transform: uppercase;
 	color: var(--colour-accent-500);
 }
-
 .portal-shell h1,
 .portal-shell h2,
 .portal-shell h3 {
 	margin: 0;
 	color: var(--colour-primary-500);
 }
-
 .portal-shell h1 {
 	font-size: 36px;
 	line-height: 1.15;
 }
-
 .portal-shell h2 {
 	font-size: 28px;
 	line-height: 1.2;
 }
-
 .portal-shell h3 {
 	font-family: var(--font-sans);
 	font-size: 16px;
 	line-height: 1.35;
 }
-
 .portal-shell__access-state {
 	margin: 0;
 	border: 1px solid var(--colour-line-500);
@@ -56,7 +48,6 @@
 	font-weight: 700;
 	color: var(--colour-secondary-500);
 }
-
 .portal-navigation {
 	display: flex;
 	gap: 4px;
@@ -65,7 +56,6 @@
 	border-bottom: 1px solid var(--colour-line-500);
 	overflow-x: auto;
 }
-
 .portal-navigation__link {
 	flex: 0 0 auto;
 	border-radius: 6px;
@@ -75,13 +65,11 @@
 	color: var(--colour-muted-500);
 	text-decoration: none;
 }
-
 .portal-navigation__link:hover,
 .portal-navigation__link.is-active {
 	background: rgb(45 138 158 / 0.1);
 	color: var(--colour-primary-500);
 }
-
 .portal-navigation__link:focus-visible,
 .portal-button:focus-visible,
 .portal-form input:focus-visible,
@@ -90,18 +78,15 @@
 	outline: 3px solid rgb(45 138 158 / 0.45);
 	outline-offset: 2px;
 }
-
 .portal-shell__content {
 	padding-top: 40px;
 }
-
 .portal-page-heading {
 	display: flex;
 	gap: 20px;
 	align-items: end;
 	justify-content: space-between;
 }
-
 .portal-page-heading p,
 .portal-empty-state p,
 .portal-muted-copy {
@@ -110,7 +95,6 @@
 	font-size: 15px;
 	line-height: 1.55;
 }
-
 .portal-empty-state {
 	margin-top: 28px;
 	border: 1px dashed var(--colour-line-500);
@@ -119,7 +103,6 @@
 	text-align: center;
 	background: rgb(45 138 158 / 0.035);
 }
-
 .portal-empty-state__actions,
 .portal-form__actions {
 	display: flex;
@@ -128,7 +111,6 @@
 	justify-content: center;
 	margin-top: 24px;
 }
-
 .portal-button {
 	display: inline-flex;
 	gap: 8px;
@@ -146,71 +128,59 @@
 	text-decoration: none;
 	cursor: pointer;
 }
-
 .portal-button:disabled {
 	opacity: 0.55;
 	cursor: not-allowed;
 }
-
 .portal-invitations {
 	margin-block: 24px;
 }
-
 .portal-invitations__link {
 	display: flex;
 	align-items: end;
 	gap: 8px;
 }
-
 .portal-invitations__link label {
 	flex: 1;
 	min-width: 0;
 }
-
 .portal-table-scroll {
 	max-width: 100%;
 	overflow-x: auto;
 	margin-top: 24px;
 }
-
 .portal-table {
 	width: 100%;
 	border-collapse: collapse;
 	text-align: left;
 	font-size: 14px;
 }
-
 .portal-table th,
 .portal-table td {
 	padding: 12px;
 	border-bottom: 1px solid var(--colour-line-500);
 	overflow-wrap: anywhere;
 }
-
 .portal-button:hover {
 	border-color: var(--colour-cta-primary-500);
 	background: var(--colour-cta-primary-500);
 	color: var(--colour-primary-500);
 }
-
 .portal-button--secondary {
 	border-color: var(--colour-line-500);
 	background: var(--colour-background-primary-500);
 	color: var(--colour-primary-500);
 }
-
 .portal-button--secondary:hover {
 	border-color: var(--colour-accent-500);
 	background: rgb(45 138 158 / 0.1);
 	color: var(--colour-primary-500);
 }
-
 .portal-form {
 	max-width: 760px;
 	display: grid;
 	gap: 20px;
 }
-
 .portal-form__field {
 	display: grid;
 	gap: 8px;
@@ -218,12 +188,10 @@
 	font-weight: 700;
 	color: var(--colour-secondary-500);
 }
-
 .portal-form__field span {
 	font-weight: 500;
 	color: var(--colour-muted-500);
 }
-
 .portal-form input,
 .portal-form textarea,
 .portal-form select {
@@ -237,23 +205,19 @@
 	line-height: 1.45;
 	color: var(--colour-primary-500);
 }
-
 .portal-form textarea {
 	resize: vertical;
 }
-
 .portal-form__row {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 16px;
 }
-
 .portal-form__tabs {
 	display: flex;
 	gap: 4px;
 	margin-bottom: 8px;
 }
-
 .portal-form__tabs button {
 	border: 0;
 	border-radius: 5px;
@@ -265,30 +229,25 @@
 	color: var(--colour-muted-500);
 	cursor: pointer;
 }
-
 .portal-form__tabs button.is-active {
 	background: rgb(45 138 158 / 0.1);
 	color: var(--colour-primary-500);
 }
-
 .portal-form__editor-toolbar {
 	display: flex;
 	gap: 16px;
 	align-items: center;
 	justify-content: space-between;
 }
-
 .portal-form__counter {
 	margin: 0 0 8px;
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--colour-muted-500);
 }
-
 .portal-form__article-body {
 	min-height: 320px;
 }
-
 .portal-form__preview {
 	min-height: 320px;
 	border: 1px solid var(--colour-line-500);
@@ -301,7 +260,6 @@
 	line-height: 1.65;
 	color: var(--colour-primary-500);
 }
-
 .portal-form__notice {
 	margin: 0;
 	border-left: 3px solid var(--colour-accent-500);
@@ -311,7 +269,6 @@
 	line-height: 1.5;
 	color: var(--colour-secondary-500);
 }
-
 .portal-upload-target {
 	display: grid;
 	gap: 8px;
@@ -322,23 +279,19 @@
 	text-align: center;
 	cursor: pointer;
 }
-
 .portal-upload-target input {
 	position: absolute;
 	width: 1px;
 	height: 1px;
 	opacity: 0;
 }
-
 .portal-upload-target strong {
 	color: var(--colour-primary-500);
 }
-
 .portal-upload-target span {
 	font-size: 14px;
 	color: var(--colour-muted-500);
 }
-
 .portal-review-notice {
 	max-width: 680px;
 	border: 1px solid var(--colour-line-500);
@@ -346,19 +299,16 @@
 	padding: 24px;
 	background: rgb(45 138 158 / 0.035);
 }
-
 .portal-editor-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 264px;
 	gap: 48px;
 }
-
 .portal-editor-aside {
 	align-self: start;
 	border-left: 2px solid var(--colour-accent-500);
 	padding-left: 16px;
 }
-
 .portal-editor-aside ul {
 	margin: 14px 0 0;
 	padding-left: 18px;
@@ -366,36 +316,29 @@
 	font-size: 14px;
 	line-height: 1.55;
 }
-
 .portal-form__actions--start {
 	justify-content: start;
 }
-
 @media (max-width: 640px) {
 	.portal-shell {
 		width: min(100% - 32px, 480px);
 		padding-top: 40px;
 	}
-
 	.portal-shell__header,
 	.portal-page-heading {
 		align-items: start;
 		flex-direction: column;
 	}
-
 	.portal-shell h1 {
 		font-size: 32px;
 	}
-
 	.portal-form__row {
 		grid-template-columns: 1fr;
 	}
-
 	.portal-editor-layout {
 		grid-template-columns: 1fr;
 		gap: 32px;
 	}
-
 	.portal-form__editor-toolbar {
 		align-items: start;
 		flex-direction: column;

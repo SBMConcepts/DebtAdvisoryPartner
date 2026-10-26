@@ -341,4 +341,61 @@ export class EditorialService {
 
     return submission;
   }
+
+  // Add this inside the EditorialService class
+
+  async getWorkspace(actor: EditorialActor) {
+    const articles = await this.listOwn(actor);
+    const user = await db.orm.public.User.where({ id: actor.id }).first();
+
+    return {
+      // Map properties to match what the Next.js frontend expects
+      articles: articles.map((a) => ({
+        id: a.id,
+        title: a.title,
+        status: a.status,
+        updated_at: a.updatedAt,
+        type: a.type,
+      })),
+      roles: [actor.role.toLowerCase()],
+      profile: {
+        display_name: user
+          ? `${user.firstName} ${user.lastName}`.trim()
+          : 'Dawn Contributor',
+        // Provide fallback if bio doesn't exist on User model
+        //bio: user?.bio || ' unknown',
+      },
+    };
+  }
+
+  async listPublished(search?: string, category?: string) {
+    // In a real scenario, push search/category down into the database query
+    const submissions = await db.orm.public.EditorialSubmission.where({
+      status: 'PUBLISHED',
+      type: 'ARTICLE',
+    }).all();
+
+    let filtered = submissions;
+
+    if (category && category !== 'All topics') {
+      filtered = filtered.filter((a) => a.category === category);
+    }
+    if (search) {
+      const q = search.toLowerCase();
+      filtered = filtered.filter(
+        (a) =>
+          a.title.toLowerCase().includes(q) ||
+          a.summary.toLowerCase().includes(q),
+      );
+    }
+
+    return filtered.map((a) => ({
+      id: a.id,
+      title: a.title,
+      excerpt: a.summary,
+      category: a.category,
+      kind: 'Article',
+      published_at: a.publishedAt,
+    }));
+  }
 }

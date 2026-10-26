@@ -26,35 +26,35 @@ import { EditorialService } from './editorial.service';
 
 export class ArticleDraftDto {
   @IsIn(['ARTICLE'])
-  type: 'ARTICLE';
+  type!: 'ARTICLE';
 
   @IsString()
   @Length(8, 140)
-  title: string;
+  title!: string;
 
   @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   @MaxLength(160)
-  slug: string;
+  slug!: string;
 
   @IsString()
   @Length(20, 300)
-  summary: string;
+  summary!: string;
 
   @IsString()
   @Length(1, 80)
-  category: string;
+  category!: string;
 
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(500)
   @IsString({ each: true })
   @Length(1, 20000, { each: true })
-  articleBody: string[];
+  articleBody!: string[];
 }
 
 export class ReviewDto {
   @IsIn(['APPROVED', 'CHANGES_REQUESTED', 'REJECTED'])
-  decision: 'APPROVED' | 'CHANGES_REQUESTED' | 'REJECTED';
+  decision!: 'APPROVED' | 'CHANGES_REQUESTED' | 'REJECTED';
 
   @IsOptional()
   @IsString()
@@ -65,20 +65,25 @@ export class ReviewDto {
 export class UpdateArticleDraftDto extends ArticleDraftDto {
   @IsInt()
   @Min(1)
-  revision: number;
+  revision!: number;
 }
 
 export class SubmitArticleDto {
   @IsOptional()
   @IsInt()
   @Min(1)
-  revision?: number;
+  revision!: number;
 }
 
 @Controller('editorial')
 @UseGuards(AuthGuard)
 export class EditorialController {
   constructor(private readonly editorial: EditorialService) {}
+
+  @Get('workspace')
+  getWorkspace(@CurrentActor() actor: AuthActor) {
+    return this.editorial.getWorkspace(actor);
+  }
 
   @Get('submissions')
   list(@CurrentActor() actor: AuthActor) {

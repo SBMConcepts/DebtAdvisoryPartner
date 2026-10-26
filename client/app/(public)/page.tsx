@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
+"use client"
 import { ArrowRight, ShieldCheck } from "lucide-react"
-import "./hero.css"
 import homeFamily from "../../public/home-family-planning.jpg"
+import "./hero.css"
 
 export default function HeroSection() {
 	return (

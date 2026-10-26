@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
-import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import "./globals.css"
 
 const siteUrl = "https://www.dawn-analytics.com"
 export const metadata: Metadata = {
