@@ -9,16 +9,15 @@ export const metadata: Metadata = {
 	title: "Contributor portal",
 	description:
 		"Submit and manage articles and library resources for Dawn Analytics.",
-	robots: {
-		index: false,
-		follow: false,
-	},
+	robots: { index: false, follow: false },
 }
 
 export default async function PortalLayout({
 	children,
 }: Readonly<{ children: ReactNode }>) {
+	// Directly leverages your auth.ts for secure, server-side validation
 	const user = await requirePortalUser()
+
 	return (
 		<section className="portal-shell">
 			<header className="portal-shell__header">
@@ -31,7 +30,7 @@ export default async function PortalLayout({
 				</p>
 				<LogoutButton />
 			</header>
-			<PortalNavigation role={user.role} />
+			<PortalNavigation />
 			<div className="portal-shell__content">{children}</div>
 		</section>
 	)
