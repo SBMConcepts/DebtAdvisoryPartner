@@ -2,7 +2,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
-import Image from "next/image"
+/* eslint-disable @next/next/no-img-element */
 
 const nav = [
 	{ href: "/", label: "Home" },
@@ -21,7 +21,7 @@ export function SiteHeader() {
 			<div className="site-header__container">
 				<div className="site-header__brand">
 					<Link href="/" className="site-header__logo">
-						<Image
+						<img
 							className="site-header__image"
 							src="/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"

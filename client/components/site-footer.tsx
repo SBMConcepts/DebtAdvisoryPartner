@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { LogIn } from "lucide-react"
-import Image from "next/image"
+/* eslint-disable @next/next/no-img-element */
 
 export function SiteFooter() {
 	return (
@@ -8,7 +8,7 @@ export function SiteFooter() {
 			<div className="site-footer-container">
 				<div className="site-footer__brand">
 					<Link href="/" className="site-footer__logo">
-						<Image
+						<img
 							className="site-footer__image"
 							src="/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"

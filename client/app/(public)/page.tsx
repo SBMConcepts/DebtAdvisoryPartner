@@ -1,7 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 import { ArrowRight, ShieldCheck } from "lucide-react"
-import "./hero.css"
-import Image from "next/image"
 
 export default function HeroSection() {
 	return (
@@ -35,12 +34,12 @@ export default function HeroSection() {
 					{/* Right — product mockup */}
 					<div className="hero-section-right">
 						<div className="hero-section-mockup">
-							<Image
+							<img
 								src="/home-family-planning.jpg"
 								alt="South African couple calmly planning their household finances together"
 								width={1024}
 								height={683}
-								className=" aspect-4/3 w-full object-cover"
+								className="aspect-4/3 w-full object-cover"
 							/>
 						</div>
 

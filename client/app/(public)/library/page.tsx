@@ -9,7 +9,7 @@ import {
 	Search,
 } from "lucide-react"
 
-import Image from "next/image"
+/* eslint-disable @next/next/no-img-element */
 
 const iconFor = (t: string) =>
 	t === "Excel" ? FileSpreadsheet
@@ -44,7 +44,7 @@ export default function LibraryPage() {
 							track debt and build long-term wealth.
 						</p>
 					</div>
-					<Image
+					<img
 						src="/library-resources.jpg"
 						alt="South African small business owner organising her finances"
 						width={1536}

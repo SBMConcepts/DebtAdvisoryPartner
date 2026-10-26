@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 import dynamic from "next/dynamic"
 import { useState, useMemo } from "react"
@@ -16,7 +17,6 @@ import { StrategyCards } from "@/components/tool/strategy-cards"
 import { ConsolidationEstimator } from "@/components/tool/consolidation-estimator"
 import { ProgressTimeline } from "@/components/tool/progress-timeline"
 import { AmortisationTable } from "@/components/tool/amortisation-table"
-import Image from "next/image"
 
 const ComparisonCharts = dynamic(
 	() =>
@@ -110,12 +110,12 @@ export default function ToolPage() {
 							the cost of each route.
 						</p>
 					</div>
-					<Image
+					<img
 						src="/tool-reassurance.jpg"
 						alt="South African customer reviewing a clear debt plan at home"
 						width={1536}
 						height={1024}
-						className="aspect-3/2 w-full rounded-lg border border-border object-cover shadow-(--shadow-soft)"
+						className="aspect-3/2 w-full rounded-lg border border-border object-cover shadow-soft"
 					/>
 				</div>
 			</section>

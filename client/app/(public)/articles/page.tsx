@@ -1,9 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 import Link from "next/link"
 import { articles } from "@/lib/content"
 import { ArrowRight } from "lucide-react"
 import { articleImages } from "../../../lib/article-images"
-import Image from "next/image"
 
 export default function ArticlesPage() {
 	const [feature, ...rest] = articles
@@ -27,7 +27,7 @@ export default function ArticlesPage() {
 					<Link
 						href={`/articles/${feature.slug}`}
 						className="articles-page__feature">
-						<Image
+						<img
 							src={articleImages[feature.slug].src}
 							alt={articleImages[feature.slug].alt}
 							width={1024}
@@ -69,7 +69,7 @@ export default function ArticlesPage() {
 							key={a.slug}
 							href={`/articles/${a.slug}`}
 							className="articles-page__card">
-							<Image
+							<img
 								src={articleImages[a.slug].src}
 								alt={articleImages[a.slug].alt}
 								width={1024}

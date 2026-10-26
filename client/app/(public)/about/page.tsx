@@ -1,7 +1,8 @@
+/* eslint-disable @next/next/no-img-element */
 import { Metadata } from "next"
 
 import { BookOpen, Heart, ShieldCheck, Users } from "lucide-react"
-import Image from "next/image"
+/* eslint-disable @next/next/no-img-element */
 export const metadata: Metadata = {
 	title:
 		"Dawn Analytics SA — About Us - Educational debt-analysis tools and financial literacy resources for South Africans.",
@@ -36,7 +37,7 @@ export default function AboutPage() {
 							</em>
 						</p>
 					</div>
-					<Image
+					<img
 						src="/about-entrepreneurs.jpg"
 						alt="South African professionals and a small business owner planning together"
 						width={1024}
