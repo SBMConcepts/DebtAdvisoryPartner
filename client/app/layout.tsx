@@ -33,25 +33,13 @@ export const metadata: Metadata = {
 		type: "website",
 		url: siteUrl,
 		siteName: "Dawn Analytics SA",
-		locale: "en_ZA",
+		locale: "en",
 	},
 	twitter: {
 		card: "summary_large_image",
 		site: "@dawnanalytics.sa",
 	},
 }
-
-const structuredData = [
-	{
-		"@context": "https://schema.org",
-		"@type": "Organization",
-		name: "Dawn Analytics SA",
-		legalName: "Dawn Analytics Pty Ltd",
-		url: siteUrl,
-		description:
-			"Educational debt-analysis tools and financial literacy resources for South Africans.",
-	},
-]
 
 export default function RootLayout({
 	children,
@@ -61,14 +49,8 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body>
-				<script
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-					}}
-				/>
+				<ChunkErrorHandler />
 				<div className="flex flex-col min-h-screen">
-					<ChunkErrorHandler />
 					<SiteHeader />
 					<main className="flex-1">{children}</main>
 					<SiteFooter />
