@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Metadata } from "next"
 import "./about.css"
-import aboutEntrepreneurs from "../../../public/about-entrepreneurs.jpg"
 import { BookOpen, Heart, ShieldCheck, Users } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -39,7 +38,7 @@ export default function AboutPage() {
 						</p>
 					</div>
 					<img
-						src={aboutEntrepreneurs.src}
+						src="../../public/about-entrepreneurs.jpg"
 						alt="South African professionals and a small business owner planning together"
 						width={1536}
 						height={1024}

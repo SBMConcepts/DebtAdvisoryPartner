@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 import { ArrowRight, ShieldCheck } from "lucide-react"
-import homeFamily from "../../public/home-family-planning.jpg"
 import "./hero.css"
 
 export default function HeroSection() {
@@ -37,7 +36,7 @@ export default function HeroSection() {
 					<div className="hero-section-right">
 						<div className="hero-section-mockup">
 							<img
-								src={homeFamily.src}
+								src="../../public/home-family-planning.jpg"
 								alt="South African couple calmly planning their household finances together"
 								width={1536}
 								height={1024}

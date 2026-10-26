@@ -9,7 +9,6 @@ import {
 	Download,
 	Search,
 } from "lucide-react"
-import libraryResources from "../../../public/library-resources.jpg"
 
 import "./library.css"
 
@@ -47,7 +46,7 @@ export default function LibraryPage() {
 						</p>
 					</div>
 					<img
-						src={libraryResources.src}
+						src={"../../public/library-resources.jpg"}
 						alt="South African small business owner organising her finances"
 						width={1536}
 						height={1024}

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 import dynamic from "next/dynamic"
-import { useMemo, useState } from "react"
+import { useState, useMemo } from "react"
 
 import {
 	simulate,
@@ -19,7 +19,6 @@ import { ProgressTimeline } from "@/components/tool/progress-timeline"
 import { AmortisationTable } from "@/components/tool/amortisation-table"
 import "./tools.css"
 import "./strategycard.css"
-import toolReassurance from "../../../public/tool-reassurance.jpg"
 
 const ComparisonCharts = dynamic(
 	() =>
@@ -114,7 +113,7 @@ export default function ToolPage() {
 						</p>
 					</div>
 					<img
-						src={toolReassurance.src}
+						src="../../public/tool-reassurance.jpg"
 						alt="South African customer reviewing a clear debt plan at home"
 						width={1536}
 						height={1024}
