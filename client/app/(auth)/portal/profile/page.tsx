@@ -34,8 +34,9 @@ export default async function ProfilePage() {
 							fontSize: "18px",
 							color: "var(--colour-primary-500)",
 							marginTop: "4px",
+							textTransform: "capitalize",
 						}}>
-						{user.role}
+						{user.role.toLowerCase()}
 					</p>
 				</div>
 			</div>
