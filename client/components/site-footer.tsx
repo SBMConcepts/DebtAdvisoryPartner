@@ -38,7 +38,7 @@ export function SiteFooter() {
 								</Link>
 							</li>
 							<li className="site-footer__section-item">
-								<Link href="/blog" className="site-footer__section-link">
+								<Link href="/articles" className="site-footer__section-link">
 									Articles
 								</Link>
 							</li>
