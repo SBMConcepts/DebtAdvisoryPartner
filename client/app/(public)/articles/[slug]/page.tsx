@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Metadata } from "next"
 import { articles } from "@/lib/content"
@@ -80,7 +80,7 @@ export default function ArticlePage({ params }: Props) {
 				}}
 			/>
 			<Link
-				to="/articles"
+				href="/articles"
 				className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-8">
 				<ArrowLeft className="h-4 w-4" /> Back to articles
 			</Link>
@@ -120,7 +120,7 @@ export default function ArticlePage({ params }: Props) {
 					Open the Dawn-Debt Tool to plan your own payoff strategy.
 				</p>
 				<Link
-					to="/tools"
+					href="/tools"
 					className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground">
 					Open Dawn-Debt Tool
 				</Link>

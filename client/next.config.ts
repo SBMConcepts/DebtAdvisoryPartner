@@ -1,8 +1,9 @@
+// /client/next.config.ts
 import type { NextConfig } from "next"
-import path from "path"
 
 const nextConfig: NextConfig = {
-	output: "standalone",
+	// Do NOT use output: "standalone" with opennextjs-cloudflare
+	transpilePackages: ["@dawn/financial-domain"],
 	async rewrites() {
 		const origin = process.env.AUTH_API_ORIGIN
 		if (process.env.NODE_ENV !== "production" || !origin) return []
@@ -13,9 +14,6 @@ const nextConfig: NextConfig = {
 			)
 		}
 		return [{ source: "/api/:path*", destination: `${upstream.origin}/:path*` }]
-	},
-	turbopack: {
-		root: path.resolve(__dirname, ".."),
 	},
 }
 

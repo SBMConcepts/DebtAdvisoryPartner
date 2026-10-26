@@ -10,11 +10,10 @@
 		"packages/*"
 	],
 	"scripts": {
-		"predev": "npm run build --workspace @dawn/financial-domain",
 		"dev": "npm run dev --workspace=client",
 		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client",
-		"lint": "npm run lint --workspace client && npm run lint --workspace server",
-		"typecheck": "npm run typecheck --workspace client && npm run typecheck --workspace server"
+		"lint": "npm run lint --workspace client",
+		"typecheck": "npm run typecheck --workspace client"
 	},
 	"allowScripts": {
 		"esbuild@0.27.7": true,

@@ -1,5 +1,4 @@
 "use client"
-import "./testimonial.css"
 
 export default function Testimonial() {
 	return (

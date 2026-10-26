@@ -1,6 +1,5 @@
 "use client"
 import { TrendingDown, Snowflake, Layers } from "lucide-react"
-import "./strategiespage.css"
 
 export default function StrategiesPage() {
 	return (

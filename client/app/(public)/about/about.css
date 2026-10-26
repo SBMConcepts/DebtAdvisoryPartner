@@ -1,5 +1,3 @@
-@import "../../globals.css";
-
 .about-page__section {
 	border-bottom: 1px solid var(--colour-border);
 	background: var(--colour-background);

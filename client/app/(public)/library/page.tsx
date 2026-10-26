@@ -9,7 +9,6 @@ import {
 	Search,
 } from "lucide-react"
 
-import "./library.css"
 import Image from "next/image"
 
 const iconFor = (t: string) =>

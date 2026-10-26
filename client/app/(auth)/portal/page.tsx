@@ -1,11 +1,10 @@
-import { Link } from "@tanstack/react-router"
+import Link from "next/link"
 import { cookies } from "next/headers"
 import { FilePlus } from "lucide-react"
 import { requirePortalUser } from "@/lib/auth"
 import type { Submission } from "@/lib/portal-api-handler"
 import { RefreshSubmissionsButton } from "./refresh-button"
 export const metadata = { title: "Submissions | Dawn Analytics" }
-import "./portal.css"
 
 const statusLabels: Record<string, string> = {
 	DRAFT: "Draft",
@@ -64,14 +63,14 @@ export default async function MySubmissionsPage({
 
 			<div className="portal-form__tabs" style={{ marginTop: "24px" }}>
 				<Link
-					to="?status=all"
+					href="?status=all"
 					className={`portal-navigation__link ${selected === "ALL" ? "is-active" : ""}`}>
 					All <span className="portal-muted-copy">({submissions.length})</span>
 				</Link>
 				{Object.entries(statusLabels).map(([key, label]) => (
 					<Link
 						key={key}
-						to={`?status=${key.toLowerCase()}`}
+						href={`?status=${key.toLowerCase()}`}
 						className={`portal-navigation__link ${selected === key ? "is-active" : ""}`}>
 						{label}{" "}
 						<span className="portal-muted-copy">
@@ -86,7 +85,7 @@ export default async function MySubmissionsPage({
 					<div
 						className="portal-form__actions"
 						style={{ justifyContent: "flex-start", marginTop: "24px" }}>
-						<Link className="portal-button" to="/portal/article">
+						<Link className="portal-button" href="/portal/article">
 							<FilePlus size={18} aria-hidden="true" /> Write an article
 						</Link>
 					</div>
@@ -105,7 +104,7 @@ export default async function MySubmissionsPage({
 									<tr key={item.id}>
 										<td>
 											<Link
-												to={`/portal/${item.type === "ARTICLE" ? "article" : "resource"}?id=${encodeURIComponent(item.id)}`}
+												href={`/portal/${item.type === "ARTICLE" ? "article" : "resource"}?id=${encodeURIComponent(item.id)}`}
 												style={{
 													color: "var(--colour-primary-500)",
 													fontWeight: 700,
@@ -131,7 +130,7 @@ export default async function MySubmissionsPage({
 					aria-labelledby="submissions-empty-title">
 					<h3 id="submissions-empty-title">No submissions to display</h3>
 					<div className="portal-empty-state__actions">
-						<Link className="portal-button" to="/portal/article">
+						<Link className="portal-button" href="/portal/article">
 							Write an article
 						</Link>
 					</div>

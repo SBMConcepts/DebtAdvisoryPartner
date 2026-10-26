@@ -1,8 +1,7 @@
 "use client"
-import { Link } from "@tanstack/react-router"
+import Link from "next/link"
 import { articles } from "@/lib/content"
 import { ArrowRight } from "lucide-react"
-import "./articlespage.css"
 import { articleImages } from "../../../lib/article-images"
 import Image from "next/image"
 
@@ -26,7 +25,7 @@ export default function ArticlesPage() {
 			<section className="articles-page__articles">
 				{feature && (
 					<Link
-						to={`/articles/${feature.slug}`}
+						href={`/articles/${feature.slug}`}
 						className="articles-page__feature">
 						<Image
 							src={articleImages[feature.slug].src}
@@ -68,7 +67,7 @@ export default function ArticlesPage() {
 					{rest.map((a) => (
 						<Link
 							key={a.slug}
-							to={`/articles/${a.slug}`}
+							href={`/articles/${a.slug}`}
 							className="articles-page__card">
 							<Image
 								src={articleImages[a.slug].src}

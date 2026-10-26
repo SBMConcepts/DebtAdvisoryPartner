@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@import "../app/(public)/hero.css";
+@import "../app/(auth)/portal/portal.css";
+@import "../app/(public)/about/about.css";
+@import "../app/(public)/articles/articlespage.css";
+@import "../app/(public)/cta/closingcta.css";
+@import "../app/(public)/faq/faq.css";
+@import "../app/(public)/howitworks/howitworks.css";
+@import "../app/(public)/library/library.css";
+@import "../app/(public)/policy/policy.css";
+@import "../app/(public)/strategies/strategiespage.css";
+@import "../app/(public)/testimonial/testimonial.css";
+@import "../app/(public)/tools/tools.css";
+@import "../app/(public)/tools/strategycard.css";
 @theme inline {
 	/*Typography Scale*/
 	--page-title: 40px; /* 40px - Display, H1 fw-700*/

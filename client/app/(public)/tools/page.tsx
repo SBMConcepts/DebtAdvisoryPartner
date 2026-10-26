@@ -16,8 +16,6 @@ import { StrategyCards } from "@/components/tool/strategy-cards"
 import { ConsolidationEstimator } from "@/components/tool/consolidation-estimator"
 import { ProgressTimeline } from "@/components/tool/progress-timeline"
 import { AmortisationTable } from "@/components/tool/amortisation-table"
-import "./tools.css"
-import "./strategycard.css"
 import Image from "next/image"
 
 const ComparisonCharts = dynamic(

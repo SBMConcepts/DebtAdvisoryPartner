@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react"
 import { useSearchParams } from "next/navigation"
-import { Link } from "@tanstack/react-router"
+import Link from "next/link"
 import { Save, Send } from "lucide-react"
 import { portalApi, SessionExpiredError } from "@/lib/api"
 
@@ -346,7 +346,7 @@ function ArticleEditor({ submissionId }: { submissionId?: string }) {
 				)}
 				{expired && (
 					<Link
-						to="/auth"
+						href="/auth"
 						target="_blank"
 						rel="noopener noreferrer"
 						className="portal-button">
@@ -354,7 +354,7 @@ function ArticleEditor({ submissionId }: { submissionId?: string }) {
 					</Link>
 				)}
 				{draft && (
-					<Link to={`/portal/article?id=${encodeURIComponent(draft.id)}`}>
+					<Link href={`/portal/article?id=${encodeURIComponent(draft.id)}`}>
 						Saved article
 					</Link>
 				)}

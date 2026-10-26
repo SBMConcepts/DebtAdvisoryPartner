@@ -1,5 +1,4 @@
 "use client"
-import "./closingcta.css"
 import { ArrowRight } from "lucide-react"
 
 export default function ClosingCTA() {
