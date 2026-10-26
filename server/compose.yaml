@@ -17,9 +17,9 @@ services:
 
   cloudflared:
     image: cloudflare/cloudflared:latest
-    command: tunnel --no-autoupdate run
+    command: tunnel --no-autoupdate run --token 0fa413be-08d1-4ec3-a36c-7c191d68d445
     environment:
-      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+      - TUNNEL_TOKEN=0fa413be-08d1-4ec3-a36c-7c191d68d445
     restart: unless-stopped
     extra_hosts:
       - 'host.docker.internal:host-gateway' # needed on Linux; built-in on Docker Desktop
