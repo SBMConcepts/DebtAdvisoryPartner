@@ -17,7 +17,7 @@ import { InvitationsService } from './invitations.service';
 export class InviteContributorDto {
   @IsEmail()
   @MaxLength(254)
-  email: string;
+  email!: string; // Added '!' for strict property initialization
 }
 
 @Controller('auth/invitations')

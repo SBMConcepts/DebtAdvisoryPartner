@@ -18,7 +18,7 @@ import { authSettings, type AuthActor } from './auth-policy';
 
 export class InvitedLoginDto {
   @Matches(/^[a-zA-Z0-9_-]{43}$/)
-  token: string;
+  token!: string; // Added '!' for strict property initialization
 }
 
 @Controller('auth')
