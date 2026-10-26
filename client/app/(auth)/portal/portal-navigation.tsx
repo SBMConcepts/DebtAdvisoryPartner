@@ -36,6 +36,7 @@ export function PortalNavigation() {
 					<Link
 						key={item.href}
 						href={item.href}
+						prefetch={false}
 						aria-current={active ? "page" : undefined}
 						className={`portal-navigation__link${active ? " is-active" : ""}`}
 						style={{

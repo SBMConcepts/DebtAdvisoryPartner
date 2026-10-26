@@ -26,6 +26,7 @@ export default function ArticlesPage() {
 				{feature && (
 					<Link
 						href={`/articles/${feature.slug}`}
+						prefetch={false}
 						className="articles-page__feature">
 						<img
 							src={articleImages[feature.slug].src}
@@ -68,7 +69,8 @@ export default function ArticlesPage() {
 						<Link
 							key={a.slug}
 							href={`/articles/${a.slug}`}
-							className="articles-page__card">
+							className="articles-page__card"
+							prefetch={false}>
 							<img
 								src={articleImages[a.slug].src}
 								alt={articleImages[a.slug].alt}

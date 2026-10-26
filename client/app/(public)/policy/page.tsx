@@ -23,6 +23,7 @@ export default function PolicyIndexPage() {
 						<Link
 							key={policy.slug}
 							href={`/policy/${policy.slug}`}
+							prefetch={false}
 							className="policy-index__item">
 							<FileText aria-hidden="true" />
 							<div>

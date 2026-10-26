@@ -347,6 +347,7 @@ function ArticleEditor({ submissionId }: { submissionId?: string }) {
 				{expired && (
 					<Link
 						href="/auth"
+						prefetch={false}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="portal-button">
@@ -354,7 +355,9 @@ function ArticleEditor({ submissionId }: { submissionId?: string }) {
 					</Link>
 				)}
 				{draft && (
-					<Link href={`/portal/article?id=${encodeURIComponent(draft.id)}`}>
+					<Link
+						href={`/portal/article?id=${encodeURIComponent(draft.id)}`}
+						prefetch={false}>
 						Saved article
 					</Link>
 				)}

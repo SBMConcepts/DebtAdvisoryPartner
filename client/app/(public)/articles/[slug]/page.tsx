@@ -81,6 +81,7 @@ export default function ArticlePage({ params }: Props) {
 			/>
 			<Link
 				href="/articles"
+				prefetch={false}
 				className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground mb-8">
 				<ArrowLeft className="h-4 w-4" /> Back to articles
 			</Link>
@@ -121,6 +122,7 @@ export default function ArticlePage({ params }: Props) {
 				</p>
 				<Link
 					href="/tools"
+					prefetch={false}
 					className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground">
 					Open Dawn-Debt Tool
 				</Link>

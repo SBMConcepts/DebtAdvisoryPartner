@@ -174,7 +174,7 @@ export function InvitationsManager() {
 				</p>
 			)}
 			{expired && (
-				<Link href="/auth" className="portal-button">
+				<Link href="/auth" className="portal-button" prefetch={false}>
 					Sign in again
 				</Link>
 			)}

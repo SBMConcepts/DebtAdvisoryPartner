@@ -43,7 +43,10 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
 		<article className="policy-document">
 			<div className="policy-container policy-document__layout">
 				<div className="policy-document__heading">
-					<Link href="/policy" className="policy-document__back-link">
+					<Link
+						href="/policy"
+						prefetch={false}
+						className="policy-document__back-link">
 						<ArrowLeft aria-hidden="true" />
 						All policies
 					</Link>

@@ -20,7 +20,7 @@ export function SiteHeader() {
 		<header className="site-header">
 			<div className="site-header__container">
 				<div className="site-header__brand">
-					<Link href="/" className="site-header__logo">
+					<Link href="/" className="site-header__logo " prefetch={false}>
 						<img
 							className="site-header__image"
 							src="/dawn_analytics_logo.png"
