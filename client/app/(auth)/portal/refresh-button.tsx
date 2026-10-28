@@ -27,7 +27,7 @@ export function RefreshSubmissionsButton() {
 			aria-label="Refresh submissions"
 			onClick={handleRefresh}>
 			<RefreshCw
-				size={18}
+				size={16}
 				aria-hidden="true"
 				className={refreshing ? "animate-spin" : ""}
 			/>

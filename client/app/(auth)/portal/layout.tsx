@@ -4,7 +4,7 @@ import { PortalNavigation } from "./portal-navigation"
 import { LogoutButton } from "./logout-button"
 
 export const metadata: Metadata = {
-	title: "Contributor portal",
+	title: "Dawn Analytics Portal",
 	description:
 		"Submit and manage articles and library resources for Dawn Analytics.",
 	robots: { index: false, follow: false },

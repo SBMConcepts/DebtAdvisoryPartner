@@ -378,13 +378,13 @@ function ArticleEditor({ submissionId }: { submissionId?: string }) {
 								type="button"
 								disabled={disabled}
 								onClick={() => save(false)}>
-								<Save size={18} aria-hidden="true" /> Save draft
+								<Save size={16} aria-hidden="true" /> Save draft
 							</button>
 							<button
 								className="portal-button"
 								type="submit"
 								disabled={disabled}>
-								<Send size={18} aria-hidden="true" /> Submit for review
+								<Send size={16} aria-hidden="true" /> Submit for review
 							</button>
 						</div>
 					</form>
