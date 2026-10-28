@@ -1,5 +1,5 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
+	"$schema": "../dawn-analytics-platform-web/node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "dawn-analytics-platform-web",
 	"compatibility_date": "2026-10-13",
@@ -14,7 +14,6 @@
 			// see https://opennext.js.org/cloudflare/caching
 			"binding": "WORKER_SELF_REFERENCE",
 			"service": "dawn-analytics-platform-web",
-			"environment": "production",
 		},
 	],
 	// 1. Add the matching routes and custom domain
@@ -38,6 +37,7 @@
 		"GOOGLE_CLIENT_ID": "191927410499-74dipvbil0uaddac90ojj6rorectekmc.apps.googleusercontent.com",
 		"GOOGLE_REDIRECT_URI": "https://www.dawn-analytics.com/api/auth/google/callback",
 		"GOOGLE_WORKSPACE_DOMAIN": "dawn-analytics.com",
+		"NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
 		"NODE_VERSION": "22 (or >=20.0.0)",
 		"PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
 		"PAYSTACK_SECRET_KEY": "sk_test_ac521798417b1d21fc151fd38bd2e09f2f557eb7",
