@@ -20,8 +20,5 @@ jobs:
           node-version: "22" # Matching package.json engine constraint
           cache: "npm"
 
-      - name: Install Monorepo Dependencies
-        run: npm ci
-
       - name: Run Gemini CLI
         uses: google-github-actions/run-gemini-cli@v0.1.22

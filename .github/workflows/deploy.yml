@@ -20,9 +20,6 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Install Monorepo Dependencies
-        run: npm ci
-
       - name: Build Financial Domain Package
         run: npm run build --workspace @dawn/financial-domain
 
