@@ -1,6 +1,6 @@
 import { requirePortalUser } from "@/lib/auth"
 
-export const metadata = { title: "Your Profile | Dawn Analytics" }
+export const metadata = { title: "Your Profile | Dawn Analytics SA" }
 
 export default async function ProfilePage() {
 	const user = await requirePortalUser()
