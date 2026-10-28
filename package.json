@@ -33,6 +33,8 @@
 		"typescript": "^5.9.3"
 	},
 	"dependencies": {
+		"@google/adk": "^2.3.0",
+		"@google/adk-devtools": "^2.3.0",
 		"@nestjs/cli": "7.2.0",
 		"@prisma/orm-postgres": "^8.0.0-rc.21"
 	}
