@@ -3,14 +3,14 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"dev": "next dev -p 3000 -H 0.0.0.0",
-		"build": "opennextjs-cloudflare build",
+		"dev": "next dev",
+		"build": "next build && npx @opennextjs/cloudflare",
 		"build:next": "next build",
-		"start": "next start -p 3000 -H 0.0.0.0",
+		"start": "next start",
 		"lint": "eslint",
 		"typecheck": "tsc --noEmit",
 		"preview": "opennextjs-cloudflare build &&opennextjs-cloudflare preview",
-		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+		"deploy": "wrangler pages deploy .open-next/cloudflare",
 		"upload": "opennextjs-cloudflare upload",
 		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
 	},

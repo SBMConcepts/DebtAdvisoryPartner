@@ -28,10 +28,10 @@
     ENV NODE_ENV=production
     
     COPY package*.json ./
-    COPY --from=builder /app/node_modules ./node_modules
-    COPY --from=builder /app/packages/financial-domain/dist ./packages/financial-domain/dist
-    COPY --from=builder /app/server/dist ./server/dist
-    COPY --from=builder /app/server/package*.json ./server/
+    COPY --from=builder /server/node_modules ./node_modules
+    COPY --from=builder /server/packages/financial-domain/dist ./packages/financial-domain/dist
+    COPY --from=builder /server/server/dist ./server/dist
+    COPY --from=builder /server/server/package*.json ./server/
     
     EXPOSE 3000
     CMD ["npm", "run", "start:prod", "--workspace=server"]

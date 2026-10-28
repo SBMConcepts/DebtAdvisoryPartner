@@ -81,6 +81,8 @@ jobs:
 
       - name: Downcase Repository Owner for Docker Image Path
         run: echo "IMAGE_REPOSITORY=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+        env:
+          IMAGE_REPOSITORY: ${{ env.IMAGE_REPOSITORY }}
 
       - name: Build and Push Server Docker Image
         uses: docker/build-push-action@v6
