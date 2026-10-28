@@ -10,7 +10,7 @@
     "prestart": "npm run build --workspace @dawn/financial-domain",
     "prestart:dev": "npm run build --workspace @dawn/financial-domain",
     "prebuild": "npm run build --workspace @dawn/financial-domain",
-    "build": "nest build",
+    "build": "npm run build --workspace @dawn/financial-domain",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "npm run contract:emit && nest start",
     "start:dev": "npm run contract:emit && nest start --watch",
