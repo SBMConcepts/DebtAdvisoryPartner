@@ -1,29 +1,30 @@
 import { config } from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { definePrismaConfig } from 'prisma/config';
-import { defineConfig as defineComposerConfig } from '@prisma/composer/config';
+
+// Correct imports:
+import { definePrismaConfig } from 'prisma/config'; // root wrapper
+import { defineConfig as ormConfig } from '@prisma/orm-postgres/config'; // orm section helper
+import { defineConfig as composerConfig } from '@prisma/composer/config'; // composer section helper
+import { nodeBuild } from '@prisma/composer/node/control';
 import {
   prismaCloud,
   prismaState,
 } from '@prisma/composer-prisma-cloud/control';
-import { defineConfig } from '@prisma/orm-postgres/config';
 
 const environmentDirectory = dirname(fileURLToPath(import.meta.url));
 
-config({ path: resolve(environmentDirectory, '.env.local') });
-config({ path: resolve(environmentDirectory, '.env.prod') });
 config({ path: resolve(environmentDirectory, '.env') });
 
 export default definePrismaConfig({
-  composer: defineComposerConfig({
-    extensions: [prismaCloud()],
+  composer: composerConfig({
+    extensions: [prismaCloud(), nodeBuild()],
     state: prismaState(),
   }),
-  orm: defineConfig({
-    contract: resolve(environmentDirectory, 'src/prisma/contract.prisma'),
+  orm: ormConfig({
+    contract: resolve(environmentDirectory, 'src/prisma/schema.prisma'),
     db: {
-      connection: process.env['DATABASE_URL'],
+      connection: process.env['DATABASE_URL']!,
     },
     migrations: {
       dir: resolve(environmentDirectory, 'src/prisma/migrations'),
