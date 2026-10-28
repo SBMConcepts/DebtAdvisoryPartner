@@ -24,6 +24,8 @@ const categories = [
 	"Habits",
 	"Legal and rights",
 	"Small business",
+	"Finance",
+	"Other",
 ]
 
 type EditorTab = "write" | "preview"
@@ -231,160 +233,173 @@ function ArticleEditor({ submissionId }: { submissionId?: string }) {
 	}
 
 	return (
-		<div className="portal-editor-layout">
-			<form
-				className="portal-form"
-				onSubmit={handleSubmit}
-				onChange={() => setDirty(true)}
-				noValidate
-				aria-busy={busy || loading}>
-				<div className="portal-page-heading">
-					<div>
-						<h2>Write an article</h2>
-						<p>Use plain language and practical South African context.</p>
-					</div>
-				</div>
-				{loading && <p role="status">Loading article...</p>}
-				{draft && (
-					<p>
-						Status: {draft.status.toLowerCase().replaceAll("_", " ")} | Revision{" "}
-						{draft.revision}
-					</p>
-				)}
+		<div className="portal-page">
+			<header className="portal-page__header">
+				<h1 className="portal-page__title">Write an article</h1>
+				<p className="mt-2 text-sm">
+					Use plain language and practical South African context.
+				</p>
+			</header>
 
-				<label className="portal-form__field">
-					Title
-					<input
-						value={title}
-						onChange={(event) => setTitle(event.target.value)}
-						maxLength={140}
-						disabled={disabled}
-						aria-describedby="article-title-limit"
-					/>
-					<span id="article-title-limit">{title.length}/140</span>
-				</label>
+			<div className="flex flex-col lg:flex-row gap-6">
+				<section className="portal-card flex-1">
+					<form
+						className="portal-form"
+						onSubmit={handleSubmit}
+						onChange={() => setDirty(true)}
+						noValidate
+						aria-busy={busy || loading}>
+						{loading && <p role="status">Loading article...</p>}
+						{draft && (
+							<p>
+								Status: {draft.status.toLowerCase().replaceAll("_", " ")} |
+								Revision {draft.revision}
+							</p>
+						)}
 
-				<label className="portal-form__field">
-					Slug
-					<input value={slug} readOnly aria-describedby="article-slug-hint" />
-					<span id="article-slug-hint">
-						Generated from the title and stored as the article URL identifier.
-					</span>
-				</label>
+						<label className="portal-form__field">
+							Title
+							<input
+								value={title}
+								onChange={(event) => setTitle(event.target.value)}
+								maxLength={140}
+								disabled={disabled}
+								aria-describedby="article-title-limit"
+							/>
+							<span id="article-title-limit">{title.length}/140</span>
+						</label>
 
-				<label className="portal-form__field">
-					Summary
-					<textarea
-						rows={3}
-						value={summary}
-						onChange={(event) => setSummary(event.target.value)}
-						maxLength={300}
-						disabled={disabled}
-						aria-describedby="article-summary-limit"
-					/>
-					<span id="article-summary-limit">{summary.length}/300</span>
-				</label>
+						<label className="portal-form__field">
+							Slug
+							<input
+								value={slug}
+								readOnly
+								aria-describedby="article-slug-hint"
+							/>
+							<span id="article-slug-hint">
+								Generated from the title and stored as the article URL
+								identifier.
+							</span>
+						</label>
 
-				<label className="portal-form__field">
-					Category
-					<select
-						disabled={disabled}
-						value={category}
-						onChange={(event) => setCategory(event.target.value)}>
-						{categories.map((item) => (
-							<option key={item}>{item}</option>
-						))}
-					</select>
-				</label>
+						<label className="portal-form__field">
+							Summary
+							<textarea
+								rows={3}
+								value={summary}
+								onChange={(event) => setSummary(event.target.value)}
+								maxLength={300}
+								disabled={disabled}
+								aria-describedby="article-summary-limit"
+							/>
+							<span id="article-summary-limit">{summary.length}/300</span>
+						</label>
 
-				<div>
-					<div className="portal-form__editor-toolbar">
-						<div
-							className="portal-form__tabs"
-							role="tablist"
-							aria-label="Article editor view">
+						<label className="portal-form__field">
+							Category
+							<select
+								disabled={disabled}
+								value={category}
+								onChange={(event) => setCategory(event.target.value)}>
+								{categories.map((item) => (
+									<option key={item}>{item}</option>
+								))}
+							</select>
+						</label>
+
+						<div>
+							<div className="portal-form__editor-toolbar">
+								<div
+									className="portal-form__tabs"
+									role="tablist"
+									aria-label="Article editor view">
+									<button
+										type="button"
+										role="tab"
+										aria-selected={tab === "write"}
+										className={tab === "write" ? "is-active" : undefined}
+										onClick={() => setTab("write")}>
+										Write
+									</button>
+									<button
+										type="button"
+										role="tab"
+										aria-selected={tab === "preview"}
+										className={tab === "preview" ? "is-active" : undefined}
+										onClick={() => setTab("preview")}>
+										Preview
+									</button>
+								</div>
+								<p className="portal-form__counter">
+									{words} words | {readTimeFor(body)}
+								</p>
+							</div>
+							{tab === "write" ?
+								<textarea
+									className="portal-form__article-body"
+									aria-label="Article body"
+									placeholder="Start writing your article here."
+									value={body}
+									disabled={disabled}
+									onChange={(event) => setBody(event.target.value)}
+								/>
+							:	<div className="portal-form__preview" role="tabpanel">
+									{body || "Your article preview will appear here."}
+								</div>
+							}
+						</div>
+
+						{notice && (
+							<p className="portal-form__notice" role="status">
+								{notice}
+							</p>
+						)}
+						{expired && (
+							<Link
+								href="/auth"
+								prefetch={false}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="portal-button">
+								Sign in again (new tab)
+							</Link>
+						)}
+						{draft && (
+							<Link
+								href={`/portal/article?id=${encodeURIComponent(draft.id)}`}
+								prefetch={false}>
+								Saved article
+							</Link>
+						)}
+
+						<div className="portal-form__actions">
 							<button
+								className="portal-button portal-button--secondary"
 								type="button"
-								role="tab"
-								aria-selected={tab === "write"}
-								className={tab === "write" ? "is-active" : undefined}
-								onClick={() => setTab("write")}>
-								Write
+								disabled={disabled}
+								onClick={() => save(false)}>
+								<Save size={18} aria-hidden="true" /> Save draft
 							</button>
 							<button
-								type="button"
-								role="tab"
-								aria-selected={tab === "preview"}
-								className={tab === "preview" ? "is-active" : undefined}
-								onClick={() => setTab("preview")}>
-								Preview
+								className="portal-button"
+								type="submit"
+								disabled={disabled}>
+								<Send size={18} aria-hidden="true" /> Submit for review
 							</button>
 						</div>
-						<p className="portal-form__counter">
-							{words} words | {readTimeFor(body)}
-						</p>
-					</div>
-					{tab === "write" ?
-						<textarea
-							className="portal-form__article-body"
-							aria-label="Article body"
-							placeholder="Start writing your article here."
-							value={body}
-							disabled={disabled}
-							onChange={(event) => setBody(event.target.value)}
-						/>
-					:	<div className="portal-form__preview" role="tabpanel">
-							{body || "Your article preview will appear here."}
-						</div>
-					}
-				</div>
+					</form>
+				</section>
 
-				{notice && (
-					<p className="portal-form__notice" role="status">
-						{notice}
-					</p>
-				)}
-				{expired && (
-					<Link
-						href="/auth"
-						prefetch={false}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="portal-button">
-						Sign in again (new tab)
-					</Link>
-				)}
-				{draft && (
-					<Link
-						href={`/portal/article?id=${encodeURIComponent(draft.id)}`}
-						prefetch={false}>
-						Saved article
-					</Link>
-				)}
-
-				<div className="portal-form__actions">
-					<button
-						className="portal-button portal-button--secondary"
-						type="button"
-						disabled={disabled}
-						onClick={() => save(false)}>
-						<Save size={18} aria-hidden="true" /> Save draft
-					</button>
-					<button className="portal-button" type="submit" disabled={disabled}>
-						<Send size={18} aria-hidden="true" /> Submit for review
-					</button>
-				</div>
-			</form>
-
-			<aside className="portal-editor-aside">
-				<h3>Editorial standards</h3>
-				<ul>
-					<li>Use clear, non-judgmental language.</li>
-					<li>Do not promise debt outcomes.</li>
-					<li>Use South African context and rand values where relevant.</li>
-					<li>Keep guidance educational, not personal financial advice.</li>
-				</ul>
-			</aside>
+				<aside className="portal-card w-full lg:w-80 h-fit">
+					<h3 className="font-semibold text-lg mb-4">Editorial standards</h3>
+					<ul className="list-disc pl-5 space-y-2 text-sm">
+						<li>Use clear, non-judgmental language.</li>
+						<li>Do not promise debt outcomes.</li>
+						<li>Use South African context and rand values where relevant.</li>
+						<li>Keep guidance educational, not personal financial advice.</li>
+					</ul>
+				</aside>
+			</div>
 		</div>
 	)
 }

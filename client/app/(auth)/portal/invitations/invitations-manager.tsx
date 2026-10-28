@@ -121,18 +121,7 @@ export function InvitationsManager() {
 	}
 
 	return (
-		<>
-			<div className="portal-page-heading">
-				<h2>Contributor invitations</h2>
-				<button
-					type="button"
-					className="portal-button portal-button--secondary"
-					disabled={loading || busy}
-					onClick={refresh}
-					aria-label="Refresh invitations">
-					<RefreshCw size={18} aria-hidden="true" />
-				</button>
-			</div>
+		<div className="flex flex-col gap-8">
 			<form className="portal-form portal-invitations" onSubmit={create}>
 				<label className="portal-form__field">
 					Google account email
@@ -145,11 +134,12 @@ export function InvitationsManager() {
 						disabled={busy}
 					/>
 				</label>
-				<button className="portal-button" disabled={busy || expired}>
+				<button className="portal-button mt-2" disabled={busy || expired}>
 					<UserPlus size={18} aria-hidden="true" /> Create invitation
 				</button>
+
 				{link && (
-					<div className="portal-invitations__link">
+					<div className="portal-invitations__link mt-4">
 						<label className="portal-form__field">
 							Invitation link
 							<input
@@ -160,74 +150,96 @@ export function InvitationsManager() {
 						</label>
 						<button
 							type="button"
-							className="portal-button portal-button--secondary"
+							className="portal-button portal-button--secondary mt-2"
 							onClick={copy}
 							aria-label="Copy invitation link">
-							<Copy size={18} aria-hidden="true" />
+							<Copy size={18} aria-hidden="true" /> Copy Link
 						</button>
 					</div>
 				)}
 			</form>
+
 			{notice && (
 				<p className="portal-form__notice" role="status">
 					{notice}
 				</p>
 			)}
+
 			{expired && (
 				<Link href="/auth" className="portal-button" prefetch={false}>
 					Sign in again
 				</Link>
 			)}
-			{loading ?
-				<p role="status">Loading invitations...</p>
-			: items.length === 0 ?
-				<p>No invitations.</p>
-			:	<div className="portal-table-scroll">
-					<table className="portal-table">
-						<thead>
-							<tr>
-								<th>Email</th>
-								<th>Status</th>
-								<th>Accept by</th>
-								<th>Access</th>
-							</tr>
-						</thead>
-						<tbody>
-							{items.map((item) => (
-								<tr key={item.id}>
-									<td>{item.email}</td>
-									<td>{statusFor(item)}</td>
-									<td>
-										{new Date(item.expiresAt).toLocaleDateString("en-ZA")}
-									</td>
-									<td>
-										{!item.revokedAt && (
-											<button
-												className="portal-button portal-button--secondary"
-												disabled={busy || expired}
-												onClick={() => setConfirming(item.id)}
-												aria-label={`Revoke ${item.email}`}>
-												<X size={18} aria-hidden="true" /> Revoke
-											</button>
-										)}
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
+
+			<div className="flex flex-col gap-4">
+				<div className="flex items-center justify-between">
+					<h2 className="text-lg font-semibold">Manage Access</h2>
+					<button
+						type="button"
+						className="portal-button portal-button--secondary"
+						disabled={loading || busy}
+						onClick={refresh}
+						aria-label="Refresh invitations">
+						<RefreshCw size={18} aria-hidden="true" /> Refresh
+					</button>
 				</div>
-			}
+
+				{loading ?
+					<p role="status">Loading invitations...</p>
+				: items.length === 0 ?
+					<p>No invitations.</p>
+				:	<div className="portal-table-scroll">
+						<table className="portal-table w-full text-left border-collapse">
+							<thead>
+								<tr className="border-b border-gray-200">
+									<th className="py-2 pr-4">Email</th>
+									<th className="py-2 pr-4">Status</th>
+									<th className="py-2 pr-4">Accept by</th>
+									<th className="py-2">Access</th>
+								</tr>
+							</thead>
+							<tbody>
+								{items.map((item) => (
+									<tr
+										key={item.id}
+										className="border-b border-gray-100 last:border-none">
+										<td className="py-3 pr-4">{item.email}</td>
+										<td className="py-3 pr-4">{statusFor(item)}</td>
+										<td className="py-3 pr-4">
+											{new Date(item.expiresAt).toLocaleDateString("en-ZA")}
+										</td>
+										<td className="py-3">
+											{!item.revokedAt && (
+												<button
+													className="portal-button portal-button--secondary"
+													disabled={busy || expired}
+													onClick={() => setConfirming(item.id)}
+													aria-label={`Revoke ${item.email}`}>
+													<X size={18} aria-hidden="true" /> Revoke
+												</button>
+											)}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				}
+			</div>
+
 			{confirming && (
 				<div
 					role="alertdialog"
 					aria-labelledby="revoke-title"
-					className="portal-form__notice">
-					<h3 id="revoke-title">Revoke contributor access?</h3>
+					className="portal-form__notice flex flex-col gap-3">
+					<h3 id="revoke-title" className="font-semibold">
+						Revoke contributor access?
+					</h3>
 					<p>
 						Pending invitations and active external sessions will no longer
 						work.
 					</p>
-					<div className="portal-form__actions">
+					<div className="portal-form__actions flex gap-4 mt-2">
 						<button
 							type="button"
 							className="portal-button"
@@ -245,6 +257,6 @@ export function InvitationsManager() {
 					</div>
 				</div>
 			)}
-		</>
+		</div>
 	)
 }

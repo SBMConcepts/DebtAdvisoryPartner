@@ -65,86 +65,89 @@ export default function ResourceUploadPage() {
 	}
 
 	return (
-		<form className="portal-form" onSubmit={handleSubmit} noValidate>
-			<div className="portal-page-heading">
-				<div>
-					<h2>Upload a library resource</h2>
-					<p>
-						Files are staged privately before a resource draft can enter
-						editorial review.
-					</p>
-				</div>
-			</div>
-
-			<label className="portal-form__field">
-				Title
-				<input
-					value={title}
-					onChange={(event) => setTitle(event.target.value)}
-					maxLength={120}
-				/>
-				<span>{title.length}/120</span>
-			</label>
-
-			<label className="portal-form__field">
-				Summary
-				<textarea
-					rows={3}
-					value={description}
-					onChange={(event) => setDescription(event.target.value)}
-					maxLength={300}
-				/>
-				<span>{description.length}/300</span>
-			</label>
-
-			<div className="portal-form__row">
-				<label className="portal-form__field">
-					Type
-					<select
-						value={type}
-						onChange={(event) => setType(event.target.value)}>
-						{types.map((item) => (
-							<option key={item}>{item}</option>
-						))}
-					</select>
-				</label>
-				<label className="portal-form__field">
-					Category
-					<select
-						value={category}
-						onChange={(event) => setCategory(event.target.value)}>
-						{categories.map((item) => (
-							<option key={item}>{item}</option>
-						))}
-					</select>
-				</label>
-			</div>
-
-			<label className="portal-upload-target">
-				<strong>{file ? file.name : "Choose a file"}</strong>
-				<span>
-					{file ?
-						`${formatBytes(file.size)} | ${file.type || "File type will be recorded during staging"}`
-					:	"PDF, Excel, CSV, or Word up to 20 MB"}
-				</span>
-				<input
-					type="file"
-					accept=".pdf,.xlsx,.xls,.csv,.docx,.doc"
-					onChange={selectFile}
-				/>
-			</label>
-
-			{notice && (
-				<p className="portal-form__notice" role="status">
-					{notice}
+		<div className="portal-page">
+			<header className="portal-page__header">
+				<h1 className="portal-page__title">Upload a library resource</h1>
+				<p className="mt-2 text-sm">
+					Files are staged privately before a resource draft can enter editorial
+					review.
 				</p>
-			)}
+			</header>
 
-			<div className="portal-form__actions portal-form__actions--start">
-				<button className="portal-button" type="submit">
-					Submit for review
-				</button>
-			</div>
-		</form>
+			<section className="portal-card">
+				<form className="portal-form" onSubmit={handleSubmit} noValidate>
+					<label className="portal-form__field">
+						Title
+						<input
+							value={title}
+							onChange={(event) => setTitle(event.target.value)}
+							maxLength={120}
+						/>
+						<span>{title.length}/120</span>
+					</label>
+
+					<label className="portal-form__field">
+						Summary
+						<textarea
+							rows={3}
+							value={description}
+							onChange={(event) => setDescription(event.target.value)}
+							maxLength={300}
+						/>
+						<span>{description.length}/300</span>
+					</label>
+
+					<div className="portal-form__row flex flex-col md:flex-row gap-4">
+						<label className="portal-form__field flex-1">
+							Type
+							<select
+								value={type}
+								onChange={(event) => setType(event.target.value)}>
+								{types.map((item) => (
+									<option key={item}>{item}</option>
+								))}
+							</select>
+						</label>
+						<label className="portal-form__field flex-1">
+							Category
+							<select
+								value={category}
+								onChange={(event) => setCategory(event.target.value)}>
+								{categories.map((item) => (
+									<option key={item}>{item}</option>
+								))}
+							</select>
+						</label>
+					</div>
+
+					<label className="portal-upload-target mt-4">
+						<strong>{file ? file.name : "Choose a file"}</strong>
+						<span className="text-sm mt-1">
+							{file ?
+								`${formatBytes(file.size)} | ${file.type || "File type will be recorded during staging"}`
+							:	"PDF, Excel, CSV, or Word up to 20 MB"}
+						</span>
+						<input
+							type="file"
+							className="mt-2"
+							accept=".pdf,.xlsx,.xls,.csv,.docx,.doc"
+							onChange={selectFile}
+						/>
+					</label>
+
+					{notice && (
+						<p className="portal-form__notice mt-4" role="status">
+							{notice}
+						</p>
+					)}
+
+					<div className="portal-form__actions portal-form__actions--start mt-6">
+						<button className="portal-button" type="submit">
+							Submit for review
+						</button>
+					</div>
+				</form>
+			</section>
+		</div>
 	)
 }

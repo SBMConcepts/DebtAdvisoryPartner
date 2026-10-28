@@ -6,40 +6,33 @@ export default async function ProfilePage() {
 	const user = await requirePortalUser()
 
 	return (
-		<>
-			<div className="portal-page-heading">
-				<div>
-					<h2>Your profile</h2>
-					<p>Manage your contributor identity.</p>
-				</div>
-			</div>
+		<div className="portal-page">
+			<header className="portal-page__header">
+				<h1 className="portal-page__title">Your profile</h1>
+				<p className="mt-2 text-sm">Manage your contributor identity.</p>
+			</header>
 
-			<div className="portal-form" style={{ marginTop: "32px" }}>
-				<div className="portal-form__field">
-					<label>Email Address</label>
-					<p
-						style={{
-							fontSize: "18px",
-							color: "var(--colour-primary-500)",
-							marginTop: "4px",
-						}}>
-						{user.email}
-					</p>
-				</div>
+			<section className="portal-card">
+				<div className="flex flex-col gap-6">
+					<div className="portal-form__field">
+						<label className="font-medium">Email Address</label>
+						<p
+							className="text-lg mt-1"
+							style={{ color: "var(--colour-primary-500)" }}>
+							{user.email}
+						</p>
+					</div>
 
-				<div className="portal-form__field">
-					<label>Editorial Role</label>
-					<p
-						style={{
-							fontSize: "18px",
-							color: "var(--colour-primary-500)",
-							marginTop: "4px",
-							textTransform: "capitalize",
-						}}>
-						{user.role.toLowerCase()}
-					</p>
+					<div className="portal-form__field">
+						<label className="font-medium">Editorial Role</label>
+						<p
+							className="text-lg mt-1 capitalize"
+							style={{ color: "var(--colour-primary-500)" }}>
+							{user.role.toLowerCase()}
+						</p>
+					</div>
 				</div>
-			</div>
-		</>
+			</section>
+		</div>
 	)
 }

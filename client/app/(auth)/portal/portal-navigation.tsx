@@ -12,11 +12,11 @@ import {
 } from "lucide-react"
 
 const items = [
-	{ href: "/portal", label: "Your submissions", icon: FileText },
-	{ href: "/portal/profile", label: "Your profile", icon: UserRound },
-	{ href: "/portal/article", label: "Write an article", icon: FilePlus },
-	{ href: "/portal/resource", label: "Upload a resource", icon: UploadCloud },
-	{ href: "/portal/review", label: "Review queue", icon: ClipboardCheck },
+	{ href: "/portal", label: "Dashboard", icon: FileText },
+	{ href: "/portal/profile", label: "Profile", icon: UserRound },
+	{ href: "/portal/article", label: "Articles", icon: FilePlus },
+	{ href: "/portal/resource", label: "Resources", icon: UploadCloud },
+	{ href: "/portal/review", label: "Reviews", icon: ClipboardCheck },
 	{ href: "/portal/invitations", label: "Invitations", icon: Mail },
 ]
 
@@ -24,10 +24,9 @@ export function PortalNavigation() {
 	const pathname = usePathname()
 
 	return (
-		<nav className="portal-navigation" aria-label="Contributor portal">
+		<nav className="portal-nav" aria-label="Portal navigation">
 			{items.map((item) => {
-				// Exact match for the root /portal, otherwise check if it starts with the sub-path
-				const active =
+				const isActive =
 					item.href === "/portal" ?
 						pathname === item.href
 					:	pathname.startsWith(item.href)
@@ -37,8 +36,10 @@ export function PortalNavigation() {
 						key={item.href}
 						href={item.href}
 						prefetch={false}
-						aria-current={active ? "page" : undefined}
-						className={`portal-navigation__link${active ? " is-active" : ""}`}
+						aria-current={isActive ? "page" : undefined}
+						className={`portal-nav__link ${
+							isActive ? "portal-nav__link--active" : ""
+						}`}
 						style={{
 							display: "inline-flex",
 							alignItems: "center",
