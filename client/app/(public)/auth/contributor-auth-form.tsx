@@ -1,6 +1,7 @@
 "use client"
 import { useState, useSyncExternalStore, type FormEvent } from "react"
 import { LogIn, ShieldCheck } from "lucide-react"
+import "./auth.css"
 
 export function ContributorAuthForm({
 	signInFailed = false,

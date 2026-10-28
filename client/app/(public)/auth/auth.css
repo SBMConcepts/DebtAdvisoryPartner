@@ -7,12 +7,6 @@
 	gap: clamp(48px, 9vw, 128px);
 	align-items: center;
 	padding-block: 72px;
-	background-image: repeating-linear-gradient(
-		90deg,
-		transparent 0,
-		transparent 47px,
-		rgb(45 138 158 / 0.08) 48px
-	);
 }
 
 .contributor-auth__introduction {
@@ -26,13 +20,13 @@
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--colour-accent-500);
+	color: var(--colour-accent);
 }
 
 .contributor-auth h1,
 .contributor-auth h2 {
 	margin: 0;
-	color: var(--colour-primary-500);
+	color: var(--colour-foreground);
 }
 
 .contributor-auth h1 {
@@ -46,7 +40,8 @@
 	margin: 24px 0 0;
 	font-size: 18px;
 	line-height: 1.6;
-	color: var(--colour-muted-500);
+	color: var(--colour-foreground);
+	opacity: 0.7;
 }
 
 .contributor-auth__assurance {
@@ -56,30 +51,33 @@
 	margin-top: 32px;
 	font-size: 14px;
 	font-weight: 600;
-	color: var(--colour-secondary-500);
+	color: var(--colour-foreground);
+	opacity: 0.8;
 }
 
 .contributor-auth__assurance svg {
 	width: 20px;
 	height: 20px;
-	color: var(--colour-accent-500);
+	color: var(--colour-accent);
 }
 
 .contributor-auth__panel {
-	border: 1px solid var(--colour-line-500);
-	border-radius: 8px;
+	border: 1px solid var(--colour-border);
+	border-radius: var(--radius-md, 8px);
 	padding: 32px;
-	background: var(--colour-background-primary-500);
-	box-shadow: var(--shadow-elevated);
+	background: var(--colour-background);
+	box-shadow:
+		0 4px 6px -1px rgb(0 0 0 / 0.1),
+		0 2px 4px -2px rgb(0 0 0 / 0.1); /* Standard elevated shadow */
 }
 
 .contributor-auth__mode {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	padding: 4px;
-	border: 1px solid var(--colour-line-500);
+	border: 1px solid var(--colour-border);
 	border-radius: 6px;
-	background: var(--colour-input-500);
+	background: var(--colour-background);
 }
 
 .contributor-auth__mode button {
@@ -90,13 +88,15 @@
 	font: inherit;
 	font-size: 14px;
 	font-weight: 700;
-	color: var(--colour-muted-500);
+	color: var(--colour-foreground);
+	opacity: 0.7;
 	cursor: pointer;
 }
 
 .contributor-auth__mode button.is-active {
-	background: var(--colour-primary-500);
-	color: var(--colour-background-primary-500);
+	background: var(--colour-foreground);
+	color: var(--colour-background);
+	opacity: 1;
 }
 
 .contributor-auth__panel-heading {
@@ -112,7 +112,8 @@
 	margin: 8px 0 0;
 	font-size: 14px;
 	line-height: 1.5;
-	color: var(--colour-muted-500);
+	color: var(--colour-foreground);
+	opacity: 0.7;
 }
 
 .contributor-auth__form {
@@ -126,7 +127,7 @@
 	gap: 7px;
 	font-size: 14px;
 	font-weight: 700;
-	color: var(--colour-secondary-500);
+	color: var(--colour-foreground);
 }
 
 .contributor-auth__input-wrap {
@@ -140,20 +141,21 @@
 	left: 12px;
 	width: 18px;
 	height: 18px;
-	color: var(--colour-muted-500);
+	color: var(--colour-foreground);
+	opacity: 0.5;
 	pointer-events: none;
 }
 
 .contributor-auth__field input {
 	width: 100%;
 	height: 44px;
-	border: 1px solid var(--colour-line-500);
-	border-radius: 6px;
+	border: 1px solid var(--colour-border);
+	border-radius: var(--radius-md, 6px);
 	padding: 0 42px;
-	background: var(--colour-input-500);
+	background: var(--colour-background);
 	font: inherit;
 	font-size: 16px;
-	color: var(--colour-primary-500);
+	color: var(--colour-foreground);
 	outline: none;
 }
 
@@ -162,8 +164,8 @@
 }
 
 .contributor-auth__field input:focus {
-	border-color: var(--colour-accent-500);
-	box-shadow: 0 0 0 3px rgb(45 138 158 / 0.18);
+	border-color: var(--colour-accent);
+	box-shadow: 0 0 0 3px var(--colour-accent);
 }
 
 .contributor-auth__field input[aria-invalid="true"] {
@@ -187,18 +189,19 @@
 	border: 0;
 	border-radius: 4px;
 	background: transparent;
-	color: var(--colour-secondary-500);
+	color: var(--colour-foreground);
+	opacity: 0.7;
 	cursor: pointer;
 }
 
 .contributor-auth__password-toggle:hover {
-	background: rgb(12 35 64 / 0.08);
+	background: rgba(0, 0, 0, 0.08);
 }
 
 .contributor-auth__password-toggle:focus-visible,
 .contributor-auth__mode button:focus-visible,
 .contributor-auth__submit:focus-visible {
-	outline: 3px solid rgb(45 138 158 / 0.45);
+	outline: 3px solid var(--colour-accent);
 	outline-offset: 2px;
 }
 
@@ -209,12 +212,17 @@
 
 .contributor-auth__notice {
 	margin: 0;
-	border-left: 3px solid var(--colour-accent-500);
+	border-left: 3px solid var(--colour-accent);
 	padding: 10px 12px;
-	background: rgb(45 138 158 / 0.08);
+	background: rgba(
+		45,
+		138,
+		158,
+		0.08
+	); /* Assuming this matches your accent hue */
 	font-size: 14px;
 	line-height: 1.45;
-	color: var(--colour-secondary-500);
+	color: var(--colour-foreground);
 }
 
 .contributor-auth__submit {
@@ -223,13 +231,13 @@
 	justify-content: center;
 	gap: 8px;
 	height: 48px;
-	border: 1px solid var(--colour-primary-500);
-	border-radius: 6px;
-	background: var(--colour-primary-500);
+	border: 1px solid var(--colour-foreground);
+	border-radius: var(--radius-md, 6px);
+	background: var(--colour-foreground);
 	font: inherit;
 	font-size: 15px;
 	font-weight: 700;
-	color: var(--colour-background-primary-500);
+	color: var(--colour-background);
 	cursor: pointer;
 	transition:
 		background-color 160ms ease,
@@ -237,12 +245,12 @@
 }
 
 .contributor-auth__submit:hover {
-	background: var(--colour-cta-primary-500);
-	border-color: var(--colour-cta-primary-500);
-	color: var(--colour-primary-500);
+	background: var(--colour-accent);
+	border-color: var(--colour-accent);
+	color: var(--colour-background);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
 	.contributor-auth {
 		width: min(100% - 32px, 480px);
 		grid-template-columns: 1fr;
