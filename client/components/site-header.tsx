@@ -57,7 +57,7 @@ export function SiteHeader() {
 						<Menu className="site-header__menu-toggle-icon" />
 						<X className="site-header__menu-close-icon" />
 					</summary>
-					<div className="site-header__mobile-menu">
+					<div className="site-header__mobile-menu-overlay">
 						<nav
 							className="site-header__mobile-menu-links"
 							aria-label="Mobile navigation">
