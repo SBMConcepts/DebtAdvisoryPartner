@@ -25,8 +25,8 @@ export function SiteHeader() {
 							className="site-header__image"
 							src="/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
-							width={846}
-							height={240}
+							width={120}
+							height={120}
 						/>
 					</Link>
 				</div>
@@ -50,16 +50,6 @@ export function SiteHeader() {
 						)
 					})}
 				</nav>
-
-				<div className="hidden md:flex items-center gap-3 shrink-0">
-					<Link
-						href="/portal"
-						prefetch={false}
-						className={`site-header__nav-link site-header__nav-link--${pathname === "/portal" ? "active" : "inactive"}`}>
-						Portal
-					</Link>
-				</div>
-
 				<details className="site-header__mobile-disclosure">
 					<summary
 						className="site-header__menu-toggle"
@@ -89,12 +79,6 @@ export function SiteHeader() {
 									</Link>
 								)
 							})}
-							<Link
-								href="/portal"
-								prefetch={false}
-								className={`site-header__mobile-menu-link site-header__mobile-menu-link--${pathname === "/portal" ? "active" : "inactive"}`}>
-								Contributor Portal
-							</Link>
 						</nav>
 					</div>
 				</details>

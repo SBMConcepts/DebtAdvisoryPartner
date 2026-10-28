@@ -13,8 +13,8 @@
 @import "../app/(public)/testimonial/testimonial.css";
 @import "../app/(public)/tools/tools.css";
 @import "../app/(public)/tools/strategycard.css";
-@import "../app/(public)/site-header/header.css";
-@import "../app/(public)/site-footer/footer.css";
+@import "../components/header.css";
+@import "../components/footer.css";
 
 @theme inline {
 	/*Typography Scale*/

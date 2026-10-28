@@ -35,7 +35,7 @@
 
 .site-header__image {
 	width: auto;
-	height: auto;
+	height: 120px;
 }
 
 .site-header__nav {
@@ -111,19 +111,39 @@
 	}
 }
 
+.site-header__mobile-disclosure {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background-color: var(--colour-background);
+
+	@media (min-width: 680px) {
+		display: none;
+	}
+}
+
+.site-header__mobile-disclosure[open] .site-header__menu-close-icon {
+	display: block;
+}
+.site-header__mobile-disclosure[open] .site-header__menu-toggle-icon {
+	display: none;
+}
+
+.site-header__mobile-menu {
+	display: none;
+	border-top: 1px solid var(--colour-border);
+}
+
 .site-header__menu-toggle {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 36px;
 	height: 36px;
-	border-radius: var(--radius-md);
-	border: 1px solid var(--colour-border);
 	cursor: pointer;
+	background-color: transparent;
+	border: none;
 	list-style: none;
-	@media (min-width: 680px) {
-		display: none;
-	}
 }
 
 .site-header__menu-toggle::-webkit-details-marker {
@@ -133,26 +153,11 @@
 .site-header__menu-close-icon {
 	display: none;
 }
-
-.site-header__mobile-disclosure[open] .site-header__menu-toggle-icon {
-	display: none;
-}
-
-.site-header__mobile-disclosure[open] .site-header__menu-close-icon {
-	display: block;
-}
-
 .site-header__mobile-menu {
-	display: none;
-	border-top-width: 1px;
-	background-color: var(--colour-background-primary-500);
-	@media (min-width: 680px) {
-		display: none;
-	}
-}
-
-.site-header__mobile-disclosure[open] .site-header__mobile-menu {
-	display: block;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 8px;
 }
 
 .site-header__mobile-menu-links {
@@ -166,6 +171,7 @@
 	padding-right: 1rem;
 	padding-top: 0.75rem;
 	padding-bottom: 0.75rem;
+	font-weight: 500;
 }
 
 .site-header__mobile-menu-link {
@@ -187,9 +193,9 @@
 	padding-bottom: 8px;
 	font-size: 14px;
 	line-height: 20px;
-	font-weight: 500;
-	background-color: var(--colour-accent);
-	color: var(--colour-background);
+	transition-property:
+		color, var(--colour-background), var(--colour-border),
+		var(--colour-foreground);
 }
 
 .site-header__mobile-menu-link--inactive {
@@ -210,4 +216,7 @@
 .site-header__mobile-menu-link--inactive:hover {
 	background-color: var(--colour-accent);
 	color: var(--colour-background);
+	@media (min-width: 680px) {
+		display: none;
+	}
 }

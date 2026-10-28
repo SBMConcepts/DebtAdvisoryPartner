@@ -8,15 +8,14 @@
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	justify-content: space-between;
-	max-width: 1152px; /* adjust as needed */
+	max-width: 100%; /* adjust as needed */
 	align-items: center;
 	margin-inline: auto;
-
-	padding-top: 2rem;
-	padding-bottom: 2rem;
+	padding-top: 1rem;
+	padding-bottom: 1rem;
 	margin-inline: auto;
 
-	@media (max-width: 640px) {
+	@media (min-width: 640px) {
 		grid-auto-flow: row;
 		align-items: flex-start;
 		justify-content: space-between;
@@ -28,8 +27,8 @@
 		align-items: center;
 		justify-content: space-between;
 		margin-inline: auto;
-		padding-top: 2rem;
-		padding-bottom: 2rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
 	}
 
 	@media (min-width: 1024px) {
@@ -45,7 +44,10 @@
 
 .site-footer__brand {
 	width: 100%;
-	max-width: 400px;
+	align-self: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	margin-inline: auto;
 	@media (min-width: 640px) {
 		object-fit: contain;
@@ -66,56 +68,69 @@
 .site-footer__logo {
 	@media (min-width: 640px) {
 		object-fit: contain;
-		max-height: 240px;
+		max-height: 120px;
 	}
 	@media (min-width: 768px) {
 		object-fit: contain;
-		max-height: 240px;
+		max-height: 120px;
 	}
 	@media (min-width: 1024px) {
 		object-fit: contain;
-		max-height: 240px;
+		max-height: 120px;
 	}
 }
 
 .site-footer__image {
 	object-fit: contain;
-	max-height: 240px;
+	max-height: 120px;
 
 	@media (min-width: 640px) {
 		object-fit: contain;
-		max-height: 240px;
+		max-height: 120px;
 	}
 	@media (min-width: 768px) {
 		object-fit: contain;
-		max-height: 240px;
+		max-height: 120px;
 	}
 	@media (min-width: 1024px) {
 		object-fit: contain;
-		max-height: 240px;
+		max-height: 120px;
 	}
 }
 
 .site-footer__brand-description {
+	width: 100%;
 	max-width: 400px;
 	margin-inline: auto;
 	text-align: center;
 
 	@media (min-width: 640px) {
+		text-align: left;
+		margin-inline: 0;
+		margin-bottom: 1rem;
+		padding-right: 1rem;
+		padding-left: 1rem;
 	}
 
 	@media (min-width: 768px) {
+		text-align: left;
+		margin-inline: 0;
+		margin-bottom: 1rem;
+		padding-right: 1rem;
+		padding-left: 1rem;
 	}
 	@media (min-width: 1024px) {
+		text-align: left;
+		margin-inline: 0;
+		margin-bottom: 1rem;
+		padding-right: 1rem;
+		padding-left: 1rem;
+		width: 100%;
 	}
 }
 
 .site-footer__section {
 	display: grid;
-	grid-auto-flow: row;
-	gap: 1rem;
-	width: 100%;
-	margin-inline: auto;
 
 	@media (min-width: 640px) {
 		grid-auto-flow: row;
@@ -131,42 +146,38 @@
 		margin-inline: auto;
 	}
 	@media (min-width: 1024px) {
-		grid-auto-flow: row;
-		gap: 1rem;
+		max-width: 992px;
 		width: 100%;
 		margin-inline: auto;
+		grid-auto-flow: row;
+		gap: 1rem;
 	}
 }
 
 .site-footer__navigation {
-	width: 100%;
-	display: flex;
-	flex-direction: row;
-	margin-inline: auto;
-	gap: 1rem;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: 1fr;
 
 	@media (min-width: 640px) {
 		margin-inline: auto;
 		width: 100%;
 		gap: 1rem;
-		justify-content: space-between;
 	}
 
 	@media (min-width: 768px) {
-		max-width: 992px;
 		margin-inline: auto;
 		width: 100%;
 		gap: 1rem;
 	}
 
 	@media (min-width: 1024px) {
-		justify-content: space-between;
-		display: grid;
-		grid-template-columns: 1fr 1fr 1fr;
-		gap: 1rem;
 		max-width: 992px;
 		margin-inline: auto;
+		width: 100%;
+		gap: 1rem;
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		align-items: start;
 	}
 }
 
@@ -212,10 +223,16 @@
 
 .site-footer__section-item {
 	@media (min-width: 640px) {
+		font-size: 1rem; /* text-base */
+		line-height: 1.5; /* leading-6 */
 	}
 	@media (min-width: 768px) {
+		font-size: 1.125rem; /* text-lg */
+		line-height: 1.5; /* leading-6 */
 	}
 	@media (min-width: 1024px) {
+		font-size: 1.25rem; /* text-xl */
+		line-height: 1.5; /* leading-6 */
 	}
 }
 
@@ -226,27 +243,11 @@
 	color: var(--colour-muted);
 	text-decoration: none;
 	transition: color 0.2s ease-in-out;
+	cursor: pointer;
 }
 
 .site-footer__section-link:hover {
 	color: var(--colour-accent);
-}
-
-.site-footer__portal-link {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	min-height: 44px;
-	max-width: 100%;
-	margin-top: 0.75rem;
-	padding: 0.5rem;
-	border: 1px solid var(--colour-border);
-	border-radius: 4px;
-	color: var(--colour-foreground);
-	font-size: 0.875rem;
-	line-height: 1.4;
-	white-space: normal;
-	text-decoration: none;
 }
 
 .site-footer__portal-link svg {
@@ -262,21 +263,20 @@
 	outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
-	.site-footer-container {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.5rem;
-		padding-inline: 1rem;
-	}
+.site-footer__portal-link-content {
+	display: inline-flex;
+	gap: 6px;
+	width: auto;
+	align-items: center;
+}
 
-	.site-footer__navigation {
-		flex-wrap: wrap;
-	}
-
-	.site-footer__section-list {
-		min-width: 0;
-		flex: 1 1 120px;
-	}
+.site-footer__portal-link-content:hover {
+	color: var(--colour-background);
+	background: var(--colour-accent);
+	border: 1px solid var(--colour-border);
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-weight: 600; /* font-semibold */
 }
 
 .site-footer__bottom {
@@ -286,32 +286,34 @@
 }
 
 .site-footer__bottom-content {
-	display: flex;
-	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 1fr;
+	width: 100%;
 	max-width: 992px;
-	flex-direction: column;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 8px;
+	margin: 0 auto;
+	justify-content: center;
+	justify-items: center;
+	align-items: center;
+	gap: 1rem;
 	padding-left: 16px;
 	padding-right: 16px;
 	padding-top: 24px;
 	padding-bottom: 24px;
-	font-size: 12px;
-	line-height: 20px;
 
 	@media (min-width: 640px) {
-		flex-direction: row;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 		padding-left: 24px;
 		padding-right: 24px;
 	}
 
 	@media (min-width: 768px) {
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 		padding-left: 32px;
 		padding-right: 32px;
 	}
 
 	@media (min-width: 1024px) {
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 		padding-left: 40px;
 		padding-right: 40px;
 	}
@@ -323,5 +325,5 @@
 	font-size: 12px;
 	line-height: 20px;
 	opacity: 0.8;
-	text-align: left;
+	text-align: center;
 }

@@ -1,5 +1,5 @@
 // lib/debt-engine.ts
-import { toZarString } from "@dawn/financial-domain"
+import { toZarString } from "../../packages/financial-domain/src/money"
 
 export type DebtType =
 	| "credit_card"

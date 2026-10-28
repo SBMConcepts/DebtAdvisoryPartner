@@ -12,8 +12,8 @@ export function SiteFooter() {
 							className="site-footer__image"
 							src="/dawn_analytics_logo.png"
 							alt="Dawn Analytics Logo"
-							width={846}
-							height={240}
+							width={240}
+							height={120}
 						/>
 					</Link>
 
@@ -75,16 +75,10 @@ export function SiteFooter() {
 									href="/portal"
 									prefetch={false}
 									className="site-footer__section-link">
-									Contributor Workspace
-								</Link>
-							</li>
-							<li className="site-footer__section-item">
-								<Link
-									href="/portal"
-									prefetch={false}
-									className="site-footer__portal-link">
-									<LogIn size={18} aria-hidden="true" />
-									<span>Editor / Contributor login</span>
+									<span className="site-footer__portal-link-content">
+										<LogIn size={16} aria-hidden="true" />
+										Contributor Portal
+									</span>
 								</Link>
 							</li>
 						</ul>
