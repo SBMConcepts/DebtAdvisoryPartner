@@ -24,6 +24,9 @@
 	"devDependencies": {
 		"@prisma/composer": "^0.29.1",
 		"@prisma/composer-prisma-cloud": "^0.29.1",
-		"prisma": "^8.0.0-rc.22"
+		"prisma": "^8.0.0-rc.9-dev.79"
+	},
+	"dependencies": {
+		"@prisma/orm-postgres": "^8.0.0-rc.21"
 	}
 }

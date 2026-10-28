@@ -21,11 +21,11 @@ import { PaymentsService } from './payments.service';
 
 export class CheckoutDto {
   @Matches(/^\d{1,8}(?:\.\d{1,2})?$/)
-  amount: string;
+  amount!: string;
 
   @IsString()
   @Length(1, 120)
-  itemName: string;
+  itemName!: string;
 }
 
 @Controller('payments/paystack')
@@ -37,7 +37,7 @@ export class PaymentsController {
   checkout(
     @CurrentActor() actor: AuthActor,
     @Body() input: CheckoutDto,
-    @Headers('x-idempotency-key') key: unknown,
+    @Headers('x-idempotency-key') key: string | undefined, // Fixed from unknown
     @Res({ passthrough: true }) response: Response,
   ) {
     response.setHeader('Cache-Control', 'no-store');
@@ -60,7 +60,7 @@ export class PaymentsController {
   @HttpCode(200)
   webhook(
     @Req() request: RawBodyRequest<Request>,
-    @Headers('x-paystack-signature') signature: unknown,
+    @Headers('x-paystack-signature') signature: string | undefined, // Fixed from unknown
   ) {
     return this.payments.webhook(request.rawBody, signature);
   }

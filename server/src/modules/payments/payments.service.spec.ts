@@ -135,7 +135,7 @@ describe('PaymentsService (Paystack)', () => {
       amount: 35000,
       currency: 'ZAR',
       reference: result.reference,
-      callback_url: 'https://portal.example.com/payments/return',
+      callback_url: 'https://www.dawn-analytics.com/payments/returnin',
     });
   });
 

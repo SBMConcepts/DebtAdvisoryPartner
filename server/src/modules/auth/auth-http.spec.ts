@@ -108,39 +108,43 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('returns 401 for anonymous callers', async () => {
-    await request(app.getHttpServer()).get('/auth/me').expect(401);
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
+      .get('/auth/me')
+      .expect(401);
+    await request(app.getHttpServer() as any)
       .get('/editorial/review-queue')
       .expect(401);
   });
 
   it('enforces admin access for invitation management', async () => {
-    await request(app.getHttpServer()).get('/auth/invitations').expect(401);
+    await request(app.getHttpServer() as any)
+      .get('/auth/invitations')
+      .expect(401);
     for (const token of ['writer', 'editor']) {
-      await request(app.getHttpServer())
+      await request(app.getHttpServer() as any)
         .get('/auth/invitations')
         .set('Cookie', `__Host-dawn-session=${token}`)
         .expect(403);
-      await request(app.getHttpServer())
+      await request(app.getHttpServer() as any)
         .post('/auth/invitations')
         .set('Cookie', `__Host-dawn-session=${token}`)
         .set('Origin', process.env.PUBLIC_ORIGIN!)
         .send({ email: 'writer@external.example' })
         .expect(403);
     }
-    const response = await request(app.getHttpServer())
+    const response = await request(app.getHttpServer() as any)
       .get('/auth/invitations')
       .set('Cookie', '__Host-dawn-session=admin')
       .expect(200);
     expect(response.headers['cache-control']).toBe('no-store');
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/auth/invitations')
       .set('Cookie', '__Host-dawn-session=admin')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
       .send({ email: 'writer@external.example', role: 'EDITOR' })
       .expect(400);
     expect(invite).not.toHaveBeenCalled();
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/auth/invitations')
       .set('Cookie', '__Host-dawn-session=admin')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
@@ -151,17 +155,17 @@ describe('Authenticated HTTP boundary', () => {
 
   it('checks origin and token shape before starting invited sign-in', async () => {
     const token = 'a'.repeat(43);
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/auth/google/start-invited')
       .set('Origin', 'https://evil.example')
       .send({ token })
       .expect(403);
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/auth/google/start-invited')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
       .send({ token: 'bad-token' })
       .expect(400);
-    const result = await request(app.getHttpServer())
+    const result = await request(app.getHttpServer() as any)
       .post('/auth/google/start-invited')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
       .send({ token })
@@ -182,20 +186,20 @@ describe('Authenticated HTTP boundary', () => {
       category: 'Education',
       articleBody: ['Draft content.'],
     };
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .patch('/editorial/submissions/draft-id')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
       .send(draft)
       .expect(400);
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .patch('/editorial/submissions/draft-id')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
       .send({ ...draft, revision: 1, status: 'PUBLISHED' })
       .expect(400);
     expect(updateDraft).not.toHaveBeenCalled();
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .patch('/editorial/submissions/draft-id')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
@@ -209,7 +213,7 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('returns only the verified identity with no-store caching', async () => {
-    const response = await request(app.getHttpServer())
+    const response = await request(app.getHttpServer() as any)
       .get('/auth/me')
       .set('Cookie', '__Host-dawn-session=writer')
       .expect(200);
@@ -218,12 +222,12 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('denies contributors the review queue while permitting editors and admins', async () => {
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .get('/editorial/review-queue')
       .set('Cookie', '__Host-dawn-session=writer')
       .expect(403);
     for (const token of ['editor', 'admin']) {
-      await request(app.getHttpServer())
+      await request(app.getHttpServer() as any)
         .get('/editorial/review-queue')
         .set('Cookie', `__Host-dawn-session=${token}`)
         .expect(200);
@@ -231,7 +235,7 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('rejects forged actor fields instead of treating them as permissions', async () => {
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/editorial/articles')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
@@ -250,7 +254,7 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('passes the authenticated actor to validated article creation', async () => {
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/editorial/articles')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
@@ -270,13 +274,13 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('denies cross-origin and non-JSON writes', async () => {
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/auth/logout')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', 'https://evil.example')
       .send({})
       .expect(403);
-    await request(app.getHttpServer())
+    await request(app.getHttpServer() as any)
       .post('/auth/logout')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
@@ -286,7 +290,7 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('sets secure host-only cookies and clears correlation before redirecting', async () => {
-    const response = await request(app.getHttpServer())
+    const response = await request(app.getHttpServer() as any)
       .get('/auth/google/callback?state=fictional')
       .expect(302);
     const cookies = response.headers['set-cookie'] as unknown as string[];
@@ -306,7 +310,7 @@ describe('Authenticated HTTP boundary', () => {
   });
 
   it('revokes the server session and clears the cookie at logout', async () => {
-    const response = await request(app.getHttpServer())
+    const response = await request(app.getHttpServer() as any)
       .post('/auth/logout')
       .set('Cookie', '__Host-dawn-session=writer')
       .set('Origin', process.env.PUBLIC_ORIGIN!)
