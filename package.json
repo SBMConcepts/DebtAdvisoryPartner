@@ -22,10 +22,12 @@
 		"unrs-resolver@1.11.1": true
 	},
 	"devDependencies": {
+		"@prisma/client": "^7.10.1",
 		"@prisma/composer": "^0.35.0",
 		"@prisma/composer-prisma-cloud": "^0.35.0",
+		"@prisma/orm-postgres": "^8.0.0-rc.21",
 		"@types/jest": "^30.0.0",
-		"@types/node": "^26.6.5",
+		"@types/node": "^26.0.0",
 		"jest": "^30.5.2",
 		"prisma": "^7.10.1",
 		"ts-jest": "^29.4.15",
@@ -35,12 +37,11 @@
 	"dependencies": {
 		"@google/adk": "^2.3.0",
 		"@google/adk-devtools": "^2.3.0",
-		"@nestjs/cli": "12.0.11",
-		"@prisma/orm-postgres": "^8.0.0-rc.21"
+		"@nestjs/cli": "12.0.11"
 	},
 	"overrides": {
 		"@prisma/composer-prisma-cloud": {
-			"@prisma/orm-postgres": "^8.0.0-rc.21"
+			"@prisma/orm-postgres": "8.0.0-rc.21"
 		}
 	}
 }
