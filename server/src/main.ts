@@ -8,7 +8,6 @@ async function bootstrap() {
 
   // Apply the /api prefix to all backend routes
   app.setGlobalPrefix('api');
-
   app.use(cookieParser());
   app.useGlobalPipes(
     new ValidationPipe({
@@ -17,7 +16,6 @@ async function bootstrap() {
       transform: true,
     }),
   );
-
   // Ensure CORS is configured if frontend and backend are on different domains
   app.enableCors({
     origin: process.env.PUBLIC_ORIGIN || 'http://localhost:3000',

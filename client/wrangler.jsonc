@@ -31,9 +31,15 @@
 
 	// 2. Add the environment variable
 	"vars": {
-		"vars": {
-			"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
-			"NODE_VERSION": "22 (or >= 20.0.0)",
-		},
+		"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
+		"CLOUDFLARE_ACCOUNT_ID": "8b206444314628af47399b9d6eade2a7",
+		"CLOUDFLARE_API_TOKEN": "cfat_khDBEX1t0IwVP51dzdq86T2FyFAtz2ikzI3FCBLob4a3fb4e",
+		"DATABASE_URL": "postgres://4acf3cf675d0bf2f071688bee2db7401ba8bcacc3ec4d169ae446eb7fee4f9ae:sk_abV-Czy-kvNq1qWfE2UnE@pooled.db.prisma.io:5432/postgres?sslmode=require",
+		"GOOGLE_CLIENT_ID": "191927410499-74dipvbil0uaddac90ojj6rorectekmc.apps.googleusercontent.com",
+		"GOOGLE_REDIRECT_URI": "https://www.dawn-analytics.com/api/auth/google/callback",
+		"GOOGLE_WORKSPACE_DOMAIN": "dawn-analytics.com",
+		"NODE_VERSION": "22 (or >=20.0.0)",
+		"PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
+		"PAYSTACK_SECRET_KEY": "sk_test_ac521798417b1d21fc151fd38bd2e09f2f557eb7",
 	},
 }

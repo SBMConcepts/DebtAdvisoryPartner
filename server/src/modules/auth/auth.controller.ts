@@ -27,7 +27,7 @@ export class AuthController {
 
   @Get('google/start')
   @UseGuards(AuthRateLimitGuard)
-  async start(@Query('returnTo') returnTo: unknown, @Res() response: Response) {
+  async start(@Query('returnTo') returnTo: string, @Res() response: Response) {
     response.setHeader('Cache-Control', 'no-store');
     const settings = authSettings();
     const login = await this.auth.start(returnTo);
@@ -96,7 +96,14 @@ export class AuthController {
         expires: session.expiresAt,
       });
       response.redirect(session.returnTo);
-    } catch {
+    } catch (error) {
+      // Clean up session cookie on failed auth attempt
+      response.clearCookie(settings.sessionCookie, {
+        httpOnly: true,
+        secure: settings.secure,
+        sameSite: 'lax',
+        path: '/',
+      });
       response.redirect('/auth?error=signin_failed');
     }
   }

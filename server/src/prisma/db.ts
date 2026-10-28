@@ -1,14 +1,51 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-// The runtime global import ships no types; this exposes the global Temporal namespace.
-/// <reference types="temporal-polyfill/types/global" />
-import 'temporal-polyfill/full/global';
-import Postgres from '@prisma/orm-postgres/runtime';
-import type { Contract } from './contract.d';
-import contractJson from './contract.json' with { type: 'json' };
+// server/src/prisma/db.ts
+import { PrismaClient } from '@prisma/client/edge'; // Use /edge for Cloudflare Workers
+import { withAccelerate } from '@prisma/extension-accelerate';
 
-const connectionUrl = process.env['DATABASE_URL'] || '';
+// Global object to cache the Prisma instance in development
+// (prevents hot-reloading from creating too many connections)
+const globalForPrisma = global as unknown as {
+  prisma: ReturnType<typeof createPrismaClient> | undefined;
+};
 
-export const db = new Postgres<Contract>({
-  contract: contractJson,
-  url: connectionUrl,
-});
+// Ensure DATABASE_URL is available
+if (!process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL is not set in the environment variables.');
+}
+
+function createPrismaClient() {
+  return new PrismaClient({
+    // Optional: Log queries during development for debugging
+    log:
+      process.env.NODE_ENV === 'development'
+        ? ['query', 'error', 'warn']
+        : ['error'],
+  }).$extends(withAccelerate());
+}
+
+// Reuse existing instance if available, otherwise create a new one
+export const db = globalForPrisma.prisma ?? createPrismaClient();
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForPrisma.prisma = db;
+}
+
+// Temporary polyfill for your auth.service.ts mock tests
+// This provides the nested `orm.public` structure your tests expect
+export const dbPolyfill = {
+  ...db,
+  orm: {
+    public: db,
+  },
+  transaction: async (callback: (tx: any) => Promise<any>) => {
+    return db.$transaction(async (prismaTx) => {
+      const txWithOrm = {
+        ...prismaTx,
+        orm: {
+          public: prismaTx,
+        },
+      };
+      return callback(txWithOrm);
+    });
+  },
+};

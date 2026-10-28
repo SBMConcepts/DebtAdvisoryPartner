@@ -103,6 +103,7 @@ export class AuthService {
     const state = url.searchParams.get('state');
     if (!state || typeof browser !== 'string' || !browser)
       throw new UnauthorizedException('Invalid login transaction');
+
     const login = await db.transaction(async (transaction) => {
       const record = await transaction.orm.public.OAuthLogin.where({ state })
         .forNoKeyUpdate()
@@ -120,6 +121,7 @@ export class AuthService {
       });
       return record;
     });
+
     const { client, configuration } = await this.oidc();
     const tokens = await client.authorizationCodeGrant(configuration, url, {
       pkceCodeVerifier: login.verifier,
@@ -133,6 +135,7 @@ export class AuthService {
     const workspaceClaimVerified = claims.hd === authSettings().domain;
     const token = randomToken();
     const expiresAt = Temporal.Now.instant().add({ hours: 8 });
+
     await db.transaction(async (transaction) => {
       let user = await transaction.orm.public.User.where({
         authUserId: identity.authUserId,
@@ -142,6 +145,7 @@ export class AuthService {
         (!login.invitationId || Boolean(user?.workspaceVerified));
       let invitationId: string | undefined;
       let acceptedInvitation: InvitationAccess | null = null;
+
       if (login.invitationId) {
         const invitation =
           await transaction.orm.public.ContributorInvitation.where({
@@ -188,6 +192,7 @@ export class AuthService {
       } else if (!user && !workspaceVerified) {
         throw new ForbiddenException('An invitation is required');
       }
+
       if (
         acceptedInvitation &&
         (!acceptedInvitation.acceptedAt ||
@@ -197,6 +202,7 @@ export class AuthService {
         throw new ForbiddenException('An invitation is required');
       }
       if (acceptedInvitation) invitationId = acceptedInvitation.id;
+
       if (!user) {
         if (
           await transaction.orm.public.User.where({
@@ -213,13 +219,16 @@ export class AuthService {
           workspaceVerified: workspaceVerified && !login.invitationId,
         });
       }
+
       if (user.disabledAt)
         throw new UnauthorizedException('Account is disabled');
+
       if (workspaceVerified && !user.workspaceVerified && !acceptedInvitation) {
         await transaction.orm.public.User.where({ id: user.id }).update({
           workspaceVerified: true,
         });
       }
+
       if (login.invitationId) {
         await transaction.orm.public.ContributorInvitation.where({
           id: login.invitationId,
@@ -234,11 +243,13 @@ export class AuthService {
           entityId: login.invitationId,
         });
       }
+
       if (previousSession) {
         await transaction.orm.public.AuthSession.where({
           tokenHash: hashToken(previousSession),
         }).update({ revokedAt: Temporal.Now.instant() });
       }
+
       await transaction.orm.public.AuthSession.create({
         tokenHash: hashToken(token),
         userId: user.id,
@@ -246,6 +257,7 @@ export class AuthService {
         workspaceVerified,
         invitationId: workspaceVerified ? null : invitationId,
       });
+
       await transaction.orm.public.AuditLog.create({
         actorId: user.id,
         action: 'SIGNED_IN',
@@ -253,6 +265,7 @@ export class AuthService {
         entityId: user.id,
       });
     });
+
     return {
       token,
       expiresAt: new Date(expiresAt.epochMilliseconds),
@@ -267,9 +280,12 @@ export class AuthService {
       tokenHash: hashToken(token),
     }).first();
     if (!session) throw new UnauthorizedException('Sign in required');
+
     const user = await db.orm.public.User.where({ id: session.userId }).first();
     if (!user) throw new UnauthorizedException('Sign in required');
+
     assertSessionActive(session, user.disabledAt);
+
     if (!session.workspaceVerified) {
       const invitation = session.invitationId
         ? await db.orm.public.ContributorInvitation.where({
