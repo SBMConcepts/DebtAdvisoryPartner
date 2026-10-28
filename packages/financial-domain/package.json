@@ -17,12 +17,16 @@
 		"build": "tsc --project tsconfig.json"
 	},
 	"dependencies": {
-		"decimal.js": "^10.6.0"
+		"@nestjs/cli": "7.2.0",
+		"@prisma/composer": "0.6.0",
+		"@prisma/composer-prisma-cloud": "0.6.0",
+		"decimal.js": "^10.6.0",
+		"prisma": "7.10.1"
 	},
 	"devDependencies": {
 		"@types/jest": "^30.0.0",
-		"jest": "^30.0.0",
-		"ts-jest": "^29.2.5",
+		"jest": "^25.1.0",
+		"ts-jest": "^25.5.1",
 		"typescript": "^5.7.3"
 	}
 }

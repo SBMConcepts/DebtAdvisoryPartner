@@ -22,11 +22,13 @@
 		"unrs-resolver@1.11.1": true
 	},
 	"devDependencies": {
-		"@prisma/composer": "^0.29.1",
-		"@prisma/composer-prisma-cloud": "^0.29.1",
-		"prisma": "^8.0.0-rc.9-dev.79"
+		"@prisma/composer": "^0.6.0",
+		"@prisma/composer-prisma-cloud": "^0.6.0",
+		"prisma": "^7.10.1"
 	},
 	"dependencies": {
-		"@prisma/orm-postgres": "^8.0.0-rc.21"
+		"@nestjs/cli": "7.2.0",
+		"@prisma/orm-postgres": "^8.0.0-rc.21",
+		"jest": "25.1.0"
 	}
 }
