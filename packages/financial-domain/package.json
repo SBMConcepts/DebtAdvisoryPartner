@@ -14,7 +14,8 @@
 		}
 	},
 	"scripts": {
-		"build": "tsc --project tsconfig.json"
+		"build": "tsc --project tsconfig.json",
+		"dev": "echo 'No dev server needed for financial-domain'"
 	},
 	"dependencies": {
 		"@nestjs/cli": "12.0.11",

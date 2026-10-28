@@ -10,7 +10,7 @@
 		"packages/*"
 	],
 	"scripts": {
-		"dev": "npm run dev --workspaces",
+		"dev": "concurrently \"npm run dev -w client\" \"npm run dev -w server\"",
 		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace server && npm run build --workspace client",
 		"lint": "npm run lint --workspace client && npm run lint --workspace server",
 		"typecheck": "npm run typecheck --workspace client && npm run typecheck --workspace server",
@@ -28,6 +28,7 @@
 		"@prisma/orm-postgres": "^8.0.0-rc.21",
 		"@types/jest": "^30.0.0",
 		"@types/node": "^26.0.0",
+		"concurrently": "^10.0.6",
 		"jest": "^30.5.2",
 		"prisma": "^8.0.0-rc.28",
 		"ts-jest": "^29.4.15",
