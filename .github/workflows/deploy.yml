@@ -40,6 +40,7 @@ jobs:
   deploy-client:
     needs: build-and-test
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -56,9 +57,9 @@ jobs:
       - name: Deploy Frontend to Cloudflare Pages
         run: npm run deploy --workspace=client
         env:
-          CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN
-          CLOUDFLARE_ACCOUNT_ID: process.env.CLOUDFLARE_ACCOUNT_ID
-          NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY }}
 
   # --- STAGE 3: BACKEND DEPLOYMENT (CONTAINERIZED NESTJS SERVER) ---
   deploy-server:
@@ -88,7 +89,7 @@ jobs:
           file: ./server.Dockerfile
           push: true
           tags: |
-            ghcr.io/ process.env.IMAGE_REPOSITORY /server:latest
-            ghcr.io/ process.env.IMAGE_REPOSITORY /server:${{ github.sha }}
+            ghcr.io/${{ env.IMAGE_REPOSITORY }}/server:latest
+            ghcr.io/${{ env.IMAGE_REPOSITORY }}/server:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
