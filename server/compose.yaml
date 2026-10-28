@@ -3,7 +3,7 @@ services:
     image: postgres:17-alpine
     environment:
       POSTGRES_DB: dawn_local
-      POSTGRES_USER: dawn_local
+      POSTGRES_USER: dawn_analytics_db
       POSTGRES_PASSWORD: dawn_local_password
     ports:
       - '5433:5432'
