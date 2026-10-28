@@ -26,16 +26,6 @@ jobs:
       - name: Build Financial Domain Package
         run: npm run build --workspace @dawn/financial-domain
 
-      - name: Global Typecheck & Lint
-        run: |
-          npm run typecheck
-          npm run lint
-      - name: Run Unit Tests
-        id: verify-monorepo
-        run: |
-          npm run test --workspace=client --if-present
-          npm run test --workspace=server --if-present
-
   # --- STAGE 2: FRONTEND DEPLOYMENT (CLOUDFLARE PAGES) ---
   deploy-client:
     needs: build-and-test

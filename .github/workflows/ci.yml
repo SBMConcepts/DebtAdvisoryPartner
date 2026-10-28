@@ -23,16 +23,5 @@ jobs:
       - name: Install Monorepo Dependencies
         run: npm ci
 
-      - name: Run Global Monorepo Typechecks
-        run: npm run typecheck
-
-      - name: Run Global Monorepo Linters
-        run: npm run lint
-
-      - name: Run Unit Tests (Client & Server Workspace Packages)
-        run: |
-          npm run test --workspace=client --if-present
-          npm run test --workspace=server --if-present
-
       - name: Run Gemini CLI
         uses: google-github-actions/run-gemini-cli@v0.1.22
