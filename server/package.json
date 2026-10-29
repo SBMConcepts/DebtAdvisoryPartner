@@ -15,16 +15,18 @@
     "prebuild": "npm run build --workspace @dawn/financial-domain",
     "build": "npm run build --workspace @dawn/financial-domain",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "npm run contract:emit && nest start",
+    "start": "npm run schema:emit && nest start",
     "dev": "npm run start:dev",
     "start:dev": "nest start --watch",
-    "start:debug": "npm run contract:emit && nest start --debug --watch",
+    "start:debug": "npm run schema:emit && nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
     "lint:fix": "npm run lint -- --fix",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "contract:emit": "prisma contract emit",
-    "postinstall": "prisma skills sync || exit 0"
+    "postinstall": "prisma skills sync || exit 0",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
   },
   "dependencies": {
     "@dawn/financial-domain": "*",
