@@ -7,7 +7,7 @@
   "private": true,
   "license": "UNLICENSED",
   "prisma": {
-    "schema": "/server/src/prisma/contract.prisma"
+    "schema": "src/prisma/contract.prisma"
   },
   "scripts": {
     "prestart": "npm run build --workspace @dawn/financial-domain",
