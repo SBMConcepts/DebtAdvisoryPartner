@@ -257,6 +257,7 @@ export function useDebtSimulation() {
 	])
 
 	// --- SUGGESTED PER-DEBT ALLOCATOR (Month 1) ---
+	// Showcase suggested payments for the first month based on the selected strategy
 	const getSuggestedPayments = useCallback(
 		(strategy: Strategy) => {
 			const suggestions: Record<
