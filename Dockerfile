@@ -9,7 +9,11 @@ COPY package.json package-lock.json ./
 COPY client/package.json ./client/package.json
 COPY server/package.json ./server/package.json
 COPY packages/financial-domain/package.json ./packages/financial-domain/package.json
-RUN npm ci
+RUN npm ci \
+ && mkdir -p /app/client/node_modules/@tailwindcss/oxide-linux-x64-gnu \
+ && npm pack @tailwindcss/oxide-linux-x64-gnu@4.2.4 --pack-destination /tmp \
+ && tar -xzf /tmp/tailwindcss-oxide-linux-x64-gnu-4.2.4.tgz -C /app/client/node_modules/@tailwindcss/oxide-linux-x64-gnu --strip-components=1 \
+ && rm -f /tmp/tailwindcss-oxide-linux-x64-gnu-4.2.4.tgz
 
 FROM dependencies AS build
 COPY . .
