@@ -12,6 +12,7 @@ export default tseslint.config(
     'src/generated/**',
     'src/prisma/contract.d.ts',
     'src/prisma/migrations/**',
+    'prisma/migrations/**',
     'prisma.config.ts',
   ]),
 

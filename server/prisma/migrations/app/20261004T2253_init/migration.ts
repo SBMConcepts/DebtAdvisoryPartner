@@ -1,4 +1,4 @@
-#!/usr/bin/env -S node
+/* eslint-disable */
 import type { Contract as End } from '../../snapshots/91e42b57572dfd0519871399e9b3e95b70a4b8505263cd18bae19dc6a1d889ea/contract';
 import endContract from '../../snapshots/91e42b57572dfd0519871399e9b3e95b70a4b8505263cd18bae19dc6a1d889ea/contract.json' with { type: 'json' };
 import {
