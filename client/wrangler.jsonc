@@ -41,4 +41,11 @@
 		"PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
 		"PAYSTACK_SECRET_KEY": "sk_test_ac521798417b1d21fc151fd38bd2e09f2f557eb7",
 	},
+
+	"observability": {
+		"logs": {
+			"enabled": false,
+			"invocation_logs": true,
+		},
+	},
 }
