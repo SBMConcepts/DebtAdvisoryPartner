@@ -29,6 +29,7 @@ RUN npm prune --omit=dev
 
 FROM base AS api
 ENV NODE_ENV=production
+ENV PORT=3000
 COPY --from=production-dependencies /app/node_modules ./node_modules
 COPY package.json package-lock.json ./
 COPY server/package.json ./server/package.json
