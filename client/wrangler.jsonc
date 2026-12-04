@@ -19,10 +19,6 @@
 	// 1. Add the matching routes and custom domain
 	"routes": [
 		{
-			"pattern": "www.dawn-analytics.com/*",
-			"zone_name": "dawn-analytics.com",
-		},
-		{
 			"pattern": "www.dawn-analytics.com",
 			"custom_domain": true,
 		},
@@ -31,7 +27,11 @@
 	// 2. Add the environment variable
 	"vars": {
 		"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
+		"API_URL": "https://dawn-analytics.com/api/v1",
+		"APP_URL": "https://dawn-analytics.com",
+		"AUTH_API_ORIGIN": "https://www.dawn-analytics.com/api/*",
 		"CLOUDFLARE_ACCOUNT_ID": "8b206444314628af47399b9d6eade2a7",
+		"CLOUDFLARE_ZONE_ID": "bf0fd8d6c966e8bcdab2cbc9e9e12ee3",
 		"CLOUDFLARE_API_TOKEN": "cfat_khDBEX1t0IwVP51dzdq86T2FyFAtz2ikzI3FCBLob4a3fb4e",
 		"DATABASE_URL": "postgres://4acf3cf675d0bf2f071688bee2db7401ba8bcacc3ec4d169ae446eb7fee4f9ae:sk_abV-Czy-kvNq1qWfE2UnE@pooled.db.prisma.io:5432/postgres?sslmode=require",
 		"GOOGLE_CLIENT_ID": "191927410499-74dipvbil0uaddac90ojj6rorectekmc.apps.googleusercontent.com",
