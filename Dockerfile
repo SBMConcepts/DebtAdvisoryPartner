@@ -1,15 +1,19 @@
 # syntax=docker/dockerfile:1
-FROM node:22-alpine AS base
+FROM node:22-bookworm-slim AS base
 WORKDIR /app
 
-# Install once from lockfile and workspace manifests for cache-friendly builds.
 FROM base AS dependencies
-RUN apk add --no-cache python3 make g++
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
+ && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 COPY client/package.json ./client/package.json
 COPY server/package.json ./server/package.json
 COPY packages/financial-domain/package.json ./packages/financial-domain/package.json
-RUN npm ci
+RUN npm ci \
+ && mkdir -p /app/client/node_modules/@tailwindcss/oxide-linux-x64-gnu \
+ && npm pack @tailwindcss/oxide-linux-x64-gnu@4.2.4 --pack-destination /tmp \
+ && tar -xzf /tmp/tailwindcss-oxide-linux-x64-gnu-4.2.4.tgz -C /app/client/node_modules/@tailwindcss/oxide-linux-x64-gnu --strip-components=1 \
+ && rm -f /tmp/tailwindcss-oxide-linux-x64-gnu-4.2.4.tgz
 
 FROM dependencies AS build
 COPY . .
@@ -19,7 +23,6 @@ RUN npm run build --workspace @dawn/financial-domain \
  && npm run build --workspace server \
  && npm run build:next --workspace client
 
-# Retain runtime dependencies while excluding development-only packages.
 FROM build AS production-dependencies
 RUN npm prune --omit=dev
 

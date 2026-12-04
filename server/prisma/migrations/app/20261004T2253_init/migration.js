@@ -1,3 +1,4 @@
+#!/usr/bin/env -S node
 import endContract from '../../snapshots/91e42b57572dfd0519871399e9b3e95b70a4b8505263cd18bae19dc6a1d889ea/contract.json' with { type: 'json' };
 import { Migration, MigrationCLI, checkExpression, col, fn, lit, primaryKey, } from '@prisma/orm-postgres/migration';
 export default class M extends Migration {

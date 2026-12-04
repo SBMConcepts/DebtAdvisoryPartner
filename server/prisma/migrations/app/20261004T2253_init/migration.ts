@@ -11,7 +11,7 @@ import {
   primaryKey,
 } from '@prisma/orm-postgres/migration';
 
-export default class M extends Migration<never, End> {
+export default class M extends Migration<never, any> {
   override readonly endContractJson = endContract;
 
   override get operations() {
