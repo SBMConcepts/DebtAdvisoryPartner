@@ -3,10 +3,10 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
-		"start": "wrangler dev",
-		"build": "wrangler build"
+		"deploy": "npm --prefix ../client run deploy",
+		"dev": "npm --prefix ../client run dev",
+		"start": "npm --prefix ../client run preview",
+		"build": "npm --prefix ../client run build"
 	},
 	"devDependencies": {
 		"wrangler": "^4.155.0"

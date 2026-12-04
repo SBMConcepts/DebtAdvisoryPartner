@@ -9,8 +9,8 @@
 		"start": "next start",
 		"lint": "eslint",
 		"typecheck": "tsc --noEmit",
-		"preview": "opennextjs-cloudflare build &&opennextjs-cloudflare preview",
-		"deploy": "wrangler pages deploy .open-next/cloudflare",
+		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+		"deploy": "npm run build && opennextjs-cloudflare deploy",
 		"upload": "opennextjs-cloudflare upload",
 		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
 	},
