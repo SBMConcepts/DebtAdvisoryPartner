@@ -26,7 +26,7 @@
 	],
 
 	"workers_dev": true,
-	"preview_urls": false,
+	"preview_urls": true,
 	// 2. Add the environment variable
 	"vars": {
 		"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
