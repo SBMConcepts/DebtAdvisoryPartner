@@ -4,7 +4,6 @@
 	"name": "dawn-analytics-platform-web",
 	"compatibility_date": "2026-10-13",
 	"compatibility_flags": ["nodejs_compat"],
-	"pages_build_output_dir": ".open-next/assets",
 	"assets": {
 		"directory": ".open-next/assets",
 	},
