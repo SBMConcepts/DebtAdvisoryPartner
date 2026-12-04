@@ -40,6 +40,7 @@
 		"NODE_VERSION": "22 (or >=20.0.0)",
 		"PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
 		"PAYSTACK_SECRET_KEY": "sk_test_ac521798417b1d21fc151fd38bd2e09f2f557eb7",
+		"WRANGLER_AUTH_TOKEN": "cfoat_TRPfmSHBW_3gy-pdkwpymaqXH6JaXx_dd2sMfPi1hKQ.5GYoh1oCggAmLLUhPkSCqFVGhF1wY7LVkjNocmMvhhk",
 	},
 
 	"observability": {
