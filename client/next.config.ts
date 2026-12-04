@@ -4,6 +4,9 @@ import type { NextConfig } from "next"
 const nextConfig: NextConfig = {
 	// Do NOT use output: "standalone" with opennextjs-cloudflare
 	transpilePackages: ["@dawn/financial-domain"],
+	experimental: {
+		agentUpgrade: "security",
+	},
 	async rewrites() {
 		const origin = process.env.AUTH_API_ORIGIN
 		if (process.env.NODE_ENV !== "production" || !origin) return []
