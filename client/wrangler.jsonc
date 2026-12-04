@@ -2,6 +2,7 @@
 	"$schema": "../dawn-analytics-platform-web/node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "dawn-analytics-platform-web",
+	"account_id": "8b206444314628af47399b9d6eade2a7",
 	"compatibility_date": "2026-10-13",
 	"compatibility_flags": ["nodejs_compat"],
 	"assets": {
@@ -29,18 +30,13 @@
 		"API_URL": "https://dawn-analytics.com/api/v1",
 		"APP_URL": "https://dawn-analytics.com",
 		"AUTH_API_ORIGIN": "https://www.dawn-analytics.com/api/*",
-		"CLOUDFLARE_ACCOUNT_ID": "8b206444314628af47399b9d6eade2a7",
 		"CLOUDFLARE_ZONE_ID": "bf0fd8d6c966e8bcdab2cbc9e9e12ee3",
-		"CLOUDFLARE_API_TOKEN": "cfut_xhdMMyPCcy06WocAQdLFwrfS3ByFZLINiGndKQ1lcb400fd6",
-		"DATABASE_URL": "postgres://4acf3cf675d0bf2f071688bee2db7401ba8bcacc3ec4d169ae446eb7fee4f9ae:sk_abV-Czy-kvNq1qWfE2UnE@pooled.db.prisma.io:5432/postgres?sslmode=require",
 		"GOOGLE_CLIENT_ID": "191927410499-74dipvbil0uaddac90ojj6rorectekmc.apps.googleusercontent.com",
 		"GOOGLE_REDIRECT_URI": "https://www.dawn-analytics.com/api/auth/google/callback",
 		"GOOGLE_WORKSPACE_DOMAIN": "dawn-analytics.com",
 		"NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
 		"NODE_VERSION": "22 (or >=20.0.0)",
 		"PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
-		"PAYSTACK_SECRET_KEY": "sk_test_ac521798417b1d21fc151fd38bd2e09f2f557eb7",
-		"WRANGLER_AUTH_TOKEN": "cfoat_TRPfmSHBW_3gy-pdkwpymaqXH6JaXx_dd2sMfPi1hKQ.5GYoh1oCggAmLLUhPkSCqFVGhF1wY7LVkjNocmMvhhk",
 	},
 
 	"observability": {
