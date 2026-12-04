@@ -4,6 +4,8 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import { globalIgnores } from 'eslint/config';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export default tseslint.config(
   globalIgnores([
@@ -12,6 +14,7 @@ export default tseslint.config(
     'src/generated/**',
     'src/prisma/contract.d.ts',
     'src/prisma/migrations/**',
+    'prisma/migrations/**',
     'prisma.config.ts',
   ]),
 
@@ -30,7 +33,7 @@ export default tseslint.config(
       sourceType: 'commonjs',
       parserOptions: {
         project: ['./tsconfig.json', './tsconfig.spec.json'],
-        tsconfigRootDir: import.meta.dirname,
+        tsconfigRootDir: dirname(fileURLToPath(import.meta.url)),
       },
     },
   },
