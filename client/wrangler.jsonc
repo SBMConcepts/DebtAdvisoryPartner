@@ -31,7 +31,7 @@
 		"AUTH_API_ORIGIN": "https://www.dawn-analytics.com/api/*",
 		"CLOUDFLARE_ACCOUNT_ID": "8b206444314628af47399b9d6eade2a7",
 		"CLOUDFLARE_ZONE_ID": "bf0fd8d6c966e8bcdab2cbc9e9e12ee3",
-		"CLOUDFLARE_API_TOKEN": "cfut_87Rj1Phk2vD5ynJ8Id7M2WsqI9dHMnFx9VXAOWDZ13313f52",
+		"CLOUDFLARE_API_TOKEN": "cfut_xhdMMyPCcy06WocAQdLFwrfS3ByFZLINiGndKQ1lcb400fd6",
 		"DATABASE_URL": "postgres://4acf3cf675d0bf2f071688bee2db7401ba8bcacc3ec4d169ae446eb7fee4f9ae:sk_abV-Czy-kvNq1qWfE2UnE@pooled.db.prisma.io:5432/postgres?sslmode=require",
 		"GOOGLE_CLIENT_ID": "191927410499-74dipvbil0uaddac90ojj6rorectekmc.apps.googleusercontent.com",
 		"GOOGLE_REDIRECT_URI": "https://www.dawn-analytics.com/api/auth/google/callback",
