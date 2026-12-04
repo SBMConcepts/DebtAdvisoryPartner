@@ -10,7 +10,7 @@ RUN npm ci
 
 COPY . .
 RUN npm run build --workspace @dawn/financial-domain \
- && npm run build --workspace server
+ && npx tsc --project server/tsconfig.build.json --rootDir server --outDir server/dist --declaration false --incremental false --module preserve --moduleResolution bundler --target ES2023
 
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
@@ -26,5 +26,5 @@ COPY --from=builder /app/server/dist ./server/dist
 
 EXPOSE 3000
 USER node
-CMD ["node", "server/dist/main.js"]
+CMD ["node", "server/dist/src/main.js"]
     

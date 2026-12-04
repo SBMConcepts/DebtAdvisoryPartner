@@ -5,7 +5,7 @@
     "dist",
     "test",
     "**/*.spec.ts",
-    "src/prisma/migrations",
+    "prisma/migrations",
     "prisma.config.js",
     "prisma.config.ts"
   ]
