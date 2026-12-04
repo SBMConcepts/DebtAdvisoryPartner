@@ -1,13 +1,14 @@
 {
-  "name": "dawn-analytics-platform-web",
-  "version": "0.0.0",
-  "private": true,
-  "scripts": {
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
-    "start": "wrangler dev"
-  },
-  "devDependencies": {
-    "wrangler": "^4.155.0"
-  }
+	"name": "dawn-analytics-platform-web",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"start": "wrangler dev",
+		"build": "wrangler build"
+	},
+	"devDependencies": {
+		"wrangler": "^4.155.0"
+	}
 }
