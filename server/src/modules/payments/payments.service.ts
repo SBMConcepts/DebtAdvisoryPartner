@@ -8,7 +8,7 @@ import {
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { Numeric } from '@prisma/orm-postgres/target/codec-types';
-import { db } from '../../prisma/db';
+import { db } from '../../../prisma/db';
 import type { AuthActor } from '../auth/auth-policy';
 import {
   centsToZar,

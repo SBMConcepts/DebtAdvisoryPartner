@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Temporal } from 'temporal-polyfill';
-import { db } from '../../prisma/db';
+import { db } from '../../../prisma/db';
 import {
   assertSessionActive,
   assertPendingInvitation,

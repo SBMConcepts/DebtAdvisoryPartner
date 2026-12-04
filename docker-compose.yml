@@ -1,34 +1,55 @@
-version: "3.8"
-
 services:
   db:
     image: postgres:16-alpine
-    container_name: debt-advisory-postgres
-    restart: always
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: dawn_analytics_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment or .env}
+      POSTGRES_DB: ${POSTGRES_DB:-dawn_analytics_db}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   server:
     build:
       context: .
-      dockerfile: server.Dockerfile
-    container_name: debt-advisory-server
+      dockerfile: Dockerfile
+      target: api
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     environment:
-      - NODE_ENV=production
-      - DATABASE_URL=postgres://4acf3cf675d0bf2f071688bee2db7401ba8bcacc3ec4d169ae446eb7fee4f9ae:sk_3BSGgXaTN52ddJQrVqSH6@pooled.db.prisma.io:5432/postgres?sslmode=verify-full
-      - PAYSTACK_PUBLIC_KEY=${PAYSTACK_PUBLIC_KEY}
-      - PAYSTACK_SECRET_KEY=${PAYSTACK_SECRET_KEY}
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in your environment or .env}
+      PAYSTACK_PUBLIC_KEY: ${PAYSTACK_PUBLIC_KEY:-}
+      PAYSTACK_SECRET_KEY: ${PAYSTACK_SECRET_KEY:-}
+    ports:
+      - "${API_PORT:-3000}:3000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+      args:
+        AUTH_API_ORIGIN: ${AUTH_API_ORIGIN:-http://server:3000}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    ports:
+      - "${WEB_PORT:-3001}:3001"
+    depends_on:
+      - server
 
 volumes:
   pgdata:

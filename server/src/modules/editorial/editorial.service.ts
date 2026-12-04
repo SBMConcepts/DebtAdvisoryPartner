@@ -5,8 +5,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Temporal } from 'temporal-polyfill';
-import { db } from '../../prisma/db';
-import { isUniqueViolation } from '../../prisma/errors';
+import { db } from '../../../prisma/db';
+import { isUniqueViolation } from '../../../prisma/errors';
 import {
   canAuthorEditorialContent,
   canPublishEditorialContent,
