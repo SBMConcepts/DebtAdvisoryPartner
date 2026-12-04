@@ -20,7 +20,8 @@ COPY . .
 ARG AUTH_API_ORIGIN=http://server:3000
 ENV AUTH_API_ORIGIN=${AUTH_API_ORIGIN}
 RUN npm run build --workspace @dawn/financial-domain \
- && npx tsc --project server/tsconfig.build.json --rootDir server --outDir server/dist --declaration false --incremental false \
+ && npx tsc --project server/tsconfig.build.json --rootDir server --outDir server/dist --declaration false --incremental false --module commonjs --moduleResolution node \
+ && printf '{"type":"commonjs"}' > server/dist/package.json \
  && npm run build:next --workspace client
 
 FROM build AS production-dependencies
