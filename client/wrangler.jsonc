@@ -21,9 +21,12 @@
 		{
 			"pattern": "www.dawn-analytics.com",
 			"custom_domain": true,
+			"previews_enabled": true,
 		},
 	],
 
+	"workers_dev": true,
+	"preview_urls": false,
 	// 2. Add the environment variable
 	"vars": {
 		"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
