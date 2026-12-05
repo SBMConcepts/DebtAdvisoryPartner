@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { createHmac } from 'node:crypto';
-import { db } from '../../prisma/db';
+import { db } from '../../../prisma/db';
 import { PaymentsService } from './payments.service';
 
 jest.mock('../../prisma/db', () => ({

@@ -27,9 +27,9 @@ async function bootstrap() {
 
   // 4. Strict CORS for the Portal
   // Aligns with your authSettings().origin checks
-  if (process.env.PUBLIC_ORIGIN) {
+  if (process.env.API_ORIGIN) {
     app.enableCors({
-      origin: process.env.PUBLIC_ORIGIN,
+      origin: process.env.API_ORIGIN,
       credentials: true,
       methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     });
