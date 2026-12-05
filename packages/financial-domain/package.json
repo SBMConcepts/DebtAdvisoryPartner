@@ -18,13 +18,13 @@
 		"dev": "echo 'No dev server needed for financial-domain'"
 	},
 	"dependencies": {
-		"@nestjs/cli": "12.0.11",
 		"@prisma/composer": "0.35.0",
 		"@prisma/composer-prisma-cloud": "0.35.0",
 		"decimal.js": "^10.6.0",
 		"prisma": "7.10.1"
 	},
 	"devDependencies": {
+		"@nestjs/cli": "12.0.11",
 		"@types/jest": "^30.0.0",
 		"jest": "^25.1.0",
 		"ts-jest": "^25.5.1",
