@@ -4,14 +4,14 @@
 	"private": true,
 	"scripts": {
 		"dev": "next dev -p 3001",
-		"build": "npx wrangler build",
+		"build": "opennextjs-cloudflare build",
 		"build:next": "next build",
 		"start": "next start",
 		"lint": "eslint",
 		"typecheck": "tsc --noEmit",
-		"preview": "npx wrangler preview",
-		"deploy": "npx wrangler deploy",
-		"upload": "npx wrangler upload",
+		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+		"deploy": "npm run build && opennextjs-cloudflare deploy",
+		"upload": "opennextjs-cloudflare upload",
 		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
 	},
 	"dependencies": {
