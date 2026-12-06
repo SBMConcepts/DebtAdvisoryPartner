@@ -84,18 +84,18 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 
 ## 🧪 Scripts
 
-| Script                  | Purpose                                                                |
-| ----------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`           | Start Next.js dev server                                               |
-| `npm run build`         | Build the Next.js app and adapt it for Cloudflare Workers via OpenNext |
-| `npm run start`         | Serve the production build                                             |
-| `npm run lint`          | ESLint                                                                 |
-| `npm run typecheck`     | `tsc --noEmit`                                                         |
-| `npm test`              | Client Jest tests                                                     |
-| `npm run preview`       | Build with OpenNext and preview the Worker locally                     |
-| `npm run deploy`        | Build with OpenNext and deploy the Worker immediately                  |
-| `npm run upload`        | Upload a new Worker version without serving it (gradual rollout)       |
-| `npm run cf-typegen`    | Generate `CloudflareEnv` types from `wrangler.jsonc`                   |
+| Script               | Purpose                                                                |
+| -------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`        | Start Next.js dev server                                               |
+| `npm run build`      | Build the Next.js app and adapt it for Cloudflare Workers via OpenNext |
+| `npm run start`      | Serve the production build                                             |
+| `npm run lint`       | ESLint                                                                 |
+| `npm run typecheck`  | `tsc --noEmit`                                                         |
+| `npm test`           | Client Jest tests                                                      |
+| `npm run preview`    | Build with OpenNext and preview the Worker locally                     |
+| `npm run deploy`     | Build with OpenNext and deploy the Worker immediately                  |
+| `npm run upload`     | Upload a new Worker version without serving it (gradual rollout)       |
+| `npm run cf-typegen` | Generate `CloudflareEnv` types from `wrangler.jsonc`                   |
 
 ## ☁️ Deployment
 
