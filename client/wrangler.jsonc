@@ -5,6 +5,8 @@
 	"account_id": "8b206444314628af47399b9d6eade2a7",
 	"compatibility_date": "2026-10-13",
 	"compatibility_flags": ["nodejs_compat"],
+	// Keep runtime values and credentials out of this committed config.
+	// Configure AUTH_API_ORIGIN for each Worker environment after confirming the Nest API host.
 	"assets": {
 		"directory": ".open-next/assets",
 	},
@@ -27,35 +29,6 @@
 
 	"workers_dev": true,
 	"preview_urls": true,
-	// 2. Add the environment variable
-	"vars": {
-		"API_ORIGIN": "https://www.dawn-analytics.com/api/*",
-		"API_URL": "https://dawn-analytics.com/api/v1",
-		"APP_URL": "https://dawn-analytics.com",
-		"AUTH_API_ORIGIN": "https://www.dawn-analytics.com/api/*",
-		"CLOUDFLARE_ACCOUNT_ID": "8b206444314628af47399b9d6eade2a7",
-		"CLOUDFLARE_S3_API_ENDPOINT": "https://8b206444314628af47399b9d6eade2a7.r2.cloudflarestorage.com",
-		"CLOUDFLARE_TUNNEL_ID": "0fa413be-08d1-4ec3-a36c-7c191d68d445",
-		"CLOUDFLARE_TUNNEL_TOKEN": "eyJraWQiOiJUa0hEN1ltOUNaQ2xESHYwazEyTEFhWjk4NTdGOE16dWxYTXJBMFpqbWVrIiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJ3b3Jrc3BhY2U6bDgzc2NkdzM0MWx2NnlrazR4MHVkZmJ3IiwianRpIjoiazVyeDFydDc1NGx1aXlmN2Fwbmo0a3k5IiwiaWF0IjoxNzkyNjE5NzQyLCJleHAiOjE4MDAzOTU3NDJ9.IvWKFza0TOvND9AbIY4jcYruVRH_8M91SJACkTHxisVfeCASRpSaBI_SKXxZJ2wRSnWOx-HwQ3ikDKqaUH02R6uhR6BnOEMhHWN5mrAMQz5BQrqdHEmW2NTccV2oLKQ_SgeqvztfdnD0KJiHFbEx6S4GpIfztK7OfdjD_KMB0qaTO2W940Ry47DxE0ewxx6jGgAR9sdPMWo4ODrm-j5pJ6LBoGk7bPBmpFtYBTaX0y5AIcIpbi_A7G_yQM1j7ck55CogUiR_igMDQB_ggYfBcHB9F2Di07NaSicNWOqNG52ZgykMVqfNN1P_Tc2X6EC2DacFpXLTeYVdKrLNWTsdWQ",
-		"CLOUDFLARE_ZONE_ID": "bf0fd8d6c966e8bcdab2cbc9e9e12ee3",
-		"DATABASE_URL": "postgres://4acf3cf675d0bf2f071688bee2db7401ba8bcacc3ec4d169ae446eb7fee4f9ae:sk_abV-Czy-kvNq1qWfE2UnE@pooled.db.prisma.io:5432/postgres?sslmode=require",
-		"GEMINI_API_KEY": "AQ.Ab8RN6KidIlw5omzh7T_H-kKlBc8nWqFq_LyH2X0W30nFQR9nw",
-		"GEMINI_PROJECT_ID": "projects/1061820769339",
-		"GOOGLE_CLIENT_ID": "191927410499-74dipvbil0uaddac90ojj6rorectekmc.apps.googleusercontent.com",
-		"GOOGLE_REDIRECT_URI": "https://www.dawn-analytics.com/api/auth/google/callback",
-		"GOOGLE_WORKSPACE_DOMAIN": "dawn-analytics.com",
-		"IMAGE_REPOSITORY": "sbmconcepts/debtadvisorypartner",
-		"NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
-		"NODE_ENV": "production",
-		"NODE_VERSION": "22 (or >=20.0.0)",
-		"PAYSTACK_CALLBACK_URL": "https://www.dawn-analytics.com/payments/return",
-		"PAYSTACK_NOTIFY_URL": "https://www.dawn-analytics.com/api/v1/payments/paystack/notify",
-		"PAYSTACK_PUBLIC_KEY": "pk_test_17369bf64eb0d51c16638b3812173847c8f7f250",
-		"PAYSTACK_SECRET_KEY": "sk_test_ac521798417b1d21fc151fd38bd2e09f2f557eb7",
-		"POPIA_STRICT_TEST_MASKING": "true",
-		"PUBLIC_ORIGIN": "https://www.dawn-analytics.com",
-		"ZA_PRIME_RATE": "10.75",
-	},
 
 	"observability": {
 		"logs": {

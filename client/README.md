@@ -35,10 +35,10 @@ client/
 ├── types/                 # Reserved for shared TS types
 ├── test/                  # Jest + Testing Library specs and setup.ts
 ├── public/                # Static assets and Cloudflare _headers
-├── next.config.ts         # Dev-only /api/* rewrite to AUTH_API_ORIGIN; turbopack @shared alias
+├── next.config.ts         # Next.js configuration
 ├── open-next.config.ts    # OpenNext Cloudflare adapter config
 ├── wrangler.jsonc         # Cloudflare Worker config (dawn-analytics-platform-web)
-└── jest.config.ts         # next/jest, jsdom, @/ module mapper
+└── jest.config.cjs        # Jest, jsdom, @/ module mapper
 ```
 
 ## 🎨 Theming
@@ -53,8 +53,10 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 - Article drafts persist through the Nest editorial API, can be reopened at `/portal/article?id=<submission-id>`, and are revision checked. Submission saves current content before moving to review.
 - `AUTH_API_ORIGIN` must use HTTPS except for `localhost` in development.
 - Client components call the API through `portalApi()` in `lib/api.ts`, which only allows `/api/*` paths, sends same-origin credentials and raises `SessionExpiredError` on 401.
-- In development, `next.config.ts` rewrites `/api/:path*` to the NestJS server at `AUTH_API_ORIGIN`.
-- In production, `app/api/[...path]/route.ts` forwards `/api/*` to that same backend setting, preserving OAuth redirects and session cookies without caching. Missing or unsafe backend origins are rejected.
+- `app/api/[...path]/route.ts` handles `/api/*` in development and production. When `AUTH_API_ORIGIN` is set, it proxies to Nest and preserves OAuth redirects and session cookies without caching; the local mock handler is used only when no origin is configured outside production.
+- Missing or unsafe backend origins fail closed in production.
+- The local Worker preview reads `client/.dev.vars`; copy `.dev.vars.example` to `.dev.vars` for a local preview. The production Nest origin is not in this repository and must be configured for each Cloudflare environment before deployment.
+- The mock portal API and standalone session decoder are development-only fallbacks. Production API routes return 503 when `AUTH_API_ORIGIN` is absent, and protected pages fail closed.
 
 ## 🚀 Development Setup
 
@@ -69,9 +71,10 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
    ```powershell
    Copy-Item server/.env.example server/.env.local
    Copy-Item client/.env.example client/.env.local
+   Copy-Item client/.dev.vars.example client/.dev.vars
    ```
 
-   These templates use Next.js on port 3001 and Nest on port 3002; register that exact callback on a separate development Google OAuth client and use a disposable/local database. Database schema setup is blocked until the Prisma migration history is reconciled; see [production rollout](../server/production-rollout.md).
+   `.dev.vars` is for the local Cloudflare Worker preview; the `.env.local` files are for Next.js and Nest development. These templates use Next.js on port 3001 and Nest on port 3002; register that exact callback on a separate development Google OAuth client and use a disposable/local database. Database schema setup is blocked until the Prisma migration history is reconciled; see [production rollout](../server/production-rollout.md).
 
 3. **Run the dev server:**
 
@@ -88,9 +91,7 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 | `npm run start`         | Serve the production build                                             |
 | `npm run lint`          | ESLint                                                                 |
 | `npm run typecheck`     | `tsc --noEmit`                                                         |
-| `npm test`              | Jest (builds `@dawn/financial-domain` first via `pretest`)             |
-| `npm run test:watch`    | Jest in watch mode                                                     |
-| `npm run test:coverage` | Jest with coverage                                                     |
+| `npm test`              | Client Jest tests                                                     |
 | `npm run preview`       | Build with OpenNext and preview the Worker locally                     |
 | `npm run deploy`        | Build with OpenNext and deploy the Worker immediately                  |
 | `npm run upload`        | Upload a new Worker version without serving it (gradual rollout)       |
@@ -100,8 +101,8 @@ We use **Tailwind CSS v4** with a strict Light Theme tailored to the Dawn Analyt
 
 The app is deployed to Cloudflare Workers using `@opennextjs/cloudflare`. `wrangler.jsonc` defines the Worker (`dawn-analytics-platform-web`), the `ASSETS` binding, and a `WORKER_SELF_REFERENCE` service binding for caching. Build and deploy from this client package (or use the forwarding scripts in `dawn-analytics-platform-web`); the Worker entry point and assets are generated under `client/.open-next/`. Static `_next/static/*` assets are served with immutable cache headers via `public/_headers`.
 
-Wrangler deployment authentication is separate from Worker runtime configuration. `wrangler.jsonc` sets the target account; it must not contain `CLOUDFLARE_API_TOKEN` or `WRANGLER_AUTH_TOKEN` under `vars`. For CI, provide a valid, account-scoped Cloudflare API token through the `CLOUDFLARE_API_TOKEN` environment variable or the CI secret store. The token must have permission to edit Workers Scripts and read account settings. If using a token that returns `9109` (invalid access token), replace/revoke it; changing this config cannot repair an expired, revoked, or malformed token. For local development, remove a stale `CLOUDFLARE_API_TOKEN` from the process environment and authenticate with `npx wrangler login` from `client`. Never commit deploy tokens or Worker secrets. Store app runtime secrets in Cloudflare Worker Secrets, not in `vars`. Revoke and rotate any credentials previously committed: removing them from this file does not remove them from Git history.
+Wrangler deployment authentication is separate from Worker runtime configuration. `wrangler.jsonc` sets the target account and deployment bindings; it must not contain API tokens, database credentials, or other app secrets. For CI, provide a valid, account-scoped Cloudflare API token through the `CLOUDFLARE_API_TOKEN` environment variable or the CI secret store. The token must have permission to edit Workers Scripts and read account settings. For local development, authenticate with `npx wrangler login` from `client`. Never commit deploy tokens or Worker secrets. Store app runtime secrets in Cloudflare Worker Secrets, not in `vars`. Credentials previously committed must be rotated; removing them from this file does not remove them from Git history.
 
-Set the server-only `AUTH_API_ORIGIN` deployment variable to the actual reachable HTTPS Nest origin, without `/api`. Obtain this host from the API operator; it is not defined in this repository. Never point it at the public website or frontend Worker. No separate proxy Worker or `API_ORIGIN` variable is needed. Contributors use `/auth` and `/portal`; editors/admins additionally access `/portal/review`; admins manage invitations at `/portal/invitations`.
+Set the server-only `AUTH_API_ORIGIN` runtime setting to the actual reachable HTTPS Nest origin, without `/api`, a path, query, credentials, or fragment. Obtain this host from the API operator; it is not defined in this repository. Configure it for each Cloudflare environment outside the committed Wrangler config, and verify it remains configured after any Wrangler deployment. Never point it at the public website or frontend Worker. No separate proxy Worker or `API_ORIGIN` variable is needed. Do not deploy until the correct Nest origin is available; with no origin, production portal requests fail closed. Contributors use `/auth` and `/portal`; editors/admins additionally access `/portal/review`; admins manage invitations at `/portal/invitations`.
 
 See [Workspace authentication setup](../server/authentication.md#google-workspace-and-cloudflare-setup) for Google Workspace verification, OAuth callback registration, Cloudflare configuration, and role provisioning. See the [production rollout runbook](../server/production-rollout.md) for stop-ship gates, Docker targets, staging acceptance and production/rollback steps. Deployment and external account configuration must be completed by an authorized operator.

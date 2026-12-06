@@ -1,5 +1,5 @@
 export async function proxyApiRequest(request: Request): Promise<Response> {
-	const origin = process.env.AUTH_API_ORIGIN
+	const origin = process.env.AUTH_API_ORIGIN?.trim()
 	if (!origin)
 		return new Response("API origin is not configured", { status: 503 })
 

@@ -9,6 +9,11 @@ export type PortalUser = { id: string; email: string; role: PortalRole }
 export async function requirePortalUser(
 	roles?: PortalRole[],
 ): Promise<PortalUser> {
+	const origin = process.env.AUTH_API_ORIGIN?.trim()
+	if (!origin && process.env.NODE_ENV === "production") {
+		throw new Error("AUTH_API_ORIGIN is not configured")
+	}
+
 	const jar = await cookies()
 	const name =
 		process.env.NODE_ENV === "production" || jar.has("__Host-dawn-session") ?
@@ -17,9 +22,7 @@ export async function requirePortalUser(
 	const token = jar.get(name)?.value
 	if (!token) redirect("/auth")
 
-	const origin = process.env.AUTH_API_ORIGIN
 	if (!origin) {
-		// Standalone dev/preview mode: decode session token directly
 		const standaloneUser = decodeSessionToken(token)
 		if (!standaloneUser) {
 			redirect("/auth")
@@ -30,7 +33,19 @@ export async function requirePortalUser(
 		return standaloneUser
 	}
 
-	const url = new URL("/auth/me", origin)
+	const apiOrigin = new URL(origin)
+	if (
+		apiOrigin.hostname === "www.dawn-analytics.com" ||
+		apiOrigin.hostname === "dawn-analytics.com" ||
+		apiOrigin.username ||
+		apiOrigin.password ||
+		apiOrigin.pathname !== "/" ||
+		apiOrigin.search ||
+		apiOrigin.hash
+	) {
+		throw new Error("AUTH_API_ORIGIN must point to the Nest API origin")
+	}
+	const url = new URL("/auth/me", apiOrigin)
 	if (
 		url.protocol !== "https:" &&
 		!(process.env.NODE_ENV !== "production" && url.hostname === "localhost")
