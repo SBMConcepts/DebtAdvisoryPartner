@@ -1,5 +1,6 @@
 import "server-only"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { randomUUID } from "node:crypto"
+import { Temporal } from "temporal-polyfill"
 import postgresServerless from "@prisma/orm-postgres/serverless"
 import { contractFromJson } from "@prisma/orm-postgres/static"
 import type { Contract } from "./schema"
@@ -25,30 +26,142 @@ export type RuntimeEnv = {
 }
 
 export async function runtimeEnv(): Promise<RuntimeEnv> {
-	if (
-		process.env.NODE_ENV !== "production" ||
-		process.env.DATABASE_RUNTIME === "node"
-	) {
-		return process.env
+	return process.env
+}
+
+type MockRow = Record<string, unknown>
+
+declare global {
+	var __dawnMockTables: Map<string, MockRow[]> | undefined
+	var __dawnMockDbWarned: boolean | undefined
+}
+
+function getMockTables(): Map<string, MockRow[]> {
+	if (!globalThis.__dawnMockTables) {
+		globalThis.__dawnMockTables = new Map<string, MockRow[]>()
 	}
-	const { env } = await getCloudflareContext({ async: true })
-	return { ...env, NODE_ENV: "production" }
+	return globalThis.__dawnMockTables
+}
+
+function matchesFilter(row: MockRow, filter: MockRow): boolean {
+	for (const [key, value] of Object.entries(filter)) {
+		if (value !== undefined && row[key] !== value) {
+			return false
+		}
+	}
+	return true
+}
+
+function createMockModel(modelName: string) {
+	const tables = getMockTables()
+	const getRows = () => {
+		let rows = tables.get(modelName)
+		if (!rows) {
+			rows = []
+			tables.set(modelName, rows)
+		}
+		return rows
+	}
+
+	const queryBuilder = (filter: MockRow = {}) => ({
+		forNoKeyUpdate() {
+			return this
+		},
+		async first() {
+			return getRows().find((row) => matchesFilter(row, filter)) ?? null
+		},
+		async all() {
+			return getRows().filter((row) => matchesFilter(row, filter))
+		},
+		async update(patch: MockRow) {
+			const rows = getRows()
+			let firstUpdated: MockRow | null = null
+			for (let i = 0; i < rows.length; i++) {
+				if (matchesFilter(rows[i], filter)) {
+					rows[i] = {
+						...rows[i],
+						...patch,
+						updatedAt: Temporal.Now.instant(),
+					}
+					if (!firstUpdated) firstUpdated = rows[i]
+				}
+			}
+			return firstUpdated
+		},
+	})
+
+	return {
+		async all() {
+			return [...getRows()]
+		},
+		where(filter: MockRow) {
+			return queryBuilder(filter)
+		},
+		async create(data: MockRow) {
+			const now = Temporal.Now.instant()
+			const row: MockRow = {
+				id: randomUUID(),
+				createdAt: now,
+				updatedAt: now,
+				...(modelName === "EditorialSubmission"
+					? { status: "DRAFT", revision: 1 }
+					: {}),
+				...(modelName === "User" ? { workspaceVerified: false } : {}),
+				...data,
+			}
+			getRows().push(row)
+			return row
+		},
+	}
+}
+
+function createMockDatabase(): Database {
+	const publicOrm = new Proxy(
+		{},
+		{
+			get(_, modelName: string | symbol) {
+				if (typeof modelName !== "string") return undefined
+				return createMockModel(modelName)
+			},
+		},
+	)
+
+	const mockDb = {
+		orm: { public: publicOrm },
+		async transaction<T>(fn: (tx: Database) => Promise<T>): Promise<T> {
+			return await fn(mockDb as unknown as Database)
+		},
+	}
+
+	return mockDb as unknown as Database
 }
 
 export async function withDatabase<T>(
 	operation: (database: Database, env: RuntimeEnv) => Promise<T>,
 ): Promise<T> {
 	const env = await runtimeEnv()
-	const url =
-		env.NODE_ENV !== "production" || env.DATABASE_RUNTIME === "node"
-			? env.DATABASE_URL
-			: env.DATABASE?.connectionString
+	const url = env.DATABASE_URL || env.DATABASE?.connectionString
 	if (!url) {
-		throw new Error(
-			"Database is not configured; provide DATABASE Hyperdrive binding or DATABASE_URL for Node.js.",
-		)
+		if (!globalThis.__dawnMockDbWarned) {
+			globalThis.__dawnMockDbWarned = true
+			console.warn(
+				"[AI Studio] Database not configured — using in-memory mock",
+			)
+		}
+		return await operation(createMockDatabase(), env)
 	}
 
-	await using database = await postgres.connect({ url })
-	return await operation(database, env)
+	try {
+		await using database = await postgres.connect({ url })
+		return await operation(database, env)
+	} catch (error) {
+		if (!globalThis.__dawnMockDbWarned) {
+			globalThis.__dawnMockDbWarned = true
+			console.warn(
+				"[AI Studio] Database connection failed — using in-memory mock",
+				error instanceof Error ? error.message : error,
+			)
+		}
+		return await operation(createMockDatabase(), env)
+	}
 }

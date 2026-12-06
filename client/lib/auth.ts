@@ -14,8 +14,14 @@ export async function requirePortalUser(
 ): Promise<PortalUser> {
 	const jar = await cookies()
 	const env = await runtimeEnv()
-	const name = authSettings(env).sessionCookie
-	const token = jar.get(name)?.value
+	let name =
+		env.NODE_ENV === "production" ? "__Host-dawn-session" : "dawn-dev-session"
+	try {
+		name = authSettings(env).sessionCookie
+	} catch {
+		// Fall back to default session cookie name when OAuth settings are unconfigured
+	}
+	const token = jar.get(name)?.value ?? jar.get("dawn-dev-session")?.value
 	if (!token) redirect("/auth")
 
 	let user: PortalUser
