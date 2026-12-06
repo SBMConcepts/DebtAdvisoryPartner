@@ -20,7 +20,7 @@ COPY . .
 ARG AUTH_API_ORIGIN=http://server:3000
 ENV AUTH_API_ORIGIN=${AUTH_API_ORIGIN}
 RUN npm run build --workspace @dawn/financial-domain \
- && npx tsc --project server/tsconfig.build.json --rootDir server --outDir server/dist --declaration false --incremental false --module preserve --moduleResolution bundler --target ES2023 \
+ && npx esbuild server/src/main.ts --bundle --platform=node --format=esm --packages=external --target=node22 --outfile=server/dist/main.js \
  && npm run build:next --workspace client
 
 FROM build AS production-dependencies
@@ -37,7 +37,7 @@ COPY --from=build /app/server/dist ./server/dist
 COPY --from=build /app/packages/financial-domain/dist ./packages/financial-domain/dist
 EXPOSE 3000
 USER node
-CMD ["node", "server/dist/src/main.js"]
+CMD ["node", "server/dist/main.js"]
 
 FROM base AS web
 ENV NODE_ENV=production
