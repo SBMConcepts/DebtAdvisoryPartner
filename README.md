@@ -1,55 +1,36 @@
 # Dawn Analytics Platform
 
-**Dawn Analytics Platform** is a comprehensive, modern web application designed to help South African households manage, understand, and strategically pay off their debt. It provides free, evidence-based tools (avalanche, snowball, and consolidation calculators) alongside educational resources, while serving as a full case-management platform for NCR-registered debt counsellors.
+Dawn Analytics Platform is a Next.js application for South African households to understand and manage debt. It includes public financial education, client-side debt calculators, and a contributor/editor portal.
 
-This repository is structured as a **Monorepo** containing both the Next.js frontend client and the NestJS backend server.
+## Architecture
 
-## 🏗 Architecture Overview
+- **Next.js 16 App Router** in `client/` serves the website and API route handlers.
+- **Cloudflare Workers** hosts the Next.js application through OpenNext.
+- **PostgreSQL** stores accounts, sessions, invitations, editorial submissions, audit events, and payments. The Cloudflare Worker connects through a Hyperdrive binding.
+- `packages/financial-domain/` contains framework-independent calculation logic.
 
-The project is split into two primary environments:
+There is no separate API server. Authenticated API logic and server-rendered portal authorization run in the Next.js application; secrets and database access stay on the server.
 
-- **`/client`**: A robust, SEO-optimized Next.js (App Router) application. It handles the public marketing pages, interactive debt calculators, article library, and gated user/counsellor dashboards.
-- **`/server`**: A highly scalable NestJS REST API. It handles user authentication (JWT), case state transitions, PostgreSQL database interactions via Prisma, and background worker queues (BullMQ) for PDF generation and email notifications.
+## Local Development
 
-## 🚀 Tech Stack
+Requirements: Node.js 22–24, npm, and Docker (for the local PostgreSQL service).
 
-### Frontend (Client)
-
-- Next.js (App Router)
-- React 18+
-- Tailwind CSS v4 (Custom Light Theme)
-- Recharts (for debt trajectory visualization)
-- Lucide React (Icons)
-- TypeScript
-
-### Backend (Server)
-
-- NestJS
-- PostgreSQL
-- Prisma ORM
-- BullMQ (Background Jobs)
-- PayFast (Payment Gateway Integration)
-- TypeScript
-
-## 🛠 Prerequisites
-
-Ensure you have the following installed on your local machine:
-
-- Node.js (v18 or higher)
-- npm or yarn
-- PostgreSQL (running locally or via Docker)
-- Redis (required for BullMQ background workers)
-
-## 🏁 Quick Start
-
-To get the entire stack running locally, you'll need to start both the client and server development environments.
-
-### 1. Start the Server
-
-```bash
-cd server
-npm install
-cp .env.example .env  # Update your database credentials
-npx prisma db push    # Sync your database schema
-npm run start:dev
+```powershell
+npm ci
+docker compose up -d db
+Copy-Item client/.env.example client/.env.local
+npm run dev
 ```
+
+Set the local `DATABASE_URL` and OAuth values in `client/.env.local`. Never use a production database for local development. The schema migration history must be reconciled before initializing a database; see [API and database deployment notes](client/docs/api-deployment.md).
+
+## Quality Checks
+
+```powershell
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+The Cloudflare Worker cannot serve database-backed routes until the authorized operator configures its `DATABASE` Hyperdrive binding and runtime secrets. Production database changes and deployments require separate approval.

@@ -7,7 +7,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 make g+
  && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 COPY client/package.json ./client/package.json
-COPY server/package.json ./server/package.json
 COPY packages/financial-domain/package.json ./packages/financial-domain/package.json
 RUN npm ci \
  && mkdir -p /app/client/node_modules/@tailwindcss/oxide-linux-x64-gnu \
@@ -17,30 +16,15 @@ RUN npm ci \
 
 FROM dependencies AS build
 COPY . .
-ARG AUTH_API_ORIGIN=http://server:3000
-ENV AUTH_API_ORIGIN=${AUTH_API_ORIGIN}
 RUN npm run build --workspace @dawn/financial-domain \
- && npx esbuild server/src/main.ts --bundle --platform=node --format=esm --packages=external --target=node22 --outfile=server/dist/main.js \
  && npm run build:next --workspace client
 
 FROM build AS production-dependencies
 RUN npm prune --omit=dev
 
-FROM base AS api
-ENV NODE_ENV=production
-ENV PORT=3000
-COPY --from=production-dependencies /app/node_modules ./node_modules
-COPY package.json package-lock.json ./
-COPY server/package.json ./server/package.json
-COPY packages/financial-domain/package.json ./packages/financial-domain/package.json
-COPY --from=build /app/server/dist ./server/dist
-COPY --from=build /app/packages/financial-domain/dist ./packages/financial-domain/dist
-EXPOSE 3000
-USER node
-CMD ["node", "server/dist/main.js"]
-
 FROM base AS web
 ENV NODE_ENV=production
+ENV DATABASE_RUNTIME=node
 COPY --from=production-dependencies /app/node_modules ./node_modules
 COPY package.json package-lock.json ./
 COPY client/package.json ./client/package.json

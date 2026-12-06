@@ -1,3 +1,4 @@
 {
-	"chat.sessionSync.enabled": true
+	"chat.sessionSync.enabled": true,
+	"markdown.validate.enabled": true
 }
