@@ -1,5 +1,4 @@
 import "server-only"
-import { Temporal } from "temporal-polyfill"
 import type { Database, RuntimeEnv } from "@/prisma/db"
 import { conflict, forbidden, unauthorized } from "./api-error"
 import {
@@ -83,7 +82,7 @@ export class AuthService {
 			nonce,
 			verifier,
 			returnTo: portalReturnPath(returnTo),
-			expiresAt: Temporal.Now.instant().add({ minutes: 10 }),
+			expiresAt: new Date(Date.now() + 10 * 60_000),
 			invitationId: invitation?.id,
 			invitationTokenHash: invitation?.tokenHash,
 		})
@@ -113,13 +112,13 @@ export class AuthService {
 			if (
 				!record ||
 				record.consumedAt ||
-				record.expiresAt.epochMilliseconds <= Date.now() ||
+				record.expiresAt.getTime() <= Date.now() ||
 				record.browserHash !== hashToken(browser)
 			) {
 				throw unauthorized("Invalid login transaction")
 			}
 			await transaction.orm.public.OAuthLogin.where({ id: record.id }).update({
-				consumedAt: Temporal.Now.instant(),
+				consumedAt: new Date(),
 			})
 			return record
 		})
@@ -136,7 +135,7 @@ export class AuthService {
 		const identity = googleIdentity(claims)
 		const workspaceClaimVerified = claims.hd === authSettings(this.env).domain
 		const token = randomToken()
-		const expiresAt = Temporal.Now.instant().add({ hours: 8 })
+		const expiresAt = new Date(Date.now() + 8 * 3_600_000)
 
 		await this.db.transaction(async (transaction) => {
 			let user = await transaction.orm.public.User.where({
@@ -233,7 +232,7 @@ export class AuthService {
 				await transaction.orm.public.ContributorInvitation.where({
 					id: login.invitationId,
 				}).update({
-					acceptedAt: Temporal.Now.instant(),
+					acceptedAt: new Date(),
 					acceptedUserId: user.id,
 				})
 				await transaction.orm.public.AuditLog.create({
@@ -247,7 +246,7 @@ export class AuthService {
 			if (previousSession) {
 				await transaction.orm.public.AuthSession.where({
 					tokenHash: hashToken(previousSession),
-				}).update({ revokedAt: Temporal.Now.instant() })
+				}).update({ revokedAt: new Date() })
 			}
 
 			await transaction.orm.public.AuthSession.create({
@@ -268,7 +267,7 @@ export class AuthService {
 
 		return {
 			token,
-			expiresAt: new Date(expiresAt.epochMilliseconds),
+			expiresAt,
 			returnTo: login.returnTo,
 		}
 	}
@@ -316,7 +315,7 @@ export class AuthService {
 				.first()
 			if (!session || session.revokedAt) return
 			await transaction.orm.public.AuthSession.where({ id: session.id }).update(
-				{ revokedAt: Temporal.Now.instant() },
+				{ revokedAt: new Date() },
 			)
 			await transaction.orm.public.AuditLog.create({
 				actorId: session.userId,

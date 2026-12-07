@@ -24,22 +24,31 @@
 		"unrs-resolver@1.11.1": true
 	},
 	"devDependencies": {
-		"@prisma/client": "7.10.1",
-		"@prisma/composer": "^0.6.0",
-		"@prisma/composer-prisma-cloud": "^0.6.0",
+		"@prisma/composer": "0.40.0",
+		"@prisma/composer-prisma-cloud": "0.40.0",
 		"@types/node": "^26.0.0",
-		"prisma": "^6.12.0",
+		"@types/pg": "^8.20.0",
+		"prisma": "8.0.0-rc.35",
 		"typescript": "^5.9.3"
 	},
 	"dependencies": {
 		"@google-cloud/compute": "^7.10.0",
 		"@google/adk": "^2.3.0",
 		"@google/adk-devtools": "^2.3.0",
-		"jest": "25.0.0"
+		"@prisma/orm-postgres": "8.0.0-rc.25",
+		"arktype": "^2.2.3",
+		"effect": "4.1.4",
+		"jest": "25.0.0",
+		"pg": "^8.22.0"
 	},
 	"overrides": {
 		"@prisma/composer-prisma-cloud": {
-			"@prisma/orm-postgres": "8.0.0-rc.21"
-		}
+			"@prisma/orm-postgres": "8.0.0-rc.25"
+		},
+		"@effect/platform-bun": "4.1.4",
+		"@effect/platform-node": "4.1.4",
+		"@effect/platform-node-shared": "4.1.4",
+		"better-sqlite3": "12.11.1",
+		"effect": "4.1.4"
 	}
 }

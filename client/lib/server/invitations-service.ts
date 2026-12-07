@@ -1,5 +1,4 @@
 import "server-only"
-import { Temporal } from "temporal-polyfill"
 import { isUniqueViolation } from "@/prisma/errors"
 import type { Database, RuntimeEnv } from "@/prisma/db"
 import { authSettings, hashToken, normalizedEmail, randomToken } from "./auth-policy"
@@ -29,7 +28,7 @@ export class InvitationsService {
 	async create(actorId: string, email: string) {
 		const normalized = normalizedEmail(email)
 		const token = randomToken()
-		const now = Temporal.Now.instant()
+		const now = new Date()
 		try {
 			const invitation = await this.db.transaction(async (transaction) => {
 				const previous =
@@ -42,14 +41,14 @@ export class InvitationsService {
 					previous &&
 					!previous.revokedAt &&
 					(previous.acceptedAt ||
-						previous.expiresAt.epochMilliseconds > now.epochMilliseconds)
+						previous.expiresAt.getTime() > now.getTime())
 				) {
 					throw conflict("An active invitation or account already exists")
 				}
 				const fields = {
 					tokenHash: hashToken(token),
 					createdById: actorId,
-					expiresAt: now.add({ hours: 168 }),
+					expiresAt: new Date(now.getTime() + 168 * 3_600_000),
 					acceptedAt: null,
 					acceptedUserId: null,
 					revokedAt: null,
@@ -101,7 +100,7 @@ export class InvitationsService {
 					.first()
 			if (!invitation) throw notFound("Invitation not found")
 			if (invitation.revokedAt) return
-			const revokedAt = Temporal.Now.instant()
+			const revokedAt = new Date()
 			await transaction.orm.public.ContributorInvitation.where({ id }).update({
 				revokedAt,
 			})

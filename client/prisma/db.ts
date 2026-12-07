@@ -3,8 +3,9 @@ import { randomUUID } from "node:crypto"
 import { Temporal } from "temporal-polyfill"
 import postgresServerless from "@prisma/orm-postgres/serverless"
 import { contractFromJson } from "@prisma/orm-postgres/static"
-import type { Contract } from "./schema"
-import contractJson from "./schema.json" with { type: "json" }
+import type { Contract } from "./contract"
+import contractJson from "./contract.json" with { type: "json" }
+import service from "../service.mjs"
 
 export const contract = contractFromJson<Contract>(contractJson)
 const postgres = postgresServerless({ contract })
@@ -25,8 +26,29 @@ export type RuntimeEnv = {
 	PAYSTACK_CALLBACK_URL?: string
 }
 
+type ServiceInput = {
+	publicOrigin?: string
+	googleRedirectUri?: string
+	googleWorkspaceDomain?: string
+	googleClientId?: string
+	googleClientSecret?: { expose(): string }
+	paystackSecretKey?: { expose(): string }
+	paystackCallbackUrl?: string
+}
+
 export async function runtimeEnv(): Promise<RuntimeEnv> {
-	return process.env
+	const input = service.input() as ServiceInput
+	return {
+		NODE_ENV: process.env.NODE_ENV,
+		DATABASE_RUNTIME: process.env.DATABASE_RUNTIME,
+		PUBLIC_ORIGIN: input.publicOrigin,
+		GOOGLE_REDIRECT_URI: input.googleRedirectUri,
+		GOOGLE_WORKSPACE_DOMAIN: input.googleWorkspaceDomain,
+		GOOGLE_CLIENT_ID: input.googleClientId,
+		GOOGLE_CLIENT_SECRET: input.googleClientSecret?.expose(),
+		PAYSTACK_SECRET_KEY: input.paystackSecretKey?.expose(),
+		PAYSTACK_CALLBACK_URL: input.paystackCallbackUrl,
+	}
 }
 
 type MockRow = Record<string, unknown>
@@ -140,20 +162,10 @@ export async function withDatabase<T>(
 	operation: (database: Database, env: RuntimeEnv) => Promise<T>,
 ): Promise<T> {
 	const env = await runtimeEnv()
-	const url = env.DATABASE_URL || env.DATABASE?.connectionString
-	if (!url) {
-		if (!globalThis.__dawnMockDbWarned) {
-			globalThis.__dawnMockDbWarned = true
-			console.warn(
-				"[AI Studio] Database not configured — using in-memory mock",
-			)
-		}
-		return await operation(createMockDatabase(), env)
-	}
+	const { db } = service.load()
 
 	try {
-		await using database = await postgres.connect({ url })
-		return await operation(database, env)
+		return await operation(db.client as unknown as Database, env)
 	} catch (error) {
 		if (!globalThis.__dawnMockDbWarned) {
 			globalThis.__dawnMockDbWarned = true

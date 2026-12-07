@@ -18,10 +18,10 @@
 		"dev": "echo 'No dev server needed for financial-domain'"
 	},
 	"dependencies": {
-		"@prisma/composer": "^0.6.0",
-		"@prisma/composer-prisma-cloud": "^0.6.0",
+		"@prisma/composer": "0.40.0",
+		"@prisma/composer-prisma-cloud": "0.40.0",
 		"decimal.js": "^10.6.0",
-		"prisma": "^7.10.1"
+		"prisma": "8.0.0-rc.35"
 	},
 	"devDependencies": {
 		"@types/jest": "^30.0.0",

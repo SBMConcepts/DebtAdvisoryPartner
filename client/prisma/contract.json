@@ -60,229 +60,6 @@
   "domain": {
     "namespaces": {
       "public": {
-        "enum": {
-          "CaseStatus": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "DRAFT",
-                "value": "DRAFT"
-              },
-              {
-                "name": "INTAKE_COMPLETE",
-                "value": "INTAKE_COMPLETE"
-              },
-              {
-                "name": "ASSIGNED",
-                "value": "ASSIGNED"
-              },
-              {
-                "name": "REVIEW_IN_PROGRESS",
-                "value": "REVIEW_IN_PROGRESS"
-              },
-              {
-                "name": "PROPOSALS_SENT",
-                "value": "PROPOSALS_SENT"
-              },
-              {
-                "name": "REJECTED_BY_CREDITOR",
-                "value": "REJECTED_BY_CREDITOR"
-              },
-              {
-                "name": "COURT_ORDER_ACTIVE",
-                "value": "COURT_ORDER_ACTIVE"
-              },
-              {
-                "name": "COMPLETED",
-                "value": "COMPLETED"
-              },
-              {
-                "name": "CANCELLED",
-                "value": "CANCELLED"
-              }
-            ]
-          },
-          "EditorialAuditAction": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "CREATED",
-                "value": "CREATED"
-              },
-              {
-                "name": "UPDATED",
-                "value": "UPDATED"
-              },
-              {
-                "name": "SUBMITTED",
-                "value": "SUBMITTED"
-              },
-              {
-                "name": "REVIEWED",
-                "value": "REVIEWED"
-              },
-              {
-                "name": "PUBLISHED",
-                "value": "PUBLISHED"
-              },
-              {
-                "name": "ARCHIVED",
-                "value": "ARCHIVED"
-              }
-            ]
-          },
-          "EditorialReviewDecision": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "APPROVED",
-                "value": "APPROVED"
-              },
-              {
-                "name": "CHANGES_REQUESTED",
-                "value": "CHANGES_REQUESTED"
-              },
-              {
-                "name": "REJECTED",
-                "value": "REJECTED"
-              }
-            ]
-          },
-          "EditorialStatus": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "DRAFT",
-                "value": "DRAFT"
-              },
-              {
-                "name": "SUBMITTED",
-                "value": "SUBMITTED"
-              },
-              {
-                "name": "CHANGES_REQUESTED",
-                "value": "CHANGES_REQUESTED"
-              },
-              {
-                "name": "APPROVED",
-                "value": "APPROVED"
-              },
-              {
-                "name": "PUBLISHED",
-                "value": "PUBLISHED"
-              },
-              {
-                "name": "REJECTED",
-                "value": "REJECTED"
-              },
-              {
-                "name": "ARCHIVED",
-                "value": "ARCHIVED"
-              }
-            ]
-          },
-          "EditorialSubmissionType": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "ARTICLE",
-                "value": "ARTICLE"
-              },
-              {
-                "name": "LIBRARY_RESOURCE",
-                "value": "LIBRARY_RESOURCE"
-              }
-            ]
-          },
-          "KycStatus": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "NOT_APPLICABLE",
-                "value": "NOT_APPLICABLE"
-              },
-              {
-                "name": "DRAFT",
-                "value": "DRAFT"
-              },
-              {
-                "name": "SUBMITTED",
-                "value": "SUBMITTED"
-              },
-              {
-                "name": "APPROVED",
-                "value": "APPROVED"
-              },
-              {
-                "name": "REJECTED",
-                "value": "REJECTED"
-              },
-              {
-                "name": "PENDING",
-                "value": "PENDING"
-              }
-            ]
-          },
-          "PaymentStatus": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "PENDING",
-                "value": "PENDING"
-              },
-              {
-                "name": "SUCCESS",
-                "value": "SUCCESS"
-              },
-              {
-                "name": "FAILED",
-                "value": "FAILED"
-              },
-              {
-                "name": "REFUNDED",
-                "value": "REFUNDED"
-              }
-            ]
-          },
-          "ResourceType": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "PDF",
-                "value": "PDF"
-              },
-              {
-                "name": "Excel",
-                "value": "Excel"
-              },
-              {
-                "name": "Template",
-                "value": "Template"
-              },
-              {
-                "name": "Worksheet",
-                "value": "Worksheet"
-              }
-            ]
-          },
-          "Role": {
-            "codecId": "pg/text@1",
-            "members": [
-              {
-                "name": "ADMIN",
-                "value": "ADMIN"
-              },
-              {
-                "name": "EDITOR",
-                "value": "EDITOR"
-              },
-              {
-                "name": "CONTRIBUTOR",
-                "value": "CONTRIBUTOR"
-              }
-            ]
-          }
-        },
         "models": {
           "Agreement": {
             "fields": {
@@ -314,8 +91,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "creditorId": {
@@ -368,8 +148,11 @@
               "updatedAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               }
             },
@@ -484,15 +267,18 @@
               "metadata": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/json@1",
+                  "codecId": "pg/jsonb@1",
                   "kind": "scalar"
                 }
               },
               "timestamp": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               }
             },
@@ -547,15 +333,21 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "expiresAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "id": {
@@ -575,8 +367,11 @@
               "revokedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "tokenHash": {
@@ -685,8 +480,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "id": {
@@ -699,28 +497,28 @@
               "intakeData": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/json@1",
+                  "codecId": "pg/jsonb@1",
                   "kind": "scalar"
                 }
               },
               "status": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "CaseStatus",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "CaseStatus"
+                  }
                 }
               },
               "updatedAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               }
             },
@@ -836,8 +634,11 @@
               "acceptedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "acceptedUserId": {
@@ -850,8 +651,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "createdById": {
@@ -871,8 +675,11 @@
               "expiresAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "id": {
@@ -885,8 +692,11 @@
               "revokedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "tokenHash": {
@@ -1007,8 +817,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "department": {
@@ -1042,8 +855,11 @@
               "updatedAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               }
             },
@@ -1111,8 +927,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "docType": {
@@ -1231,14 +1050,11 @@
               "action": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "EditorialAuditAction",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "EditorialAuditAction"
+                  }
                 }
               },
               "actorId": {
@@ -1251,8 +1067,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "id": {
@@ -1265,7 +1084,7 @@
               "metadata": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/json@1",
+                  "codecId": "pg/jsonb@1",
                   "kind": "scalar"
                 }
               },
@@ -1341,21 +1160,21 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "decision": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "EditorialReviewDecision",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "EditorialReviewDecision"
+                  }
                 }
               },
               "id": {
@@ -1451,21 +1270,27 @@
               "approvedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "archivedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "articleBody": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/json@1",
+                  "codecId": "pg/jsonb@1",
                   "kind": "scalar"
                 }
               },
@@ -1486,8 +1311,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "id": {
@@ -1514,8 +1342,11 @@
               "publishedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "publishedStorageKey": {
@@ -1535,14 +1366,11 @@
               "resourceType": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "ResourceType",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "ResourceType"
+                  }
                 }
               },
               "revision": {
@@ -1576,21 +1404,21 @@
               "status": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "EditorialStatus",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "EditorialStatus"
+                  }
                 }
               },
               "submittedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "summary": {
@@ -1610,21 +1438,21 @@
               "type": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "EditorialSubmissionType",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "EditorialSubmissionType"
+                  }
                 }
               },
               "updatedAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               }
             },
@@ -1764,22 +1592,31 @@
               "consumedAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "expiresAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "id": {
@@ -1920,8 +1757,11 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "currency": {
@@ -1969,8 +1809,11 @@
               "paidAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "reference": {
@@ -1983,21 +1826,21 @@
               "status": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "PaymentStatus",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "PaymentStatus"
+                  }
                 }
               },
               "updatedAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "userId": {
@@ -2106,15 +1949,21 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "disabledAt": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "email": {
@@ -2148,14 +1997,11 @@
               "kycStatus": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "KycStatus",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "KycStatus"
+                  }
                 }
               },
               "lastName": {
@@ -2189,21 +2035,21 @@
               "role": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                },
-                "valueSet": {
-                  "entityKind": "enum",
-                  "entityName": "Role",
-                  "namespaceId": "public",
-                  "plane": "domain"
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "Role"
+                  }
                 }
               },
               "updatedAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "workspaceVerified": {
@@ -2441,6 +2287,106 @@
     "namespaces": {
       "public": {
         "entries": {
+          "native_enum": {
+            "CaseStatus": {
+              "kind": "postgres-enum",
+              "members": [
+                "DRAFT",
+                "INTAKE_COMPLETE",
+                "ASSIGNED",
+                "REVIEW_IN_PROGRESS",
+                "PROPOSALS_SENT",
+                "REJECTED_BY_CREDITOR",
+                "COURT_ORDER_ACTIVE",
+                "COMPLETED",
+                "CANCELLED"
+              ],
+              "typeName": "CaseStatus"
+            },
+            "EditorialAuditAction": {
+              "kind": "postgres-enum",
+              "members": [
+                "CREATED",
+                "UPDATED",
+                "SUBMITTED",
+                "REVIEWED",
+                "PUBLISHED",
+                "ARCHIVED"
+              ],
+              "typeName": "EditorialAuditAction"
+            },
+            "EditorialReviewDecision": {
+              "kind": "postgres-enum",
+              "members": [
+                "APPROVED",
+                "CHANGES_REQUESTED",
+                "REJECTED"
+              ],
+              "typeName": "EditorialReviewDecision"
+            },
+            "EditorialStatus": {
+              "kind": "postgres-enum",
+              "members": [
+                "DRAFT",
+                "SUBMITTED",
+                "CHANGES_REQUESTED",
+                "APPROVED",
+                "PUBLISHED",
+                "REJECTED",
+                "ARCHIVED"
+              ],
+              "typeName": "EditorialStatus"
+            },
+            "EditorialSubmissionType": {
+              "kind": "postgres-enum",
+              "members": [
+                "ARTICLE",
+                "LIBRARY_RESOURCE"
+              ],
+              "typeName": "EditorialSubmissionType"
+            },
+            "KycStatus": {
+              "kind": "postgres-enum",
+              "members": [
+                "NOT_APPLICABLE",
+                "DRAFT",
+                "SUBMITTED",
+                "APPROVED",
+                "REJECTED",
+                "PENDING"
+              ],
+              "typeName": "KycStatus"
+            },
+            "PaymentStatus": {
+              "kind": "postgres-enum",
+              "members": [
+                "PENDING",
+                "SUCCESS",
+                "FAILED",
+                "REFUNDED"
+              ],
+              "typeName": "PaymentStatus"
+            },
+            "ResourceType": {
+              "kind": "postgres-enum",
+              "members": [
+                "PDF",
+                "Excel",
+                "Template",
+                "Worksheet"
+              ],
+              "typeName": "ResourceType"
+            },
+            "Role": {
+              "kind": "postgres-enum",
+              "members": [
+                "ADMIN",
+                "EDITOR",
+                "CONTRIBUTOR"
+              ],
+              "typeName": "Role"
+            }
+          },
           "table": {
             "agreement": {
               "columns": {
@@ -2464,9 +2410,16 @@
                   "nullable": false
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "creditorId": {
                   "codecId": "pg/text@1",
@@ -2506,16 +2459,21 @@
                   }
                 },
                 "updatedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "agreement_caseId_idx_f7093793"
+                    "name": "agreement_caseId_accountNumber_key"
                   },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "caseId"
@@ -2532,9 +2490,8 @@
                   }
                 },
                 {
-                  "index": {
-                    "name": "agreement_creditorId_idx_cd0f9f23"
-                  },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "creditorId"
@@ -2554,19 +2511,11 @@
               "indexes": [
                 {
                   "columns": [
-                    "caseId"
+                    "caseId",
+                    "accountNumber"
                   ],
-                  "name": "agreement_caseId_idx_f7093793",
-                  "prefix": "agreement_caseId_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
-                    "creditorId"
-                  ],
-                  "name": "agreement_creditorId_idx_cd0f9f23",
-                  "prefix": "agreement_creditorId_idx",
-                  "unique": false
+                  "name": "agreement_caseId_accountNumber_key",
+                  "unique": true
                 }
               ],
               "primaryKey": {
@@ -2574,14 +2523,7 @@
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "caseId",
-                    "accountNumber"
-                  ]
-                }
-              ]
+              "uniques": []
             },
             "auditLog": {
               "columns": {
@@ -2611,21 +2553,27 @@
                   "nullable": false
                 },
                 "metadata": {
-                  "codecId": "pg/json@1",
-                  "dataType": "pg/json",
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
                   "nullable": true
                 },
                 "timestamp": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [
                 {
-                  "index": {
-                    "name": "auditLog_actorId_idx_a58f6b4b"
-                  },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "actorId"
@@ -2642,16 +2590,7 @@
                   }
                 }
               ],
-              "indexes": [
-                {
-                  "columns": [
-                    "actorId"
-                  ],
-                  "name": "auditLog_actorId_idx_a58f6b4b",
-                  "prefix": "auditLog_actorId_idx",
-                  "unique": false
-                }
-              ],
+              "indexes": [],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -2662,14 +2601,24 @@
             "authSession": {
               "columns": {
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "expiresAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "id": {
                   "codecId": "pg/text@1",
@@ -2682,9 +2631,12 @@
                   "nullable": true
                 },
                 "revokedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "tokenHash": {
                   "codecId": "pg/text@1",
@@ -2709,8 +2661,10 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "authSession_userId_idx_a489d58a"
+                    "name": "authSession_userId_idx"
                   },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "userId"
@@ -2727,9 +2681,8 @@
                   }
                 },
                 {
-                  "index": {
-                    "name": "authSession_invitationId_idx_1b0e1acd"
-                  },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "invitationId"
@@ -2749,18 +2702,16 @@
               "indexes": [
                 {
                   "columns": [
-                    "invitationId"
+                    "tokenHash"
                   ],
-                  "name": "authSession_invitationId_idx_1b0e1acd",
-                  "prefix": "authSession_invitationId_idx",
-                  "unique": false
+                  "name": "authSession_tokenHash_key",
+                  "unique": true
                 },
                 {
                   "columns": [
                     "userId"
                   ],
-                  "name": "authSession_userId_idx_a489d58a",
-                  "prefix": "authSession_userId_idx",
+                  "name": "authSession_userId_idx",
                   "unique": false
                 }
               ],
@@ -2769,22 +2720,9 @@
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "tokenHash"
-                  ]
-                }
-              ]
+              "uniques": []
             },
             "case": {
-              "checks": [
-                {
-                  "expression": "\"status\" IN ('DRAFT', 'INTAKE_COMPLETE', 'ASSIGNED', 'REVIEW_IN_PROGRESS', 'PROPOSALS_SENT', 'REJECTED_BY_CREDITOR', 'COURT_ORDER_ACTIVE', 'COMPLETED', 'CANCELLED')",
-                  "name": "case_status_check_7ba79ded",
-                  "prefix": "case_status_check"
-                }
-              ],
               "columns": {
                 "consumerId": {
                   "codecId": "pg/text@1",
@@ -2797,9 +2735,16 @@
                   "nullable": true
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "id": {
                   "codecId": "pg/text@1",
@@ -2807,18 +2752,21 @@
                   "nullable": false
                 },
                 "intakeData": {
-                  "codecId": "pg/json@1",
-                  "dataType": "pg/json",
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
                   "nullable": true
                 },
                 "status": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "default": {
                     "kind": "literal",
                     "value": "DRAFT"
                   },
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "CaseStatus"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "CaseStatus",
@@ -2827,16 +2775,18 @@
                   }
                 },
                 "updatedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [
                 {
-                  "index": {
-                    "name": "case_consumerId_idx_48e25188"
-                  },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "consumerId"
@@ -2853,9 +2803,8 @@
                   }
                 },
                 {
-                  "index": {
-                    "name": "case_counsellorId_idx_2ec1773a"
-                  },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "counsellorId"
@@ -2872,24 +2821,7 @@
                   }
                 }
               ],
-              "indexes": [
-                {
-                  "columns": [
-                    "consumerId"
-                  ],
-                  "name": "case_consumerId_idx_48e25188",
-                  "prefix": "case_consumerId_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
-                    "counsellorId"
-                  ],
-                  "name": "case_counsellorId_idx_2ec1773a",
-                  "prefix": "case_counsellorId_idx",
-                  "unique": false
-                }
-              ],
+              "indexes": [],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -2900,9 +2832,12 @@
             "contributorInvitation": {
               "columns": {
                 "acceptedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "acceptedUserId": {
                   "codecId": "pg/text@1",
@@ -2910,9 +2845,16 @@
                   "nullable": true
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "createdById": {
                   "codecId": "pg/text@1",
@@ -2925,9 +2867,12 @@
                   "nullable": false
                 },
                 "expiresAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "id": {
                   "codecId": "pg/text@1",
@@ -2935,9 +2880,12 @@
                   "nullable": false
                 },
                 "revokedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "tokenHash": {
                   "codecId": "pg/text@1",
@@ -2947,9 +2895,8 @@
               },
               "foreignKeys": [
                 {
-                  "index": {
-                    "name": "contributorInvitation_createdById_idx_8bf640ed"
-                  },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "createdById"
@@ -2967,8 +2914,10 @@
                 },
                 {
                   "index": {
-                    "name": "contributorInvitation_acceptedUserId_idx_b497f649"
+                    "name": "contributorInvitation_acceptedUserId_idx"
                   },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "acceptedUserId"
@@ -2990,17 +2939,22 @@
                   "columns": [
                     "acceptedUserId"
                   ],
-                  "name": "contributorInvitation_acceptedUserId_idx_b497f649",
-                  "prefix": "contributorInvitation_acceptedUserId_idx",
+                  "name": "contributorInvitation_acceptedUserId_idx",
                   "unique": false
                 },
                 {
                   "columns": [
-                    "createdById"
+                    "email"
                   ],
-                  "name": "contributorInvitation_createdById_idx_8bf640ed",
-                  "prefix": "contributorInvitation_createdById_idx",
-                  "unique": false
+                  "name": "contributorInvitation_email_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "tokenHash"
+                  ],
+                  "name": "contributorInvitation_tokenHash_key",
+                  "unique": true
                 }
               ],
               "primaryKey": {
@@ -3008,18 +2962,7 @@
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "email"
-                  ]
-                },
-                {
-                  "columns": [
-                    "tokenHash"
-                  ]
-                }
-              ]
+              "uniques": []
             },
             "creditor": {
               "columns": {
@@ -3029,9 +2972,16 @@
                   "nullable": false
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "department": {
                   "codecId": "pg/text@1",
@@ -3054,9 +3004,12 @@
                   "nullable": true
                 },
                 "updatedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [],
@@ -3081,9 +3034,16 @@
                   "nullable": false
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "docType": {
                   "codecId": "pg/text@1",
@@ -3118,9 +3078,8 @@
               },
               "foreignKeys": [
                 {
-                  "index": {
-                    "name": "document_ownerId_idx_e2d0c1ef"
-                  },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "ownerId"
@@ -3137,9 +3096,8 @@
                   }
                 },
                 {
-                  "index": {
-                    "name": "document_caseId_idx_f7093793"
-                  },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "caseId"
@@ -3159,19 +3117,10 @@
               "indexes": [
                 {
                   "columns": [
-                    "caseId"
+                    "s3Key"
                   ],
-                  "name": "document_caseId_idx_f7093793",
-                  "prefix": "document_caseId_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
-                    "ownerId"
-                  ],
-                  "name": "document_ownerId_idx_e2d0c1ef",
-                  "prefix": "document_ownerId_idx",
-                  "unique": false
+                  "name": "document_s3Key_key",
+                  "unique": true
                 }
               ],
               "primaryKey": {
@@ -3179,27 +3128,17 @@
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "s3Key"
-                  ]
-                }
-              ]
+              "uniques": []
             },
             "editorialAuditEvent": {
-              "checks": [
-                {
-                  "expression": "\"action\" IN ('CREATED', 'UPDATED', 'SUBMITTED', 'REVIEWED', 'PUBLISHED', 'ARCHIVED')",
-                  "name": "editorialAuditEvent_action_check_f0da9a32",
-                  "prefix": "editorialAuditEvent_action_check"
-                }
-              ],
               "columns": {
                 "action": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "EditorialAuditAction"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "EditorialAuditAction",
@@ -3213,9 +3152,16 @@
                   "nullable": true
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "id": {
                   "codecId": "pg/text@1",
@@ -3223,8 +3169,8 @@
                   "nullable": false
                 },
                 "metadata": {
-                  "codecId": "pg/json@1",
-                  "dataType": "pg/json",
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
                   "nullable": true
                 },
                 "submissionId": {
@@ -3236,8 +3182,10 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "editorialAuditEvent_submissionId_idx_89cd3f4e"
+                    "name": "editorialAuditEvent_submissionId_createdAt_idx"
                   },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "submissionId"
@@ -3254,9 +3202,8 @@
                   }
                 },
                 {
-                  "index": {
-                    "name": "editorialAuditEvent_actorId_idx_a58f6b4b"
-                  },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "actorId"
@@ -3276,27 +3223,10 @@
               "indexes": [
                 {
                   "columns": [
-                    "actorId"
-                  ],
-                  "name": "editorialAuditEvent_actorId_idx_a58f6b4b",
-                  "prefix": "editorialAuditEvent_actorId_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
                     "submissionId",
                     "createdAt"
                   ],
-                  "name": "editorialAuditEvent_submissionId_createdAt_idx_0c213691",
-                  "prefix": "editorialAuditEvent_submissionId_createdAt_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
-                    "submissionId"
-                  ],
-                  "name": "editorialAuditEvent_submissionId_idx_89cd3f4e",
-                  "prefix": "editorialAuditEvent_submissionId_idx",
+                  "name": "editorialAuditEvent_submissionId_createdAt_idx",
                   "unique": false
                 }
               ],
@@ -3308,23 +3238,26 @@
               "uniques": []
             },
             "editorialReview": {
-              "checks": [
-                {
-                  "expression": "\"decision\" IN ('APPROVED', 'CHANGES_REQUESTED', 'REJECTED')",
-                  "name": "editorialReview_decision_check_b5ef3f17",
-                  "prefix": "editorialReview_decision_check"
-                }
-              ],
               "columns": {
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "decision": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "EditorialReviewDecision"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "EditorialReviewDecision",
@@ -3356,8 +3289,10 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "editorialReview_submissionId_idx_89cd3f4e"
+                    "name": "editorialReview_submissionId_createdAt_idx"
                   },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "submissionId"
@@ -3375,8 +3310,10 @@
                 },
                 {
                   "index": {
-                    "name": "editorialReview_reviewerId_idx_25a27b4e"
+                    "name": "editorialReview_reviewerId_createdAt_idx"
                   },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "reviewerId"
@@ -3399,16 +3336,7 @@
                     "reviewerId",
                     "createdAt"
                   ],
-                  "name": "editorialReview_reviewerId_createdAt_idx_448c968e",
-                  "prefix": "editorialReview_reviewerId_createdAt_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
-                    "reviewerId"
-                  ],
-                  "name": "editorialReview_reviewerId_idx_25a27b4e",
-                  "prefix": "editorialReview_reviewerId_idx",
+                  "name": "editorialReview_reviewerId_createdAt_idx",
                   "unique": false
                 },
                 {
@@ -3416,16 +3344,7 @@
                     "submissionId",
                     "createdAt"
                   ],
-                  "name": "editorialReview_submissionId_createdAt_idx_0c213691",
-                  "prefix": "editorialReview_submissionId_createdAt_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
-                    "submissionId"
-                  ],
-                  "name": "editorialReview_submissionId_idx_89cd3f4e",
-                  "prefix": "editorialReview_submissionId_idx",
+                  "name": "editorialReview_submissionId_createdAt_idx",
                   "unique": false
                 }
               ],
@@ -3437,37 +3356,26 @@
               "uniques": []
             },
             "editorialSubmission": {
-              "checks": [
-                {
-                  "expression": "\"resourceType\" IN ('PDF', 'Excel', 'Template', 'Worksheet')",
-                  "name": "editorialSubmission_resourceType_check_f2166882",
-                  "prefix": "editorialSubmission_resourceType_check"
-                },
-                {
-                  "expression": "\"status\" IN ('DRAFT', 'SUBMITTED', 'CHANGES_REQUESTED', 'APPROVED', 'PUBLISHED', 'REJECTED', 'ARCHIVED')",
-                  "name": "editorialSubmission_status_check_80a6786b",
-                  "prefix": "editorialSubmission_status_check"
-                },
-                {
-                  "expression": "\"type\" IN ('ARTICLE', 'LIBRARY_RESOURCE')",
-                  "name": "editorialSubmission_type_check_c676a48a",
-                  "prefix": "editorialSubmission_type_check"
-                }
-              ],
               "columns": {
                 "approvedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "archivedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "articleBody": {
-                  "codecId": "pg/json@1",
-                  "dataType": "pg/json",
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
                   "nullable": true
                 },
                 "authorId": {
@@ -3481,9 +3389,16 @@
                   "nullable": false
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "id": {
                   "codecId": "pg/text@1",
@@ -3501,9 +3416,12 @@
                   "nullable": true
                 },
                 "publishedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "publishedStorageKey": {
                   "codecId": "pg/text@1",
@@ -3516,9 +3434,12 @@
                   "nullable": true
                 },
                 "resourceType": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "nullable": true,
+                  "typeParams": {
+                    "typeName": "ResourceType"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "ResourceType",
@@ -3551,13 +3472,16 @@
                   "nullable": true
                 },
                 "status": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "default": {
                     "kind": "literal",
                     "value": "DRAFT"
                   },
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "EditorialStatus"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "EditorialStatus",
@@ -3566,9 +3490,12 @@
                   }
                 },
                 "submittedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "summary": {
                   "codecId": "pg/text@1",
@@ -3581,9 +3508,12 @@
                   "nullable": false
                 },
                 "type": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "EditorialSubmissionType"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "EditorialSubmissionType",
@@ -3592,16 +3522,21 @@
                   }
                 },
                 "updatedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "editorialSubmission_authorId_idx_e47547ed"
+                    "name": "editorialSubmission_authorId_status_idx"
                   },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "authorId"
@@ -3621,20 +3556,32 @@
               "indexes": [
                 {
                   "columns": [
-                    "authorId"
+                    "authorId",
+                    "status"
                   ],
-                  "name": "editorialSubmission_authorId_idx_e47547ed",
-                  "prefix": "editorialSubmission_authorId_idx",
+                  "name": "editorialSubmission_authorId_status_idx",
                   "unique": false
                 },
                 {
                   "columns": [
-                    "authorId",
-                    "status"
+                    "publishedStorageKey"
                   ],
-                  "name": "editorialSubmission_authorId_status_idx_31c98439",
-                  "prefix": "editorialSubmission_authorId_status_idx",
-                  "unique": false
+                  "name": "editorialSubmission_publishedStorageKey_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "slug"
+                  ],
+                  "name": "editorialSubmission_slug_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "stagingStorageKey"
+                  ],
+                  "name": "editorialSubmission_stagingStorageKey_key",
+                  "unique": true
                 },
                 {
                   "columns": [
@@ -3642,8 +3589,7 @@
                     "status",
                     "publishedAt"
                   ],
-                  "name": "editorialSubmission_type_status_publishedAt_idx_53dfcb7f",
-                  "prefix": "editorialSubmission_type_status_publishedAt_idx",
+                  "name": "editorialSubmission_type_status_publishedAt_idx",
                   "unique": false
                 }
               ],
@@ -3652,23 +3598,7 @@
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "slug"
-                  ]
-                },
-                {
-                  "columns": [
-                    "stagingStorageKey"
-                  ]
-                },
-                {
-                  "columns": [
-                    "publishedStorageKey"
-                  ]
-                }
-              ]
+              "uniques": []
             },
             "oauthLogin": {
               "columns": {
@@ -3678,19 +3608,32 @@
                   "nullable": false
                 },
                 "consumedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "expiresAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "id": {
                   "codecId": "pg/text@1",
@@ -3730,9 +3673,8 @@
               },
               "foreignKeys": [
                 {
-                  "index": {
-                    "name": "oauthLogin_invitationId_idx_1b0e1acd"
-                  },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "invitationId"
@@ -3752,11 +3694,10 @@
               "indexes": [
                 {
                   "columns": [
-                    "invitationId"
+                    "state"
                   ],
-                  "name": "oauthLogin_invitationId_idx_1b0e1acd",
-                  "prefix": "oauthLogin_invitationId_idx",
-                  "unique": false
+                  "name": "oauthLogin_state_key",
+                  "unique": true
                 }
               ],
               "primaryKey": {
@@ -3764,22 +3705,9 @@
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "state"
-                  ]
-                }
-              ]
+              "uniques": []
             },
             "payment": {
-              "checks": [
-                {
-                  "expression": "\"status\" IN ('PENDING', 'SUCCESS', 'FAILED', 'REFUNDED')",
-                  "name": "payment_status_check_3b453265",
-                  "prefix": "payment_status_check"
-                }
-              ],
               "columns": {
                 "amount": {
                   "codecId": "pg/numeric@1",
@@ -3801,9 +3729,16 @@
                   "nullable": true
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "currency": {
                   "codecId": "pg/text@1",
@@ -3844,9 +3779,12 @@
                   "nullable": false
                 },
                 "paidAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "reference": {
                   "codecId": "pg/text@1",
@@ -3854,13 +3792,16 @@
                   "nullable": false
                 },
                 "status": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "default": {
                     "kind": "literal",
                     "value": "PENDING"
                   },
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "PaymentStatus"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "PaymentStatus",
@@ -3869,9 +3810,12 @@
                   }
                 },
                 "updatedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "userId": {
                   "codecId": "pg/text@1",
@@ -3882,8 +3826,10 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "payment_userId_idx_a489d58a"
+                    "name": "payment_userId_createdAt_idx"
                   },
+                  "onDelete": "restrict",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "userId"
@@ -3900,9 +3846,8 @@
                   }
                 },
                 {
-                  "index": {
-                    "name": "payment_caseId_idx_f7093793"
-                  },
+                  "onDelete": "setNull",
+                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "caseId"
@@ -3922,27 +3867,24 @@
               "indexes": [
                 {
                   "columns": [
-                    "caseId"
+                    "idempotencyKey"
                   ],
-                  "name": "payment_caseId_idx_f7093793",
-                  "prefix": "payment_caseId_idx",
-                  "unique": false
+                  "name": "payment_idempotencyKey_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "reference"
+                  ],
+                  "name": "payment_reference_key",
+                  "unique": true
                 },
                 {
                   "columns": [
                     "userId",
                     "createdAt"
                   ],
-                  "name": "payment_userId_createdAt_idx_f726f04a",
-                  "prefix": "payment_userId_createdAt_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
-                    "userId"
-                  ],
-                  "name": "payment_userId_idx_a489d58a",
-                  "prefix": "payment_userId_idx",
+                  "name": "payment_userId_createdAt_idx",
                   "unique": false
                 }
               ],
@@ -3951,32 +3893,9 @@
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "reference"
-                  ]
-                },
-                {
-                  "columns": [
-                    "idempotencyKey"
-                  ]
-                }
-              ]
+              "uniques": []
             },
             "user": {
-              "checks": [
-                {
-                  "expression": "\"kycStatus\" IN ('NOT_APPLICABLE', 'DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'PENDING')",
-                  "name": "user_kycStatus_check_31bf7625",
-                  "prefix": "user_kycStatus_check"
-                },
-                {
-                  "expression": "\"role\" IN ('ADMIN', 'EDITOR', 'CONTRIBUTOR')",
-                  "name": "user_role_check_036acdb1",
-                  "prefix": "user_role_check"
-                }
-              ],
               "columns": {
                 "authUserId": {
                   "codecId": "pg/text@1",
@@ -3984,14 +3903,24 @@
                   "nullable": true
                 },
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "disabledAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": true
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "email": {
                   "codecId": "pg/text@1",
@@ -4014,13 +3943,16 @@
                   "nullable": true
                 },
                 "kycStatus": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "default": {
                     "kind": "literal",
                     "value": "NOT_APPLICABLE"
                   },
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "KycStatus"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "KycStatus",
@@ -4049,13 +3981,16 @@
                   "nullable": true
                 },
                 "role": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "default": {
                     "kind": "literal",
                     "value": "CONTRIBUTOR"
                   },
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "Role"
+                  },
                   "valueSet": {
                     "entityKind": "valueSet",
                     "entityName": "Role",
@@ -4064,9 +3999,12 @@
                   }
                 },
                 "updatedAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "workspaceVerified": {
                   "codecId": "pg/bool@1",
@@ -4079,34 +4017,42 @@
                 }
               },
               "foreignKeys": [],
-              "indexes": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "authUserId"
+                  ],
+                  "name": "user_authUserId_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "email"
+                  ],
+                  "name": "user_email_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "idNumber"
+                  ],
+                  "name": "user_idNumber_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "ncrRegNo"
+                  ],
+                  "name": "user_ncrRegNo_key",
+                  "unique": true
+                }
+              ],
               "primaryKey": {
                 "columns": [
                   "id"
                 ]
               },
-              "uniques": [
-                {
-                  "columns": [
-                    "authUserId"
-                  ]
-                },
-                {
-                  "columns": [
-                    "email"
-                  ]
-                },
-                {
-                  "columns": [
-                    "idNumber"
-                  ]
-                },
-                {
-                  "columns": [
-                    "ncrRegNo"
-                  ]
-                }
-              ]
+              "uniques": []
             }
           },
           "valueSet": {
@@ -4205,16 +4151,19 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "84a25a96d7dec669b7f65c7541960dd8c6314cba419f21b7d26076b37312c423"
+    "storageHash": "c48b5c93bc8b806b3878d3ccfe75883bb2735af7a05ea8e5b4c214a588ee874b"
   },
   "execution": {
-    "executionHash": "a511f79eb7dd3f585053409d702933c5a545e8936df0377bcb2387db89c6ddda",
+    "executionHash": "4017390eb7fa2c12c7c055b9c0512192aadb5f077bc9fabbea6f591cea1c085b",
     "mutations": {
       "defaults": [
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "agreement",
@@ -4235,12 +4184,18 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "onUpdate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "agreement",
@@ -4261,8 +4216,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "auditLog",
@@ -4272,8 +4230,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "authSession",
@@ -4294,8 +4255,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "case",
@@ -4316,12 +4280,18 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "onUpdate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "case",
@@ -4331,8 +4301,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "contributorInvitation",
@@ -4353,8 +4326,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "creditor",
@@ -4375,12 +4351,18 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "onUpdate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "creditor",
@@ -4390,8 +4372,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "document",
@@ -4412,8 +4397,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "editorialAuditEvent",
@@ -4434,8 +4422,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "editorialReview",
@@ -4456,8 +4447,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "editorialSubmission",
@@ -4478,12 +4472,18 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "onUpdate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "editorialSubmission",
@@ -4493,8 +4493,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "oauthLogin",
@@ -4515,8 +4518,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "payment",
@@ -4537,12 +4543,18 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "onUpdate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "payment",
@@ -4552,8 +4564,11 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "user",
@@ -4574,12 +4589,18 @@
         },
         {
           "onCreate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "onUpdate": {
-            "id": "instantNow",
-            "kind": "generator"
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
           },
           "ref": {
             "entry": "user",
@@ -4608,11 +4629,15 @@
       "forShare": true,
       "forUpdate": true,
       "insertOnConflictSkip": true,
+      "insertOnConflictTarget": true,
       "insertOnConflictWithoutTarget": true,
+      "jsonAgg": true,
+      "jsonAggWithoutTruncation": true,
       "lateral": true,
       "lockNowait": true,
       "lockOf": true,
       "lockSkipLocked": true,
+      "outerReferencesInDerivedTables": true,
       "returning": true,
       "scalarList": true
     }
