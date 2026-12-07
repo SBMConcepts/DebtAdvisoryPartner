@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "debt-advisory-partner",
   "private": true,
   "engines": {
@@ -51,4 +52,52 @@
     "better-sqlite3": "12.11.1",
     "effect": "4.1.4"
   }
+=======
+	"name": "debt-advisory-partner",
+	"private": false,
+	"engines": {
+		"node": ">=22 <25"
+	},
+	"workspaces": [
+		"client",
+		"packages/*",
+		"server",
+		"dawn-analytics-platform-web"
+	],
+	"scripts": {
+		"dev": "npm run build --workspace=@dawn/financial-domain && npm run dev --workspace=client",
+		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client",
+		"build:cf": "npm run build --workspace @dawn/financial-domain && npm run build:cf --workspace client",
+		"deploy:cf": "npm run build:cf && npx --workspace=client wrangler deploy --config client/wrangler.jsonc",
+		"start": "npm run start --workspace=client",
+		"lint": "npm run lint --workspace client",
+		"test": "npm test --workspace client",
+		"typecheck": "npm run typecheck --workspace client"
+	},
+	"allowScripts": {
+		"esbuild@0.27.7": true,
+		"sharp@0.34.5": true,
+		"unrs-resolver@1.11.1": true
+	},
+	"devDependencies": {
+		"@prisma/client": "7.10.1",
+		"@prisma/composer": "^0.6.0",
+		"@prisma/composer-prisma-cloud": "^0.6.0",
+		"@types/node": "^26.0.0",
+		"prisma": "^6.12.0",
+		"typescript": "^5.9.3",
+		"wrangler": "^4.171.0"
+	},
+	"dependencies": {
+		"@google-cloud/compute": "^7.10.0",
+		"@google/adk": "^2.3.0",
+		"@google/adk-devtools": "^2.3.0",
+		"jest": "25.0.0"
+	},
+	"overrides": {
+		"@prisma/composer-prisma-cloud": {
+			"@prisma/orm-postgres": "8.0.0-rc.21"
+		}
+	}
+>>>>>>> master
 }

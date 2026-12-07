@@ -1,18 +1,24 @@
 {
 	"name": "client",
 	"version": "0.1.0",
-	"private": true,
+	"private": false,
 	"scripts": {
 		"dev": "next dev -p 3000 -H 0.0.0.0",
 		"build": "next build",
 		"build:next": "next build",
+		"build:cf": "NODE_ENV=production CF_BUILD=1 opennextjs-cloudflare build",
 		"start": "next start -p 3000 -H 0.0.0.0",
 		"lint": "eslint",
 		"test": "jest",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"preview:cf": "npm run build:cf && opennextjs-cloudflare preview",
+		"deploy:cf": "npm run build:cf && opennextjs-cloudflare deploy",
+		"upload": "opennextjs-cloudflare upload",
+		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
 	},
 	"dependencies": {
 		"@dawn/financial-domain": "*",
+		"@opennextjs/cloudflare": "^1.20.7",
 		"@paystack/inline-js": "^2.26.2",
 		"@prisma/composer": "0.40.0",
 		"@prisma/composer-prisma-cloud": "0.40.0",
@@ -46,6 +52,7 @@
 		"jest-environment-jsdom": "^30.2.0",
 		"storybook": "^10.3.6",
 		"tailwindcss": "^4",
-		"typescript": "^5"
+		"typescript": "^5",
+		"wrangler": "^4.171.0"
 	}
 }

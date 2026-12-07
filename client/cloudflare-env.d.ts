@@ -2,7 +2,7 @@ export {}
 
 declare global {
 	interface CloudflareEnv {
-		DATABASE?: { connectionString: string }
+		DATABASE_URL?: { connectionString: string }
 		DATABASE_RUNTIME?: string
 		PUBLIC_ORIGIN?: string
 		GOOGLE_REDIRECT_URI?: string

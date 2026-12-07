@@ -37,18 +37,7 @@ type ServiceInput = {
 }
 
 export async function runtimeEnv(): Promise<RuntimeEnv> {
-	const input = service.input() as ServiceInput
-	return {
-		NODE_ENV: process.env.NODE_ENV,
-		DATABASE_RUNTIME: process.env.DATABASE_RUNTIME,
-		PUBLIC_ORIGIN: input.publicOrigin,
-		GOOGLE_REDIRECT_URI: input.googleRedirectUri,
-		GOOGLE_WORKSPACE_DOMAIN: input.googleWorkspaceDomain,
-		GOOGLE_CLIENT_ID: input.googleClientId,
-		GOOGLE_CLIENT_SECRET: input.googleClientSecret?.expose(),
-		PAYSTACK_SECRET_KEY: input.paystackSecretKey?.expose(),
-		PAYSTACK_CALLBACK_URL: input.paystackCallbackUrl,
-	}
+	return process.env
 }
 
 type MockRow = Record<string, unknown>
@@ -125,9 +114,9 @@ function createMockModel(modelName: string) {
 				id: randomUUID(),
 				createdAt: now,
 				updatedAt: now,
-				...(modelName === "EditorialSubmission"
-					? { status: "DRAFT", revision: 1 }
-					: {}),
+				...(modelName === "EditorialSubmission" ?
+					{ status: "DRAFT", revision: 1 }
+				:	{}),
 				...(modelName === "User" ? { workspaceVerified: false } : {}),
 				...data,
 			}
@@ -162,15 +151,23 @@ export async function withDatabase<T>(
 	operation: (database: Database, env: RuntimeEnv) => Promise<T>,
 ): Promise<T> {
 	const env = await runtimeEnv()
-	const { db } = service.load()
+	const url = env.DATABASE_URL || env.DATABASE?.connectionString
+	if (!url) {
+		if (!globalThis.__dawnMockDbWarned) {
+			globalThis.__dawnMockDbWarned = true
+			console.warn("[AI Studio] Database not configured — using in-memory mock")
+		}
+		return await operation(createMockDatabase(), env)
+	}
 
 	try {
-		return await operation(db.client as unknown as Database, env)
+		await using database = await postgres.connect({ url })
+		return await operation(database, env)
 	} catch (error) {
 		if (!globalThis.__dawnMockDbWarned) {
 			globalThis.__dawnMockDbWarned = true
 			console.warn(
-				"[AI Studio] Database connection failed — using in-memory mock",
+				"[Dawn Analytics] Database connection failed — using in-memory mock",
 				error instanceof Error ? error.message : error,
 			)
 		}
