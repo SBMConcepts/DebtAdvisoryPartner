@@ -2,7 +2,9 @@ export {}
 
 declare global {
 	interface CloudflareEnv {
-		DATABASE_URL?: { connectionString: string }
+		ASSETS?: { fetch: typeof fetch }
+		DATABASE?: { connectionString: string }
+		DATABASE_URL?: string
 		DATABASE_RUNTIME?: string
 		PUBLIC_ORIGIN?: string
 		GOOGLE_REDIRECT_URI?: string

@@ -18,7 +18,7 @@
 	},
 	"dependencies": {
 		"@dawn/financial-domain": "*",
-		"@opennextjs/cloudflare": "^1.20.7",
+		"@opennextjs/cloudflare": "^1.20.20",
 		"@paystack/inline-js": "^2.26.2",
 		"@prisma/composer": "0.40.0",
 		"@prisma/composer-prisma-cloud": "0.40.0",
@@ -37,7 +37,6 @@
 		"temporal-polyfill": "^1.0.5"
 	},
 	"devDependencies": {
-		"@opennextjs/cloudflare": "^1.20.20",
 		"@tailwindcss/postcss": "^4",
 		"@testing-library/dom": "^10.4.0",
 		"@testing-library/jest-dom": "^6.9.1",

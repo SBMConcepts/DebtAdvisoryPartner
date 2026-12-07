@@ -5,36 +5,37 @@
 	"compatibility_date": "2026-10-13",
 	"compatibility_flags": ["nodejs_compat"],
 	"vars": {
-		"DATABASE_RUNTIME": "hyperdrive",
-		"id": "21f0922209d24b859cad3cf9f94eaed7",
+		"DATABASE_RUNTIME": "hyperdrive"
 	},
-	// To connect PostgreSQL via Hyperdrive, add:
-	// "hyperdrive": [{ "binding": "DATABASE", "id": "<YOUR_HYPERDRIVE_ID>" }],
-	// (Or set DATABASE_URL as a Worker secret.)
+	"hyperdrive": [
+		{
+			"binding": "DATABASE",
+			"id": "21f0922209d24b859cad3cf9f94eaed7"
+		}
+	],
 	"assets": {
 		"directory": ".open-next/assets",
-		"binding": "ASSETS",
+		"binding": "ASSETS"
 	},
 	"services": [
 		{
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "dawn-analytics-platform-web",
-		},
+			"service": "dawn-analytics-platform-web"
+		}
 	],
-	// Uncomment once www.dawn-analytics.com DNS zone is active in this Cloudflare account:
-	// "routes": [
-	// 	{
-	// 		"pattern": "www.dawn-analytics.com",
-	// 		"custom_domain": true,
-	// 		"previews_enabled": true
-	// 	}
-	// ],
+	"routes": [
+		{
+			"pattern": "www.dawn-analytics.com",
+			"custom_domain": true,
+			"previews_enabled": true
+		}
+	],
 	"workers_dev": true,
 	"preview_urls": true,
 	"observability": {
 		"logs": {
 			"enabled": true,
-			"invocation_logs": true,
-		},
-	},
+			"invocation_logs": true
+		}
+	}
 }

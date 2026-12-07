@@ -28,17 +28,18 @@ Set local PostgreSQL and OAuth values in `client/.env.local`; do not commit popu
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start Next.js on port 3001 |
-| `npm run build` | Build and adapt Next.js for Cloudflare Workers |
+| `npm run dev` | Start Next.js on port 3000 |
+| `npm run build` | Build Next.js for Node.js (`standalone`) |
+| `npm run build:cf` | Build and adapt Next.js for Cloudflare Workers |
 | `npm run start --workspace client` | Run the Node.js production build |
 | `npm test` | Run client and API tests |
 | `npm run typecheck` | Type-check the application |
 | `npm run lint` | Lint the application |
-| `npm run preview --workspace client` | Build and preview the Worker locally |
-| `npm run deploy --workspace client` | Deploy the Worker; requires separate operator approval |
+| `npm run preview:cf --workspace client` | Build and preview the Worker locally |
+| `npm run deploy:cf` | Build and deploy the Worker; requires separate operator approval |
 
 ## Cloudflare Runtime
 
-Worker database requests use a per-request Prisma PostgreSQL connection through the Hyperdrive binding named `DATABASE`. The Wrangler config sets the non-secret `DATABASE_RUNTIME=hyperdrive` selector, but a provider-issued Hyperdrive resource ID is not yet configured. Production routes will fail closed until the binding and runtime settings are set.
+Worker database requests use a per-request Prisma PostgreSQL connection through the Hyperdrive binding named `DATABASE` (or a `DATABASE_URL` Worker secret). The Wrangler config sets `DATABASE_RUNTIME=hyperdrive`; add your `hyperdrive` binding ID (or `DATABASE_URL` secret) and runtime secrets in Cloudflare Workers before enabling production traffic.
 
 See [API and database deployment notes](./docs/api-deployment.md) for the required Worker configuration, endpoint contracts, migration blocker, and rollout gates.
