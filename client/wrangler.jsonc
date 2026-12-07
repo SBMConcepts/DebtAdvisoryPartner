@@ -1,41 +1,39 @@
 {
-	"$schema": "../dawn-analytics-platform-web/node_modules/wrangler/config-schema.json",
+	"$schema": "../node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "dawn-analytics-platform-web",
-	"account_id": "8b206444314628af47399b9d6eade2a7",
 	"compatibility_date": "2026-10-13",
 	"compatibility_flags": ["nodejs_compat"],
 	"vars": {
-		"DATABASE_RUNTIME": "hyperdrive",
+		"DATABASE_RUNTIME": "hyperdrive"
 	},
-	// Add a provider-issued Hyperdrive binding named DATABASE before deploying API routes.
+	// To connect PostgreSQL via Hyperdrive, add:
+	// "hyperdrive": [{ "binding": "DATABASE", "id": "<YOUR_HYPERDRIVE_ID>" }],
+	// (Or set DATABASE_URL as a Worker secret.)
 	"assets": {
 		"directory": ".open-next/assets",
+		"binding": "ASSETS"
 	},
 	"services": [
 		{
-			// Self-reference service binding, the service name must match the worker name
-			// see https://opennext.js.org/cloudflare/caching
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "dawn-analytics-platform-web",
-		},
+			"service": "dawn-analytics-platform-web"
+		}
 	],
-	// 1. Add the matching routes and custom domain
-	"routes": [
-		{
-			"pattern": "www.dawn-analytics.com",
-			"custom_domain": true,
-			"previews_enabled": true,
-		},
-	],
-
+	// Uncomment once www.dawn-analytics.com DNS zone is active in this Cloudflare account:
+	// "routes": [
+	// 	{
+	// 		"pattern": "www.dawn-analytics.com",
+	// 		"custom_domain": true,
+	// 		"previews_enabled": true
+	// 	}
+	// ],
 	"workers_dev": true,
 	"preview_urls": true,
-
 	"observability": {
 		"logs": {
-			"enabled": false,
-			"invocation_logs": true,
-		},
-	},
+			"enabled": true,
+			"invocation_logs": true
+		}
+	}
 }

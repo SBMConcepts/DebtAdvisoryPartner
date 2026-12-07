@@ -26,6 +26,15 @@ export type RuntimeEnv = {
 }
 
 export async function runtimeEnv(): Promise<RuntimeEnv> {
+	if (process.env.DATABASE_RUNTIME === "hyperdrive") {
+		try {
+			const { getCloudflareContext } = await import("@opennextjs/cloudflare")
+			const { env } = await getCloudflareContext({ async: true })
+			return { ...(env as RuntimeEnv), NODE_ENV: process.env.NODE_ENV ?? "production" }
+		} catch {
+			// Fall back to process.env outside Worker request context (e.g. build time)
+		}
+	}
 	return process.env
 }
 
@@ -140,12 +149,16 @@ export async function withDatabase<T>(
 	operation: (database: Database, env: RuntimeEnv) => Promise<T>,
 ): Promise<T> {
 	const env = await runtimeEnv()
-	const url = env.DATABASE_URL || env.DATABASE?.connectionString
+	const url =
+		env.DATABASE_RUNTIME === "hyperdrive"
+			? (env.DATABASE?.connectionString || env.DATABASE_URL)
+			: (env.DATABASE_URL || env.DATABASE?.connectionString)
+
 	if (!url) {
 		if (!globalThis.__dawnMockDbWarned) {
 			globalThis.__dawnMockDbWarned = true
 			console.warn(
-				"[AI Studio] Database not configured — using in-memory mock",
+				"[Dawn Analytics] Database not configured — using in-memory mock",
 			)
 		}
 		return await operation(createMockDatabase(), env)
@@ -158,7 +171,7 @@ export async function withDatabase<T>(
 		if (!globalThis.__dawnMockDbWarned) {
 			globalThis.__dawnMockDbWarned = true
 			console.warn(
-				"[AI Studio] Database connection failed — using in-memory mock",
+				"[Dawn Analytics] Database connection failed — using in-memory mock",
 				error instanceof Error ? error.message : error,
 			)
 		}

@@ -13,6 +13,8 @@
 	"scripts": {
 		"dev": "npm run build --workspace=@dawn/financial-domain && npm run dev --workspace=client",
 		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client",
+		"build:cf": "npm run build --workspace @dawn/financial-domain && npm run build:cf --workspace client",
+		"deploy:cf": "npm run build:cf && npx --workspace=client wrangler deploy --config client/wrangler.jsonc",
 		"start": "npm run start --workspace=client",
 		"lint": "npm run lint --workspace client",
 		"test": "npm test --workspace client",
@@ -29,7 +31,8 @@
 		"@prisma/composer-prisma-cloud": "^0.6.0",
 		"@types/node": "^26.0.0",
 		"prisma": "^6.12.0",
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3",
+		"wrangler": "^4.171.0"
 	},
 	"dependencies": {
 		"@google-cloud/compute": "^7.10.0",
