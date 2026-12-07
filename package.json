@@ -1,60 +1,6 @@
 {
-<<<<<<< HEAD
-  "name": "debt-advisory-partner",
-  "private": true,
-  "engines": {
-    "node": ">=22 <25"
-  },
-  "workspaces": [
-    "client",
-    "packages/*",
-    "server",
-    "dawn-analytics-platform-web"
-  ],
-  "scripts": {
-    "dev": "npm run build --workspace=@dawn/financial-domain && npm run dev --workspace=client",
-    "build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client",
-    "start": "npm run start --workspace=client",
-    "lint": "npm run lint --workspace client",
-    "test": "npm test --workspace client",
-    "typecheck": "npm run typecheck --workspace client"
-  },
-  "allowScripts": {
-    "esbuild@0.27.7": true,
-    "sharp@0.34.5": true,
-    "unrs-resolver@1.11.1": true
-  },
-  "devDependencies": {
-    "@prisma/composer": "0.40.0",
-    "@prisma/composer-prisma-cloud": "0.40.0",
-    "@types/node": "^26.0.0",
-    "@types/pg": "^8.20.0",
-    "prisma": "8.0.0-rc.35",
-    "typescript": "^5.9.3"
-  },
-  "dependencies": {
-    "@google-cloud/compute": "^7.10.0",
-    "@google/adk": "^2.3.0",
-    "@google/adk-devtools": "^2.3.0",
-    "@prisma/orm-postgres": "8.0.0-rc.25",
-    "arktype": "^2.2.3",
-    "effect": "4.1.4",
-    "jest": "25.0.0",
-    "pg": "^8.22.0"
-  },
-  "overrides": {
-    "@prisma/composer-prisma-cloud": {
-      "@prisma/orm-postgres": "8.0.0-rc.25"
-    },
-    "@effect/platform-bun": "4.1.4",
-    "@effect/platform-node": "4.1.4",
-    "@effect/platform-node-shared": "4.1.4",
-    "better-sqlite3": "12.11.1",
-    "effect": "4.1.4"
-  }
-=======
 	"name": "debt-advisory-partner",
-	"private": false,
+	"private": true,
 	"engines": {
 		"node": ">=22 <25"
 	},
@@ -67,8 +13,6 @@
 	"scripts": {
 		"dev": "npm run build --workspace=@dawn/financial-domain && npm run dev --workspace=client",
 		"build": "npm run build --workspace @dawn/financial-domain && npm run build --workspace client",
-		"build:cf": "npm run build --workspace @dawn/financial-domain && npm run build:cf --workspace client",
-		"deploy:cf": "npm run build:cf && npx --workspace=client wrangler deploy --config client/wrangler.jsonc",
 		"start": "npm run start --workspace=client",
 		"lint": "npm run lint --workspace client",
 		"test": "npm test --workspace client",
@@ -80,24 +24,31 @@
 		"unrs-resolver@1.11.1": true
 	},
 	"devDependencies": {
-		"@prisma/client": "7.10.1",
-		"@prisma/composer": "^0.6.0",
-		"@prisma/composer-prisma-cloud": "^0.6.0",
+		"@prisma/composer": "0.40.0",
+		"@prisma/composer-prisma-cloud": "0.40.0",
 		"@types/node": "^26.0.0",
-		"prisma": "^6.12.0",
-		"typescript": "^5.9.3",
-		"wrangler": "^4.171.0"
+		"@types/pg": "^8.20.0",
+		"prisma": "8.0.0-rc.35",
+		"typescript": "^5.9.3"
 	},
 	"dependencies": {
 		"@google-cloud/compute": "^7.10.0",
 		"@google/adk": "^2.3.0",
 		"@google/adk-devtools": "^2.3.0",
-		"jest": "25.0.0"
+		"@prisma/orm-postgres": "8.0.0-rc.25",
+		"arktype": "^2.2.3",
+		"effect": "4.1.4",
+		"jest": "25.0.0",
+		"pg": "^8.22.0"
 	},
 	"overrides": {
 		"@prisma/composer-prisma-cloud": {
-			"@prisma/orm-postgres": "8.0.0-rc.21"
-		}
+			"@prisma/orm-postgres": "8.0.0-rc.25"
+		},
+		"@effect/platform-bun": "4.1.4",
+		"@effect/platform-node": "4.1.4",
+		"@effect/platform-node-shared": "4.1.4",
+		"better-sqlite3": "12.11.1",
+		"effect": "4.1.4"
 	}
->>>>>>> master
 }
