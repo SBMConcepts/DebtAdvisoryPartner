@@ -25,3 +25,5 @@ test-results/
 **/.claude/
 **/.cursor/
 **/.devin/
+.prisma-composer/
+.alchemy/
