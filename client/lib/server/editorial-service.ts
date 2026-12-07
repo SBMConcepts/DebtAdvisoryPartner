@@ -1,5 +1,4 @@
 import "server-only"
-import { Temporal } from "temporal-polyfill"
 import { isUniqueViolation } from "@/prisma/errors"
 import type { Database } from "@/prisma/db"
 import { conflict, forbidden, notFound } from "./api-error"
@@ -178,7 +177,7 @@ export class EditorialService {
 				id: submissionId,
 			}).update({
 				status: "SUBMITTED",
-				submittedAt: Temporal.Now.instant(),
+				submittedAt: new Date(),
 				revision: submission.revision + 1,
 			})
 			await transaction.orm.public.EditorialAuditEvent.create({
@@ -211,7 +210,7 @@ export class EditorialService {
 			}).update({
 				status: statusForReview(decision),
 				approvedAt:
-					decision === "APPROVED" ? Temporal.Now.instant() : null,
+					decision === "APPROVED" ? new Date() : null,
 			})
 			await transaction.orm.public.EditorialReview.create({
 				submissionId,
@@ -253,7 +252,7 @@ export class EditorialService {
 				id: submissionId,
 			}).update({
 				status: "PUBLISHED",
-				publishedAt: Temporal.Now.instant(),
+				publishedAt: new Date(),
 				publishedStorageKey,
 			})
 			await transaction.orm.public.EditorialAuditEvent.create({

@@ -1,5 +1,4 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
-import { Temporal } from "temporal-polyfill"
 import { parseZar, toZarString } from "@dawn/financial-domain"
 import type { RuntimeEnv } from "@/prisma/db"
 import { badRequest } from "./api-error"
@@ -70,13 +69,13 @@ export function centsToZar(cents: number) {
 
 export function paidAtInstant(value: unknown) {
 	if (typeof value === "string") {
-		try {
-			return Temporal.Instant.from(value)
-		} catch {
-			// Use the receipt time for malformed provider timestamps.
+		const parsed = new Date(value)
+		if (!Number.isNaN(parsed.getTime())) {
+			return parsed
 		}
+		// Use the receipt time for malformed provider timestamps.
 	}
-	return Temporal.Now.instant()
+	return new Date()
 }
 
 export function verifyPaystackSignature(

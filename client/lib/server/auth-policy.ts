@@ -1,5 +1,4 @@
 import { createHash, randomBytes } from "node:crypto"
-import type { Temporal } from "temporal-polyfill"
 import { forbidden, unauthorized } from "./api-error"
 import type { RuntimeEnv } from "@/prisma/db"
 
@@ -49,9 +48,9 @@ export function googleIdentity(claims: Record<string, unknown>) {
 export function assertPendingInvitation(
 	invitation:
 		| {
-				expiresAt: Temporal.Instant
-				acceptedAt: Temporal.Instant | null
-				revokedAt: Temporal.Instant | null
+				expiresAt: Date
+				acceptedAt: Date | null
+				revokedAt: Date | null
 		  }
 		| null
 		| undefined,
@@ -60,7 +59,7 @@ export function assertPendingInvitation(
 		!invitation ||
 		invitation.revokedAt ||
 		invitation.acceptedAt ||
-		invitation.expiresAt.epochMilliseconds <= Date.now()
+		invitation.expiresAt.getTime() <= Date.now()
 	) {
 		throw forbidden("Invitation is unavailable")
 	}
@@ -68,15 +67,15 @@ export function assertPendingInvitation(
 
 export function assertSessionActive(
 	session: {
-		expiresAt: Temporal.Instant
-		revokedAt: Temporal.Instant | null
+		expiresAt: Date
+		revokedAt: Date | null
 	},
-	disabledAt: Temporal.Instant | null,
+	disabledAt: Date | null,
 ) {
 	if (
 		session.revokedAt ||
 		disabledAt ||
-		session.expiresAt.epochMilliseconds <= Date.now()
+		session.expiresAt.getTime() <= Date.now()
 	) {
 		throw unauthorized("Session has expired or been revoked")
 	}

@@ -3,8 +3,9 @@ import { randomUUID } from "node:crypto"
 import { Temporal } from "temporal-polyfill"
 import postgresServerless from "@prisma/orm-postgres/serverless"
 import { contractFromJson } from "@prisma/orm-postgres/static"
-import type { Contract } from "./schema"
-import contractJson from "./schema.json" with { type: "json" }
+import type { Contract } from "./contract"
+import contractJson from "./contract.json" with { type: "json" }
+import service from "../service.mjs"
 
 export const contract = contractFromJson<Contract>(contractJson)
 const postgres = postgresServerless({ contract })
@@ -25,16 +26,17 @@ export type RuntimeEnv = {
 	PAYSTACK_CALLBACK_URL?: string
 }
 
+type ServiceInput = {
+	publicOrigin?: string
+	googleRedirectUri?: string
+	googleWorkspaceDomain?: string
+	googleClientId?: string
+	googleClientSecret?: { expose(): string }
+	paystackSecretKey?: { expose(): string }
+	paystackCallbackUrl?: string
+}
+
 export async function runtimeEnv(): Promise<RuntimeEnv> {
-	if (process.env.DATABASE_RUNTIME === "hyperdrive") {
-		try {
-			const { getCloudflareContext } = await import("@opennextjs/cloudflare")
-			const { env } = await getCloudflareContext({ async: true })
-			return { ...(env as RuntimeEnv), NODE_ENV: process.env.NODE_ENV ?? "production" }
-		} catch {
-			// Fall back to process.env outside Worker request context (e.g. build time)
-		}
-	}
 	return process.env
 }
 
@@ -112,9 +114,9 @@ function createMockModel(modelName: string) {
 				id: randomUUID(),
 				createdAt: now,
 				updatedAt: now,
-				...(modelName === "EditorialSubmission"
-					? { status: "DRAFT", revision: 1 }
-					: {}),
+				...(modelName === "EditorialSubmission" ?
+					{ status: "DRAFT", revision: 1 }
+				:	{}),
 				...(modelName === "User" ? { workspaceVerified: false } : {}),
 				...data,
 			}
@@ -149,17 +151,11 @@ export async function withDatabase<T>(
 	operation: (database: Database, env: RuntimeEnv) => Promise<T>,
 ): Promise<T> {
 	const env = await runtimeEnv()
-	const url =
-		env.DATABASE_RUNTIME === "hyperdrive"
-			? (env.DATABASE?.connectionString || env.DATABASE_URL)
-			: (env.DATABASE_URL || env.DATABASE?.connectionString)
-
+	const url = env.DATABASE_URL || env.DATABASE?.connectionString
 	if (!url) {
 		if (!globalThis.__dawnMockDbWarned) {
 			globalThis.__dawnMockDbWarned = true
-			console.warn(
-				"[Dawn Analytics] Database not configured — using in-memory mock",
-			)
+			console.warn("[AI Studio] Database not configured — using in-memory mock")
 		}
 		return await operation(createMockDatabase(), env)
 	}
