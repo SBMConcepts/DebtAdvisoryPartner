@@ -1,9 +1,9 @@
 .testimonial-section {
 	padding-left: 16px;
 	padding-right: 16px;
-	padding-top: 80px;
-	padding-bottom: 80px;
-	max-width: 1152px;
+	padding-top: 32px;
+	padding-bottom: 32px;
+	max-width: 100%;
 	margin-inline: auto;
 
 	@media (max-width: 640px) {
@@ -13,23 +13,23 @@
 }
 
 .testimonial-heading {
-	max-width: 1152px;
+	max-width: 672px;
 }
 
 .testimonial-subheading {
-	color: var(--colour-accent-500);
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 700;
+	color: var(--colour-accent);
+	font-weight: 400;
+	letter-spacing: 0.22em;
 	text-transform: uppercase;
+	font-size: var(--subsection-heading);
 }
 
 .testimonial-heading-main {
+	font-size: var(--section-heading);
+	font-weight: 700;
+	letter-spacing: 0.025em;
+	color: var(--colour-foreground);
 	margin-top: 0.75rem;
-	font-size: 1.875rem;
-	line-height: 2.25rem;
-	font-weight: 500;
-	margin-bottom: 1.5rem;
 
 	@media (max-width: 640px) {
 		font-size: 2.25rem;
@@ -39,25 +39,30 @@
 
 .testimonial-grid {
 	display: grid;
-	margin-top: 3rem;
-	gap: 1.5rem;
+	gap: 2rem;
+	margin-top: 2rem;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 
-	@media (min-width: 768px) {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+	@media (max-width: 768px) {
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 	}
 }
 
 .testimonial-figure {
-	display: flex;
-	padding: 24px;
-	flex-direction: column;
+	border-radius: var(--radius-lg);
 	border: 1px solid var(--colour-accent-500);
-	border-radius: 8px;
-	background-color: var(--card);
+	background: var(--colour-card);
+	padding: 1.5rem;
+	box-shadow: var(--shadow-soft);
+	transition: all 0.2s ease-in-out;
+}
+
+.testimonial-figure:hover {
+	transform: translateY(0rem) scale(1.02);
+	box-shadow: var(--shadow-elevated);
 }
 
 .testimonial-blockquote {
-	margin-top: 8px;
 	flex: 1 1 0%;
 	font-size: 14px;
 	line-height: 20px;
@@ -67,13 +72,14 @@
 
 .testimonial-figcaption {
 	padding-top: 16px;
-	margin-top: 20px;
+	margin-top: 16px;
 	border-top: 1px solid var(--colour-accent-500);
 }
 .testimonial-name {
 	display: block;
 	font-size: 0.875rem;
 	line-height: 1.25rem;
+	text-transform: uppercase;
 	font-weight: 600;
 }
 
@@ -81,9 +87,9 @@
 	display: block;
 	margin-top: 0.125rem;
 	font-size: 0.75rem;
-	line-height: 1rem;
+	line-height: 0.9rem;
 	letter-spacing: 0.05em;
 	font-weight: 400;
-	text-transform: uppercase;
+	font-style: italic;
 	color: var(--colour-foreground);
 }
