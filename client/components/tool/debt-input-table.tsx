@@ -7,6 +7,9 @@ import {
 	type DebtType,
 } from "@/lib/debt"
 
+import { InfoTooltip, TermWithTooltip } from "@/components/tooltip/info-tooltip"
+import { getAccountTypeTooltipId } from "@/lib/tooltips"
+
 type Props = {
 	debts: Debt[]
 	onChange: (debts: Debt[]) => void

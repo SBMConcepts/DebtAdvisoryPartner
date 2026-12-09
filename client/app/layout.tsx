@@ -3,6 +3,8 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ChunkErrorHandler } from "@/components/chunk-error-handler"
 import "./globals.css"
+import "@/components/tooltip/tooltip.css"
+import { TooltipProvider } from "@/components/tooltip/tooltip-provider"
 
 const siteUrl = "https://www.dawn-analytics.com"
 export const metadata: Metadata = {
@@ -58,6 +60,7 @@ export default function RootLayout({
 					<SiteHeader />
 					<main className="flex-1">{children}</main>
 					<SiteFooter />
+					<TooltipProvider>{children}</TooltipProvider>
 				</div>
 			</body>
 		</html>

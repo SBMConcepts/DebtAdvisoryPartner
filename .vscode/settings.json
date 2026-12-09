@@ -1,4 +1,5 @@
 {
 	"chat.sessionSync.enabled": true,
-	"markdown.validate.enabled": true
+	"markdown.validate.enabled": true,
+	"geminicodeassist.inlineSuggestions.nextEditPredictions": true
 }
