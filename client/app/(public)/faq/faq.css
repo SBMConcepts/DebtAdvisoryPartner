@@ -14,7 +14,11 @@
 }
 
 .faq-heading {
-	max-width: 672px;
+	width: 100%;
+	max-width: 100%;
+	display: block;
+	flex-direction: column;
+	padding: 1rem;
 }
 
 .faq-heading-subtitle {
